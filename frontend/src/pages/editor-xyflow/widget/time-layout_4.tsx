@@ -59,8 +59,10 @@ export default function TimeLayout_1(props: any) {
     const axis = animationType === 0 || animationType === 1 ? 'y' : 'x';
     const absDistance = Math.abs(distance ?? 0);
     const isReverse = animationType === 1 || animationType === 3;
-    const startOffset = isReverse ? absDistance : 0;
-    const endOffset = isReverse ? 0 : absDistance;
+    const startOffset = 0;
+    const endOffset = isReverse ? -absDistance : absDistance;
+    const categoryValue = Number(animationConfig?.animationCategory);
+    const shouldAnimate = !Number.isFinite(categoryValue) || categoryValue === 0;
 
     const baseStyle: CSSProperties = {
       position: 'absolute',
@@ -72,9 +74,11 @@ export default function TimeLayout_1(props: any) {
       boxSizing: 'border-box',
       overflow: 'hidden',
       zIndex: 8,
-      animation: `${Math.max(Number(duration) || 0, 0.1)}s ease-in-out infinite ${
-        axis === 'x' ? 'xyflow-time4-move-x' : 'xyflow-time4-move-y'
-      }`,
+      animation: shouldAnimate
+        ? `${Math.max(Number(duration) || 0, 0.1)}s ease-in-out infinite ${
+            axis === 'x' ? 'xyflow-time4-move-x' : 'xyflow-time4-move-y'
+          }`
+        : undefined,
       '--xyflow-time4-start-offset': `${startOffset}px`,
       '--xyflow-time4-end-offset': `${endOffset}px`,
     } as CSSProperties;
@@ -82,14 +86,22 @@ export default function TimeLayout_1(props: any) {
     const resolvedCrossPadding = Number(crossPadding);
     const isCrossCentered = resolvedCrossPadding === -1;
     if (axis === 'y') {
-      baseStyle.top = `${padding ?? 0}px`;
+      if (isReverse) {
+        baseStyle.bottom = `${padding ?? 0}px`;
+      } else {
+        baseStyle.top = `${padding ?? 0}px`;
+      }
       baseStyle.left = isCrossCentered
         ? `calc(50% - ${(imageWidth ?? 40) / 2}px)`
         : `${resolvedCrossPadding || 0}px`;
       return baseStyle;
     }
 
-    baseStyle.left = `${padding ?? 0}px`;
+    if (isReverse) {
+      baseStyle.right = `${padding ?? 0}px`;
+    } else {
+      baseStyle.left = `${padding ?? 0}px`;
+    }
     baseStyle.top = isCrossCentered
       ? `calc(50% - ${(imageHeight ?? 40) / 2}px)`
       : `${resolvedCrossPadding || 0}px`;

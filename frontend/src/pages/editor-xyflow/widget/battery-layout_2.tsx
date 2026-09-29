@@ -139,8 +139,8 @@ export default function BatteryLayout_2(props: any) {
     const axis = animationType === 0 || animationType === 1 ? 'y' : 'x';
     const absDistance = Math.abs(distance ?? 0);
     const isReverse = animationType === 1 || animationType === 3;
-    const startOffset = isReverse ? absDistance : 0;
-    const endOffset = isReverse ? 0 : absDistance;
+    const startOffset = 0;
+    const endOffset = isReverse ? -absDistance : absDistance;
     const resolvedCrossPadding = Number(crossPadding);
     const resolvedPadding = Number(padding);
     const isCrossCentered = resolvedCrossPadding === -1;
@@ -162,6 +162,21 @@ export default function BatteryLayout_2(props: any) {
       '--xyflow-time4-start-offset': `${startOffset}px`,
       '--xyflow-time4-end-offset': `${endOffset}px`,
     } as CSSProperties;
+    const mainPadding = `${Number.isFinite(resolvedPadding) ? resolvedPadding : 0}px`;
+    if (axis === 'x') {
+      if (isReverse) {
+        baseStyle.left = 'auto';
+        baseStyle.right = mainPadding;
+      } else {
+        baseStyle.left = mainPadding;
+      }
+      baseStyle.top = isCrossCentered
+        ? `calc(50% - ${height / 2}px)`
+        : `${Number.isFinite(resolvedCrossPadding) ? resolvedCrossPadding : 0}px`;
+    } else if (isReverse) {
+      baseStyle.top = 'auto';
+      baseStyle.bottom = mainPadding;
+    }
     if (category === 0) {
       baseStyle.animation = `${Math.max(Number(duration) || 0, 0.1)}s ease-in-out infinite ${
         axis === 'x' ? 'xyflow-time4-move-x' : 'xyflow-time4-move-y'

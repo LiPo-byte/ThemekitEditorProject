@@ -935,6 +935,7 @@ export const WidgetDefaultConfig = {
                  },
                  "firstImageAnimation": {
                      "animationType": 3,
+                     "animationCategory": 0,
                      "padding": 4,
                      "crossPadding": 3,
                      "duration": 2,
@@ -946,6 +947,7 @@ export const WidgetDefaultConfig = {
                  },
                  "secondImageAnimation": {
                      "animationType": 2,
+                     "animationCategory": 0,
                      "padding": 18,
                      "crossPadding": 33,
                      "duration": 2,
@@ -973,6 +975,7 @@ export const WidgetDefaultConfig = {
                  },
                  "firstImageAnimation": {
                      "animationType": 3,
+                     "animationCategory": 0,
                      "padding": 0,
                      "crossPadding": 0,
                      "duration": 2,
@@ -984,6 +987,7 @@ export const WidgetDefaultConfig = {
                  },
                  "secondImageAnimation": {
                      "animationType": 2,
+                     "animationCategory": 0,
                      "padding": 30,
                      "crossPadding": 28,
                      "duration": 2,
@@ -1011,6 +1015,7 @@ export const WidgetDefaultConfig = {
                  },
                  "firstImageAnimation": {
                      "animationType": 3,
+                     "animationCategory": 0,
                      "padding": 2,
                      "crossPadding": 22,
                      "duration": 6,
@@ -1022,6 +1027,7 @@ export const WidgetDefaultConfig = {
                  },
                  "secondImageAnimation": {
                      "animationType": 2,
+                     "animationCategory": 0,
                      "padding": 8,
                      "crossPadding": 67,
                      "duration": 2,

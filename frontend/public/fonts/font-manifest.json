@@ -273,6 +273,13 @@
     "postscriptName": "HFComplex-Regular"
   },
   {
+    "file": "HFConfeito.ttf",
+    "family": "HFConfeito",
+    "subfamily": "Regular",
+    "fullName": "HFConfeito",
+    "postscriptName": "HFConfeito"
+  },
+  {
     "file": "HFConflix.ttf",
     "family": "HFConflix",
     "subfamily": "Regular",

@@ -410,7 +410,7 @@ export const collectWidgetExportFiles = async (
           sizeLabel: SIZE_LABEL_MAP[sizeNumber],
           platform,
           type,
-          mode: (selectedNodeData?.isGif || data?.isGif) ? 'dynamic' : 'static',
+          mode: (selectedNodeData?.isGif || data?.isGif || (type === 1 && isDynamic)) ? 'dynamic' : 'static',
         })
       : null;
     const sizeConfig = getSizeConfig(sizeNumber);

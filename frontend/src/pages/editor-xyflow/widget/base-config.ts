@@ -437,7 +437,7 @@ export const WIDGET_EXPORT_FILE_RULES: {
         static: {
           timejpg: { width: 310, height: 310 },
           timegif: { width: 310, height: 310 },
-          preview: { width: 269, height: 269 },
+          preview: { width: 310, height: 310 },
         },
         dynamic: {
           timejpg: { width: 310, height: 310 },
@@ -449,7 +449,7 @@ export const WIDGET_EXPORT_FILE_RULES: {
         static: {
           timejpg: { width: 658, height: 310 },
           timegif: { width: 658, height: 310 },
-          preview: { width: 571, height: 269 },
+          preview: { width: 658, height: 310 },
         },
         dynamic: {
           timejpg: { width: 658, height: 310 },
@@ -461,7 +461,7 @@ export const WIDGET_EXPORT_FILE_RULES: {
         static: {
           timejpg: { width: 658, height: 690 },
           timegif: { width: 658, height: 690 },
-          preview: { width: 571, height: 599 },
+          preview: { width: 658, height: 690 },
         },
         dynamic: {
           timejpg: { width: 658, height: 690 },
@@ -628,6 +628,44 @@ export const WIDGET_EXPORT_FILE_RULES: {
           timegif: { width: 571, height: 599 },
           preview: { width: 571, height: 599 },
           batteryjpg: { width: 658, height: 690 },
+        },
+        dynamic: {
+          timejpg: { width: 658, height: 690 },
+          timegif: { width: 571, height: 599 },
+          preview: { width: 571, height: 599 },
+        },
+      },
+    },
+    6: {
+      small: {
+        static: {
+          timejpg: { width: 310, height: 310 },
+          timegif: { width: 310, height: 310 },
+          preview: { width: 310, height: 310 },
+        },
+        dynamic: {
+          timejpg: { width: 310, height: 310 },
+          timegif: { width: 269, height: 269 },
+          preview: { width: 269, height: 269 },
+        },
+      },
+      medium: {
+        static: {
+          timejpg: { width: 658, height: 310 },
+          timegif: { width: 658, height: 310 },
+          preview: { width: 658, height: 310 },
+        },
+        dynamic: {
+          timejpg: { width: 658, height: 310 },
+          timegif: { width: 571, height: 269 },
+          preview: { width: 571, height: 269 },
+        },
+      },
+      large: {
+        static: {
+          timejpg: { width: 658, height: 690 },
+          timegif: { width: 658, height: 690 },
+          preview: { width: 658, height: 690 },
         },
         dynamic: {
           timejpg: { width: 658, height: 690 },
