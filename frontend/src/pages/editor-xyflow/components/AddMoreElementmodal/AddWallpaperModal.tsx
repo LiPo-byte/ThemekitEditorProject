@@ -6,6 +6,7 @@ import React, { useEffect, useState } from 'react';
 import { readVideoSize } from './AddStickerModal';
 import { WallpaperDefaultConfig } from '@/editor-core/defaultConfig';
 import { uploadProjectFile, uploadProjectImage, uploadProjectLottie } from '../../service';
+import LottieFolderUpload from '../LottieFolderUpload';
 
 const useStyles = createStyles(({ token, css }) => ({
   wrap: css`
@@ -510,7 +511,7 @@ const FileSlotRow: React.FC<{
       <span className={styles.label}>{spec.fileName}</span>
       <span className={styles.tip}>
         {spec.kind === 'lottie'
-          ? `.${spec.format} - 画布 ${spec.expectedWidth}×${spec.expectedHeight}`
+          ? `选择包含 json 与 images/ 的文件夹 - 画布 ${spec.expectedWidth}×${spec.expectedHeight}`
           : `.${spec.format} - ${spec.expectedWidth}×${spec.expectedHeight}`}
       </span>
       {file ? (
@@ -534,10 +535,14 @@ const FileSlotRow: React.FC<{
             onClick={() => onPick(null)}
           />
         </Flex>
+      ) : spec.kind === 'lottie' ? (
+        <LottieFolderUpload onPacked={onPick}>
+          {`upload ${spec.fileName}`}
+        </LottieFolderUpload>
       ) : (
         <Upload
           accept={
-            spec.kind === 'video' || spec.kind === 'lottie'
+            spec.kind === 'video'
               ? `.${spec.format}`
               : `.${spec.format},.jpeg`
           }

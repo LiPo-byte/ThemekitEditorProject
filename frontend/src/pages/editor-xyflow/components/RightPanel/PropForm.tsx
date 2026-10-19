@@ -65,6 +65,7 @@ import {
 } from '../../context';
 import { uploadProjectFile, uploadProjectLottie } from '../../service';
 import FontSelect from '../FontSelect';
+import LottieFolderUpload from '../LottieFolderUpload';
 
 const MIXED_VALUE = '__MIXED__';
 // type Color = GetProp<ColorPickerProps, 'value'>;
@@ -654,19 +655,17 @@ export const LottieUpload: React.FC<{
   // 多选时各节点的文件不一样，没法合并成一个上传态，直接不展示
   if (value === MIXED_VALUE) return null;
 
-  const onFileChangeHandler: UploadProps['onChange'] = async ({ fileList }) => {
-    const rawFile = fileList.slice(-1)[0]?.originFileObj;
-    if (!rawFile) return;
+  const onPacked = async (packedFile: File) => {
     if (!projectId) {
       message.error('项目未初始化，无法上传');
       return;
     }
     setUploading(true);
     try {
-      const { url } = await uploadProjectLottie(projectId, rawFile as File);
+      const { url } = await uploadProjectLottie(projectId, packedFile);
       onChange?.(url);
     } catch {
-      message.error('上传失败，请确认是有效的 .lottie 或 .json 文件');
+      message.error('上传失败，请确认文件夹内是有效的 Lottie json 与 images');
     } finally {
       setUploading(false);
     }
@@ -696,23 +695,14 @@ export const LottieUpload: React.FC<{
               />
             </Flex>
           ) : (
-            <Upload
-              accept=".lottie,.json"
-              maxCount={1}
-              fileList={[]}
-              beforeUpload={() => false}
-              onChange={onFileChangeHandler}
-            >
-                <Button variant="filled" color="default" loading={uploading}>
-                    <UploadOutlined />
-                    <Typography.Text
-                      style={{ width: 200 }}
-                      ellipsis={{ tooltip: title }}
-                    >
-                      {title}
-                    </Typography.Text>
-                </Button>
-            </Upload>
+            <LottieFolderUpload onPacked={onPacked} loading={uploading}>
+              <Typography.Text
+                style={{ width: 200 }}
+                ellipsis={{ tooltip: title }}
+              >
+                {title}
+              </Typography.Text>
+            </LottieFolderUpload>
           )}
         </Col>
       </Row>

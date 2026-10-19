@@ -279,3 +279,116 @@ export const packDotLottie = async (
 
   return zip.generateAsync({ type: 'blob', mimeType: 'application/zip' });
 };
+
+/** 与后端 upload-lottie 的 _MAX_LOTTIE_UPLOAD_BYTES 保持一致 */
+export const MAX_LOTTIE_UPLOAD_BYTES = 20 * 1024 * 1024;
+
+const PREFERRED_ANIMATION_NAMES = ['data.json', 'lottie.json'];
+const IMAGE_FILE_PATTERN = /\.(png|jpe?g|webp|gif|svg)$/i;
+
+const relativePathOf = (file: File) =>
+  (file.webkitRelativePath || file.name).replace(/\\/g, '/');
+
+const normalizePath = (path: string) => {
+  const parts: string[] = [];
+  for (const part of path.split('/')) {
+    if (!part || part === '.') continue;
+    if (part === '..') parts.pop();
+    else parts.push(part);
+  }
+  return parts.join('/');
+};
+
+export type PackLottieFolderResult = {
+  file: File;
+  animationPath: string;
+  imageCount: number;
+  /** json 里引用了、但文件夹里找不到的图片 */
+  missingImages: string[];
+};
+
+/**
+ * 文件夹（json + images/）→ .lottie。
+ * 动画 json 取层级最浅的那个，同层优先 data.json / lottie.json；
+ * 图片先按 json 目录 + asset.u + asset.p 精确匹配，找不到再按文件名兜底。
+ */
+export const packDotLottieFromFolder = async (
+  files: File[],
+): Promise<PackLottieFolderResult> => {
+  const entries = files.map((file) => ({ file, path: relativePathOf(file) }));
+  const depthOf = (path: string) => path.split('/').length;
+
+  const jsonEntries = entries
+    .filter((entry) => /\.json$/i.test(entry.path))
+    .sort((a, b) => {
+      const depthDiff = depthOf(a.path) - depthOf(b.path);
+      if (depthDiff) return depthDiff;
+      const rank = (path: string) => {
+        const index = PREFERRED_ANIMATION_NAMES.indexOf(
+          (path.split('/').pop() || '').toLowerCase(),
+        );
+        return index === -1 ? PREFERRED_ANIMATION_NAMES.length : index;
+      };
+      return rank(a.path) - rank(b.path) || a.path.localeCompare(b.path);
+    });
+  const animationEntry = jsonEntries[0];
+  if (!animationEntry) throw new Error('文件夹内未找到动画 json');
+
+  let animation: Record<string, any>;
+  try {
+    animation = JSON.parse(await animationEntry.file.text());
+  } catch {
+    throw new Error(`${animationEntry.path} 不是合法的 JSON`);
+  }
+  if (!animation || typeof animation !== 'object' || Array.isArray(animation)) {
+    throw new Error(`${animationEntry.path} 不是 Lottie 动画`);
+  }
+
+  const imageByPath = new Map<string, File>();
+  const imageByName = new Map<string, File>();
+  for (const entry of entries) {
+    if (!IMAGE_FILE_PATTERN.test(entry.path)) continue;
+    imageByPath.set(entry.path, entry.file);
+    const name = entry.path.split('/').pop() as string;
+    if (!imageByName.has(name)) imageByName.set(name, entry.file);
+  }
+
+  const jsonDir = animationEntry.path.slice(
+    0,
+    animationEntry.path.lastIndexOf('/') + 1,
+  );
+  const images = new Map<string, Blob>();
+  const missingImages: string[] = [];
+  const assets = Array.isArray(animation.assets) ? animation.assets : [];
+  for (const asset of assets) {
+    if (!asset || typeof asset.p !== 'string' || !asset.p) continue;
+    if (asset.p.startsWith('data:')) continue;
+    const name = asset.p.split('/').pop() || asset.p;
+    const fullPath = normalizePath(`${jsonDir}${asset.u || ''}${asset.p}`);
+    const matched = imageByPath.get(fullPath) ?? imageByName.get(name);
+    if (matched) images.set(name, matched);
+    else missingImages.push(name);
+  }
+
+  const folderName = animationEntry.path.includes('/')
+    ? animationEntry.path.split('/')[0]
+    : animationEntry.path.replace(/\.json$/i, '');
+  const packed = await packDotLottie(
+    { animation, images, imageDir: DEFAULT_LOTTIE_IMAGE_DIR },
+    { animationId: folderName },
+  );
+  if (packed.size > MAX_LOTTIE_UPLOAD_BYTES) {
+    throw new Error(
+      `打包后 ${(packed.size / 1024 / 1024).toFixed(1)}MB，超过 20MB 上限`,
+    );
+  }
+
+  return {
+    file: new File([packed], `${folderName || 'lottie'}.lottie`, {
+      type: 'application/zip',
+    }),
+    animationPath: animationEntry.path,
+    imageCount: images.size,
+    missingImages,
+  };
+};
