@@ -27,11 +27,13 @@ export type CropMediaByUrlOptions = {
   gifBackgroundColor?: string | null;
   /** 为 true 时不产出 jpeg（gif 仍照常输出），jpegBlob 恒为 null */
   skipJpeg?: boolean;
+  /** 静态图（jpegBlob）的编码格式，默认 jpeg；png 时不铺白底，保留透明 */
+  stillMimeType?: 'image/jpeg' | 'image/png';
 };
 
 export type CropMediaByUrlResult = {
   blob: Blob | null;
-  mimeType: 'image/gif' | 'image/jpeg';
+  mimeType: 'image/gif' | 'image/jpeg' | 'image/png';
   isGif: boolean;
   width: number;
   height: number;
@@ -366,6 +368,7 @@ export const cropMediaByUrl = async (
       ? (options.renderScale as number)
       : 1;
   const resizeMode = options.resizeMode ?? 'crop';
+  const stillMimeType = options.stillMimeType ?? 'image/jpeg';
   const gifMinDelayMs = Math.max(1, Math.round(options.gifMinDelayMs ?? 20));
   const targetElement = options.targetElement;
   const captureElement =
@@ -527,7 +530,7 @@ export const cropMediaByUrl = async (
     const jpegBlob = jpegFrameCanvas
       ? await canvasToBlob(
           jpegFrameCanvas,
-          'image/jpeg',
+          stillMimeType,
           options.jpegQuality ?? 0.92,
         )
       : null;
@@ -572,7 +575,7 @@ export const cropMediaByUrl = async (
     outputScale,
     renderScale,
     resizeMode,
-    backgroundColor: '#ffffff',
+    backgroundColor: stillMimeType === 'image/png' ? null : '#ffffff',
   });
   const normalizedOutputCanvas = resizeCanvasTo(
     outputCanvas,
@@ -581,12 +584,12 @@ export const cropMediaByUrl = async (
   );
   const blob = await canvasToBlob(
     normalizedOutputCanvas,
-    'image/jpeg',
+    stillMimeType,
     options.jpegQuality ?? 0.92,
   );
   return {
     blob,
-    mimeType: 'image/jpeg',
+    mimeType: stillMimeType,
     isGif: false,
     width: normalizedOutputCanvas.width,
     height: normalizedOutputCanvas.height,

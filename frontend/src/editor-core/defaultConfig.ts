@@ -248,6 +248,9 @@ export const WidgetDefaultConfig = {
                         "textHeight":24,
                         "textColor":"#000000",
                         "alpha":1.0
+                    },
+                    "AmAndPm": {
+                      show: true,
                     }
                 },
                 {
@@ -263,6 +266,9 @@ export const WidgetDefaultConfig = {
                         "textHeight":29,
                         "textColor":"#000000",
                         "alpha":1.0
+                    },
+                    "AmAndPm": {
+                      show: true,
                     }
                 },
                 {
@@ -278,6 +284,9 @@ export const WidgetDefaultConfig = {
                         "textHeight":47,
                         "textColor":"#000000",
                         "alpha":1.0
+                    },
+                    "AmAndPm": {
+                      show: true,
                     }
                 }
           ]
@@ -302,6 +311,9 @@ export const WidgetDefaultConfig = {
                         "textHeight":24,
                         "textColor":"#000000",
                         "alpha":1.0
+                    },
+                    "AmAndPm": {
+                      show: true,
                     }
                 },
                 {
@@ -317,6 +329,9 @@ export const WidgetDefaultConfig = {
                         "textHeight":29,
                         "textColor":"#000000",
                         "alpha":1.0
+                    },
+                    "AmAndPm": {
+                      show: true,
                     }
                 },
                 {
@@ -332,6 +347,9 @@ export const WidgetDefaultConfig = {
                         "textHeight":47,
                         "textColor":"#000000",
                         "alpha":1.0
+                    },
+                    "AmAndPm": {
+                      show: true,
                     }
                 }
           ]

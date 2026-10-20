@@ -368,6 +368,12 @@ export const collectWidgetExportFiles = async (
     }
   }
 
+  const pngWidgetTypes = [17];
+  const musicPlayerSourceSizeMap: any = {
+    2: { width: 220, height: 220 },
+    3: { width: 268, height: 268 },
+  };
+  const timeStillExt = pngWidgetTypes.includes(Number(type)) ? 'png' : 'jpg';
   for (let index = 0; index < childNodes.length; index += 1) {
     const childNode = childNodes[index] as any;
     const childNodeId = String(childNode?.id ?? '');
@@ -445,6 +451,7 @@ export const collectWidgetExportFiles = async (
       renderScale: 2,
       resizeMode: 'stretch',
       skipJpeg: skipTimeJpg,
+      stillMimeType: pngWidgetTypes.includes(type) ? 'image/png' : 'image/jpeg',
     });
     if (!jpegBlob && !gifBlob) {
       pushLine(
@@ -456,10 +463,10 @@ export const collectWidgetExportFiles = async (
     } else {
       const expectedFilename = `widgets_${sizeLabel}_${SOURCENAME_TYPE_WIDGET_MAP[type] || TYPE_WIDGET_MAP[type]}`;
       if (jpegBlob) {
-        pushFile(`${expectedFilename}.jpg`, jpegBlob);
+        pushFile(`${expectedFilename}.${timeStillExt}`, jpegBlob);
         pushLine(
           'info',
-          `${expectedFilename}.jpg ${formatSizeText(timejpgWidth, timejpgHeight)}`,
+          `${expectedFilename}.${timeStillExt} ${formatSizeText(timejpgWidth, timejpgHeight)}`,
         );
       }
       if (gifBlob) {
@@ -626,7 +633,8 @@ export const collectWidgetExportFiles = async (
 
     const musicPlayerSource = data?.player?.source;
     if (musicPlayerSource) {
-      const musicPlayerBlob = await toPngBlobFromUrl(musicPlayerSource);
+      const wh = musicPlayerSourceSizeMap[sizeNumber] || {};
+      const musicPlayerBlob = await toPngBlobFromUrl(musicPlayerSource, wh);
       pushFile(`widgets_${sizeLabel}_music_player.png`, musicPlayerBlob);
     }
     if (Array.isArray(data?.appLinks) && data?.appLinksSource) {

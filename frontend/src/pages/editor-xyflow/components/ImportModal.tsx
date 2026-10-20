@@ -844,7 +844,19 @@ const ImportModal: React.FC<Props> = ({ open, onClose }) => {
         item.weekday.show = true;
       }
       if (item.AmAndPm) {
-        item.AmAndPm.show = true;
+        // Time 按包里的值走，缺 show 时视为开启；其余组件维持导入即开启
+        if (type !== 1 || typeof item.AmAndPm.show !== 'boolean') {
+          item.AmAndPm.show = true;
+        }
+      } else if (
+        type === 1 &&
+        Number(item.layoutType ?? 0) === 0 &&
+        !item.day &&
+        !item.date
+      ) {
+        // Time 的 Single Row 与 Double Row 同为 layoutType 0，只能靠有无 day/date 区分；
+        // 只给 Single Row 补，保持导入前「显示 AM」的效果，并让右侧面板能开关
+        item.AmAndPm = { show: true };
       } else if (type === 4) {
         // Digital 的老包/外部包可能整个缺 AmAndPm，补一份默认值（默认关闭），
         // 让右侧面板的 hasKey('AmAndPm') 能显示这块配置供手动开启

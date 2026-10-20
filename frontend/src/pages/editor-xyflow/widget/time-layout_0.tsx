@@ -102,7 +102,9 @@ export default function TimeLayout_1(props: any) {
       />
       { data.time && (
         <span style={getTextStyle(data.time)}>
-          { !data.day && !data.date ? '10:09 AM' : '10:09'}
+          {(data.AmAndPm ? data.AmAndPm.show : !data.day && !data.date)
+            ? '10:09 AM'
+            : '10:09'}
         </span>
       )}
       {data.day && (

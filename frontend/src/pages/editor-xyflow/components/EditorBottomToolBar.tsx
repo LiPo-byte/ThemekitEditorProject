@@ -2,7 +2,7 @@ import React from 'react';
 import { createStyles } from 'antd-style';
 import {
   useEditorBottomToolBarVisible,
-  useEditorCore,
+  // useEditorCore,
   // useEditorCoreLoading,
   useEditorImportModalOpenSetter,
   useEditorLeftPanlOpen,
@@ -139,6 +139,11 @@ const EditorBottomToolBar: React.FC = () => {
                 {/* <Button type='text' onClick={() => { onToggleLeftPanl('wallpaper'); }} >Wallpaper</Button> */}
                 <Button type={addLockPackModalOpen ? 'primary' : 'text'} onClick={onToggleAddLockPackModal} >Lock Pack</Button>
                 <Button type={addThemeModalOpen ? 'primary' : 'text'} onClick={onToggleAddThemeModal} >Theme</Button>
+                <div style={{
+                  width: 1,
+                  height: 30,
+                  background: 'rgba(5,5,5,0.06)',
+                }}></div>
                 <Button type={addMoreElementModalOpen ? 'primary' : 'text'} onClick={onToggleAddMoreElementModal} >More</Button>
                 <Button
                   color={importModalOpen ? 'primary' : 'default'}

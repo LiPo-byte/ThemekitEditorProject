@@ -11,7 +11,7 @@ export default function LauncherLayout_8(props: any) {
   const scale = props.scale || 1;
   if (!data) return null;
   const size = data.size;
-  const paddingSize: any = {1: 16, 2: 20, 3: 28};
+  const paddingSize: any = {1: 16, 2: 20, 3: 20};
   const cropToolOpen = useEditorCropToolOpen();
   const cropEditingNodeId = useEditorCropEditingNodeId();
   const isCropEditingNode = cropToolOpen && cropEditingNodeId === props.id;
@@ -101,7 +101,7 @@ export default function LauncherLayout_8(props: any) {
       )}
       {size === 3 && (
         <div style={{
-          padding: '20px 0',
+          padding: '30px 0 29px 0',
           width: '100%',
         }}>
           <GridSpanLayout style={{ position: 'relative', zIndex: 2, width: '100%' }} rows={4} cols={4} gap={8}>

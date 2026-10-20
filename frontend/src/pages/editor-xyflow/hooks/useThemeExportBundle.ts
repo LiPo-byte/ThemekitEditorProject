@@ -175,6 +175,27 @@ const withExportIndex = (
   return `${filename.slice(0, dot)}_${index}${filename.slice(dot)}`;
 };
 
+/**
+ * 多组件导出时，spec 内 sizes[].name 与文件名同步追加 _N。
+ * 导入后再导出的 name 可能已带 _N，先去掉再追加，避免叠成 _2_1。
+ */
+const appendSpecSizeNameIndex = async (blob: Blob, index: number) => {
+  try {
+    const spec = JSON.parse(await blob.text());
+    if (!Array.isArray(spec?.sizes)) return blob;
+    spec.sizes = spec.sizes.map((item: any) =>
+      typeof item?.name === 'string' && item.name
+        ? { ...item, name: `${item.name.replace(/_\d+$/, '')}_${index}` }
+        : item,
+    );
+    return new Blob([JSON.stringify(spec, null, 2)], {
+      type: 'application/json',
+    });
+  } catch {
+    return blob;
+  }
+};
+
 /** 解析 selectElements.widgets 条目 → platform_group id */
 const resolveWidgetPlatformGroupId = (
   nodes: FlowNode[],
@@ -237,7 +258,11 @@ const collectThemeWidgetAssets = async (
     }
     for (const file of files) {
       const filename = withExportIndex(file.filename, index, total);
-      result.push({ filename, blob: file.blob });
+      const blob =
+        total > 1 && file.filename === 'widgets_spec.json'
+          ? await appendSpecSizeNameIndex(file.blob, index)
+          : file.blob;
+      result.push({ filename, blob });
       pushLine('success', `widget 资源: [${selectionKey}] → ${filename}`);
     }
   }
