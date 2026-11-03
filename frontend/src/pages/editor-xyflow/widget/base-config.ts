@@ -724,3 +724,26 @@ export const WIDGET_EXPORT_SKIP_TIMEJPG_TYPES: number[] = [13];
 
 export const shouldSkipWidgetTimeJpg = (type: unknown) =>
   WIDGET_EXPORT_SKIP_TIMEJPG_TYPES.includes(Number(type));
+
+const uniformExportRule = (width: number, height: number): WidgetExportRule => ({
+  timejpg: { width, height },
+  timegif: { width, height },
+  preview: { width, height },
+});
+
+/**
+ * 按 平台 + type + layoutType 覆盖导出尺寸，优先级高于 WIDGET_EXPORT_FILE_RULES。
+ * key 格式：`${type}_${layoutType}`
+ */
+export const WIDGET_EXPORT_LAYOUT_FILE_RULES: Partial<
+  Record<WidgetPlatform, Record<string, Partial<Record<WidgetSizeLabel, WidgetExportRuleGroup>>>>
+> = {
+  ios: {
+    // Calendar Layout2 iOS：isGif 为 false 但带动画，主图与 preview 都是 269 体系（widget_type_2_layout_2_jsontype_1.yaml）
+    '2_2': {
+      small: { static: uniformExportRule(269, 269), dynamic: uniformExportRule(269, 269) },
+      medium: { static: uniformExportRule(571, 269), dynamic: uniformExportRule(571, 269) },
+      large: { static: uniformExportRule(571, 599), dynamic: uniformExportRule(571, 599) },
+    },
+  },
+};

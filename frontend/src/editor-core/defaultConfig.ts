@@ -3198,7 +3198,7 @@ export const WidgetDefaultConfig = {
                      "textSize":66,
                      "textHeight":78,
                      "textColor": "#BD1E2C"
-                 },        
+                 },
                  "days": {
                      "font":"HelveticaNeue-Bold",
                      "textSize":14,
@@ -3206,7 +3206,7 @@ export const WidgetDefaultConfig = {
                      "textColor": "#BD1E2C"
                  },
                  "title": {
-                    //  "content":"Halloween",
+                     "content":"Halloween",
                      "font":"HelveticaNeue-Bold",
                      "textSize":16,
                      "textHeight":19,
@@ -3234,7 +3234,7 @@ export const WidgetDefaultConfig = {
                      "textColor": "#BD1E2C"
                  },
                  "title": {
-                    //  "content":"Halloween",
+                     "content":"Halloween",
                      "font":"HelveticaNeue-Bold",
                      "textSize":24,
                      "textHeight":28,
@@ -3262,7 +3262,7 @@ export const WidgetDefaultConfig = {
                      "textColor": "#BD1E2C"
                  },
                  "title": {
-                    //  "content":"Halloween",
+                     "content":"Halloween",
                      "font":"HelveticaNeue-Bold",
                      "textSize":34,
                      "textHeight":40,
@@ -3298,7 +3298,7 @@ export const WidgetDefaultConfig = {
                      "textColor": "#BD1E2C"
                  },
                  "title": {
-                    //  "content":"Halloween",
+                     "content":"Halloween",
                      "font":"HelveticaNeue-Bold",
                      "textSize":16,
                      "textHeight":19,
@@ -3326,7 +3326,7 @@ export const WidgetDefaultConfig = {
                      "textColor": "#BD1E2C"
                  },
                  "title": {
-                    //  "content":"Halloween",
+                     "content":"Halloween",
                      "font":"HelveticaNeue-Bold",
                      "textSize":24,
                      "textHeight":28,
@@ -3354,7 +3354,7 @@ export const WidgetDefaultConfig = {
                      "textColor": "#BD1E2C"
                  },
                  "title": {
-                    //  "content":"Halloween",
+                     "content":"Halloween",
                      "font":"HelveticaNeue-Bold",
                      "textSize":34,
                      "textHeight":40,

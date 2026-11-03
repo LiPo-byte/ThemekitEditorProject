@@ -20,6 +20,7 @@ export default function TimeLayout_1(props: any) {
   if (!data) return null;
 
   const textAlign = data.textAlignment || data.time.textAlignment;
+  const isVerticalAlign = Number(data.size) === 2;
   const getTextStyle = (textData?: any) => ({
     fontSize: textData?.textSize ?? 14,
     fontFamily: resolveWidgetFontFamily(props.parentId, textData?.font),
@@ -31,7 +32,13 @@ export default function TimeLayout_1(props: any) {
     whiteSpace: 'nowrap',
     left: '16px',
     right: '16px',
-    bottom: '16px',
+    ...(!isVerticalAlign
+      ? { bottom: '16px' }
+      : textAlign === 1
+        ? { top: '16px' }
+        : textAlign === 2
+          ? { top: '50%', transform: 'translateY(-50%)' }
+          : { bottom: '16px' }),
   });
 
   const containerStyle:any = useMemo(() => {
@@ -40,7 +47,9 @@ export default function TimeLayout_1(props: any) {
       overflow: isCropEditingNode ? 'visible' : 'hidden',
       borderRadius: `${data.radius ?? 0}px`,
       position: 'relative' as const,
-      textAlign: textAlign === 1 ? 'left' : (textAlign === 2 ? 'center' : 'right'),
+      textAlign: isVerticalAlign
+        ? 'right'
+        : (textAlign === 1 ? 'left' : (textAlign === 2 ? 'center' : 'right')),
     };
   }, [data, isCropEditingNode])
 

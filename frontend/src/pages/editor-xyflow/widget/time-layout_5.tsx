@@ -191,6 +191,7 @@ export default function TimeLayout_5(props: any) {
     opacity: opacity || 1,
   });
 
+  const smallTimeHeight = isAndroid ? 18 : data.time.textHeight
   return (
     <div className={`size_${data?.size}`} style={{
         ...containerStyle,
@@ -218,7 +219,7 @@ export default function TimeLayout_5(props: any) {
               left: 22,
               top: 127,
               width: 112,
-              height: 18,
+              height: smallTimeHeight,
               display: 'flex',
               zIndex: 9,
             }}
@@ -226,12 +227,12 @@ export default function TimeLayout_5(props: any) {
             <div
               style={{
                 width: 40,
-                height: 18,
+                height: smallTimeHeight,
                 backgroundColor: resolveHexColorWithAlpha(data?.other?.backgroundColor, data?.other?.alpha) || '#000000',
                 display: 'flex',
                 alignItems: 'center',
                 justifyContent: 'center',
-                borderRadius: '9px',
+                borderRadius: smallTimeHeight/2,
                 marginRight: '2px',
                 ...getTextStyle({
                   ...data.time,
@@ -243,12 +244,12 @@ export default function TimeLayout_5(props: any) {
             <div
               style={{
                 width: 72,
-                height: 18,
+                height: smallTimeHeight,
                 backgroundColor: resolveHexColorWithAlpha(data?.other?.backgroundColor, data?.other?.alpha) || '#000000',
                 display: 'flex',
                 alignItems: 'center',
                 justifyContent: 'center',
-                borderRadius: '9px',
+                borderRadius: smallTimeHeight/2,
                 ...getTextStyle({
                   ...data.time,
                 }),

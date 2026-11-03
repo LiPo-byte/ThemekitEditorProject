@@ -111,6 +111,7 @@ export default function CalendarLayout_0(props: any) {
             const color = i === 17 ? data.calendar.textColor_now : (
               i < 17 ? data.calendar.textColor_past : data.calendar.textColor_future
             );
+            const opacity = i < 17 ? 0.6 : 1;
 
             if (i <= 0) {
               return (
@@ -201,6 +202,7 @@ export default function CalendarLayout_0(props: any) {
                   fontSize,
                   fontFamily,
                   color,
+                  opacity,
                 }}
               >
                 {i}

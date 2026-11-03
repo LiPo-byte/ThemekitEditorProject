@@ -15,6 +15,7 @@ import {
   SOURCENAME_TYPE_WIDGET_MAP,
   TYPE_WIDGET_MAP,
   WIDGET_EXPORT_FILE_RULES,
+  WIDGET_EXPORT_LAYOUT_FILE_RULES,
   shouldSkipWidgetTimeJpg,
   type WidgetExportMode,
   type WidgetPlatform,
@@ -41,6 +42,8 @@ export type WidgetExportFile = {
 type SizeLabel = WidgetSizeLabel;
 
 const EXPORT_JPEG_QUALITY = 1;
+/** gif.js 取样步长：越小调色板越准、色差越小，导出越慢；不开 dither，避免逐帧噪点闪烁和体积膨胀 */
+const EXPORT_GIF_QUALITY = 10;
 const EXPORT_PREVIEW_SCALE = 3;
 
 const SIZE_LABEL_MAP: Record<number, SizeLabel> = {
@@ -240,11 +243,15 @@ const getExportRule = (params: {
   sizeLabel: SizeLabel;
   platform: WidgetPlatform | null;
   type: number;
+  layoutType: number;
   mode: WidgetExportMode;
 }) => {
-  const { sizeLabel, platform, type, mode } = params;
+  const { sizeLabel, platform, type, layoutType, mode } = params;
 
   if (platform) {
+    const byTypeLayout =
+      WIDGET_EXPORT_LAYOUT_FILE_RULES[platform]?.[`${type}_${layoutType}`]?.[sizeLabel]?.[mode];
+    if (byTypeLayout) return byTypeLayout;
     const platformRules = WIDGET_EXPORT_FILE_RULES[platform];
     const byLayout = platformRules?.[type]?.[sizeLabel]?.[mode];
     if (byLayout) return byLayout;
@@ -416,7 +423,8 @@ export const collectWidgetExportFiles = async (
           sizeLabel: SIZE_LABEL_MAP[sizeNumber],
           platform,
           type,
-          mode: (selectedNodeData?.isGif || data?.isGif || (type === 1 && isDynamic)) ? 'dynamic' : 'static',
+          layoutType: Number(data?.layoutType ?? 0),
+          mode: (selectedNodeData?.isGif || data?.isGif || ((type === 1 ||  type === 2) && isDynamic)) ? 'dynamic' : 'static',
         })
       : null;
     const sizeConfig = getSizeConfig(sizeNumber);
@@ -540,6 +548,7 @@ export const collectWidgetExportFiles = async (
           sourceUrl: source,
           scale: EXPORT_PREVIEW_SCALE,
           jpegQuality: EXPORT_JPEG_QUALITY,
+          gifQuality: EXPORT_GIF_QUALITY,
           outputWidth: previewWidth,
           outputHeight: previewHeight,
           // preview 的帧数与播放速度必须和源 GIF 一致，不接受固定 fps 重采样后的截断
@@ -576,6 +585,7 @@ export const collectWidgetExportFiles = async (
           frameCount: batterySources.length,
           onFrame: (frameIndex) => setWidgetCaptureFrameIndex(frameIndex),
           scale: EXPORT_PREVIEW_SCALE,
+          gifQuality: EXPORT_GIF_QUALITY,
           outputWidth: previewWidth,
           outputHeight: previewHeight,
         });

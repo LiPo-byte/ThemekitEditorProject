@@ -32,10 +32,10 @@ export default function TimeLayout_1(props: any) {
     marginTop: (textData?.topSpacing || 0) + 'px',
     marginBottom: (textData?.bottomSpacing || 0) + 'px',
   });
-  const getTimeStyle:any = (textData?: any) => ({
-    textAlign:
-      textData.textAlignment === 1 ? 'left' : (data.time.textAlignment === 2 ? 'center' : 'right')
-  });
+  // const getTimeStyle:any = (textData?: any) => ({
+  //   textAlign:
+  //     textData.textAlignment === 1 ? 'left' : (data.time.textAlignment === 2 ? 'center' : 'right')
+  // });
   const batteryStyle = useMemo(() => {
     const batteryColor = data?.battery?.textColor ?? '#111827';
     const batteryFillColor = data?.battery?.backgroundColor ?? batteryColor;
@@ -110,12 +110,16 @@ export default function TimeLayout_1(props: any) {
   }, [data, isCropEditingNode])
 
   const timeElement = useMemo(() => {
-    if (data.time.textAlignment === 2) {
+    if (data.size === 2) {
         return (
             <div style={{
+                textAlign: 'right',
                 ...getTextStyle(data.time),
-                ...getTimeStyle(data.time),
-                // marginBottom: data.size === 1 ? '4px' : '10px'
+                position: 'absolute',
+                left: 16,
+                right: 16,
+                bottom: 16,
+                height: 'auto',
             }}>
                 10:09
             </div>
@@ -124,8 +128,9 @@ export default function TimeLayout_1(props: any) {
     return (
         <>
             <div style={{
+              textAlign: 'right',
                 ...getTextStyle(data.time),
-                ...getTimeStyle(data.time),
+                // ...getTimeStyle(data.time),
                 // marginBottom: data.size === 1 ? '4px' : '10px'
             }}>
                 10 <br />
@@ -161,16 +166,25 @@ export default function TimeLayout_1(props: any) {
         </div>
       </div>
       { data.time && timeElement}
-      {data.day && (
-        <div style={{ ...getTextStyle(data.day) }}>
-          Wednesday
-        </div>
-      )}
-      {data.date && (
-        <div style={getTextStyle(data.date)}>
-          March 23
-        </div>
-      )}
+      <div style={{
+        position: 'absolute',
+        left: 16,
+        right: 16,
+        bottom: data.size === 3 ? 32 : 16,
+      }}>
+        {data.day && (
+          <div style={{
+            ...getTextStyle(data.day)
+            }}>
+            Wednesday
+          </div>
+        )}
+        {data.date && (
+          <div style={getTextStyle(data.date)}>
+            March 23
+          </div>
+        )}
+      </div>
     </div>
   );
 }
