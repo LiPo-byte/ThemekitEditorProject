@@ -39,14 +39,14 @@ export const WidgetDefaultConfig = {
                     "time":{
                         "font":"AvenirNext-HeavyItalic",
                         "textSize":28,
-                        "textHeight":24,
+                        "textHeight":38,
                         "textColor":"#000000",
                         "alpha":1.0
                     },
                     "day" :{
                         "font":"AvenirNext-Bold",
                         "textSize":20,
-                        "textHeight":18,
+                        "textHeight":27,
                         "textColor":"#000000",
                         "alpha":1.0,
                           "topSpacing":10,
@@ -55,7 +55,7 @@ export const WidgetDefaultConfig = {
                     "date":{
                         "font":"AvenirNext-Bold",
                         "textSize":16,
-                        "textHeight":15,
+                        "textHeight":22,
                         "textColor":"#000000",
                         "alpha":1.0
                     }
@@ -70,14 +70,14 @@ export const WidgetDefaultConfig = {
                     "time":{
                         "font":"AvenirNext-Bold",
                         "textSize":32,
-                        "textHeight":29,
+                        "textHeight":44,
                         "textColor":"#000000",
                         "alpha":1.0
                     },
                     "day" :{
                         "font":"AvenirNext-Bold",
                         "textSize":28,
-                        "textHeight":25,
+                        "textHeight":38,
                         "textColor":"#000000",
                         "alpha":1.0,
                           "topSpacing":14,
@@ -86,7 +86,7 @@ export const WidgetDefaultConfig = {
                     "date":{
                         "font":"AvenirNext-Bold",
                         "textSize":18,
-                        "textHeight":16,
+                        "textHeight":25,
                         "textColor":"#000000",
                         "alpha":1.0
                     }
@@ -101,14 +101,14 @@ export const WidgetDefaultConfig = {
                     "time":{
                         "font":"AvenirNext-Bold",
                         "textSize":54,
-                        "textHeight":47,
+                        "textHeight":74,
                         "textColor":"#000000",
                         "alpha":1.0
                     },
                     "day" :{
                         "font":"AvenirNext-Bold",
                         "textSize":38,
-                        "textHeight":33,
+                        "textHeight":52,
                         "textColor":"#000000",
                         "alpha":1.0,
                           "topSpacing":20,
@@ -117,7 +117,7 @@ export const WidgetDefaultConfig = {
                     "date":{
                         "font":"AvenirNext-Bold",
                         "textSize":30,
-                        "textHeight":26,
+                        "textHeight":41,
                         "textColor":"#000000",
                         "alpha":1.0
                     }
@@ -141,14 +141,14 @@ export const WidgetDefaultConfig = {
                     "time":{
                         "font":"AvenirNext-Bold",
                         "textSize":28,
-                        "textHeight":24,
+                        "textHeight":38,
                         "textColor":"#000000",
                         "alpha":1.0
                     },
                     "day" :{
                         "font":"AvenirNext-Bold",
                         "textSize":20,
-                        "textHeight":18,
+                        "textHeight":27,
                         "textColor":"#000000",
                         "alpha":1.0,
                           "topSpacing":10,
@@ -157,7 +157,7 @@ export const WidgetDefaultConfig = {
                     "date":{
                         "font":"AvenirNext-Bold",
                         "textSize":16,
-                        "textHeight":15,
+                        "textHeight":22,
                         "textColor":"#000000",
                         "alpha":1.0
                     }
@@ -172,14 +172,14 @@ export const WidgetDefaultConfig = {
                     "time":{
                         "font":"AvenirNext-Bold",
                         "textSize":32,
-                        "textHeight":29,
+                        "textHeight":44,
                         "textColor":"#000000",
                         "alpha":1.0
                     },
                     "day" :{
                         "font":"AvenirNext-Bold",
                         "textSize":28,
-                        "textHeight":25,
+                        "textHeight":38,
                         "textColor":"#000000",
                         "alpha":1.0,
                           "topSpacing":14,
@@ -188,7 +188,7 @@ export const WidgetDefaultConfig = {
                     "date":{
                         "font":"AvenirNext-Bold",
                         "textSize":18,
-                        "textHeight":16,
+                        "textHeight":25,
                         "textColor":"#000000",
                         "alpha":1.0
                     }
@@ -203,14 +203,14 @@ export const WidgetDefaultConfig = {
                     "time":{
                         "font":"AvenirNext-Bold",
                         "textSize":54,
-                        "textHeight":47,
+                        "textHeight":74,
                         "textColor":"#000000",
                         "alpha":1.0
                     },
                     "day" :{
                         "font":"AvenirNext-Bold",
                         "textSize":38,
-                        "textHeight":33,
+                        "textHeight":52,
                         "textColor":"#000000",
                         "alpha":1.0,
                           "topSpacing":20,
@@ -219,7 +219,7 @@ export const WidgetDefaultConfig = {
                     "date":{
                         "font":"AvenirNext-Bold",
                         "textSize":30,
-                        "textHeight":26,
+                        "textHeight":41,
                         "textColor":"#000000",
                         "alpha":1.0
                     }
@@ -245,7 +245,7 @@ export const WidgetDefaultConfig = {
                     "time":{
                         "font":"AvenirNext-Bold",
                         "textSize":28,
-                        "textHeight":24,
+                        "textHeight":38,
                         "textColor":"#000000",
                         "alpha":1.0
                     },
@@ -263,7 +263,7 @@ export const WidgetDefaultConfig = {
                     "time":{
                         "font":"AvenirNext-Bold",
                         "textSize":32,
-                        "textHeight":29,
+                        "textHeight":44,
                         "textColor":"#000000",
                         "alpha":1.0
                     },
@@ -281,7 +281,7 @@ export const WidgetDefaultConfig = {
                     "time":{
                         "font":"AvenirNext-Bold",
                         "textSize":54,
-                        "textHeight":47,
+                        "textHeight":74,
                         "textColor":"#000000",
                         "alpha":1.0
                     },
@@ -308,7 +308,7 @@ export const WidgetDefaultConfig = {
                     "time":{
                         "font":"AvenirNext-Bold",
                         "textSize":28,
-                        "textHeight":24,
+                        "textHeight":38,
                         "textColor":"#000000",
                         "alpha":1.0
                     },
@@ -326,7 +326,7 @@ export const WidgetDefaultConfig = {
                     "time":{
                         "font":"AvenirNext-Bold",
                         "textSize":32,
-                        "textHeight":29,
+                        "textHeight":44,
                         "textColor":"#000000",
                         "alpha":1.0
                     },
@@ -344,7 +344,7 @@ export const WidgetDefaultConfig = {
                     "time":{
                         "font":"AvenirNext-Bold",
                         "textSize":54,
-                        "textHeight":47,
+                        "textHeight":74,
                         "textColor":"#000000",
                         "alpha":1.0
                     },
@@ -374,7 +374,7 @@ export const WidgetDefaultConfig = {
                         "textAlignment":3,
                         "font":"AvenirNext-Heavy",
                         "textSize":43,
-                        "textHeight":75,
+                        "textHeight":59,
                         "textColor":"#8C511B",
                         "alpha":1.0
                     },
@@ -390,7 +390,7 @@ export const WidgetDefaultConfig = {
                     "date":{
                         "font":"PingFangSC-Semibold",
                         "textSize":11,
-                        "textHeight":14,
+                        "textHeight":15,
                         "textColor":"#8C511B",
                         "alpha":1.0
                     }
@@ -407,14 +407,14 @@ export const WidgetDefaultConfig = {
                         "textAlignment":3,
                         "font":"AvenirNext-HeavyItalic",
                         "textSize":53,
-                        "textHeight":85,
+                        "textHeight":72,
                         "textColor":"#8C511B",
                         "alpha":1.0
                     },
                     "day" :{
                         "font":"PingFangSC-Semibold",
                         "textSize":20,
-                        "textHeight":24,
+                        "textHeight":28,
                         "textColor":"#8C511B",
                         "alpha":1.0,
                         "topSpacing":0,
@@ -423,7 +423,7 @@ export const WidgetDefaultConfig = {
                     "date":{
                         "font":"PingFangSC-Semibold",
                         "textSize":13,
-                        "textHeight":15,
+                        "textHeight":18,
                         "textColor":"#8C511B",
                         "alpha":1.0
                     }
@@ -440,14 +440,14 @@ export const WidgetDefaultConfig = {
                         "textAlignment":3,
                         "font":"AvenirNext-HeavyItalic",
                         "textSize":110,
-                        "textHeight":160,
+                        "textHeight":150,
                         "textColor":"#8C511B",
                         "alpha":1.0
                     },
                     "day" :{
                         "font":"PingFangSC-Semibold",
                         "textSize":33,
-                        "textHeight":41,
+                        "textHeight":46,
                         "textColor":"#8C511B",
                         "alpha":1.0,
                          "topSpacing":18,
@@ -456,7 +456,7 @@ export const WidgetDefaultConfig = {
                     "date":{
                         "font":"PingFangSC-Semibold",
                         "textSize":22,
-                        "textHeight":25,
+                        "textHeight":31,
                         "textColor":"#8C511B",
                         "alpha":1.0
                     }
@@ -481,7 +481,7 @@ export const WidgetDefaultConfig = {
                           "textAlignment":3,
                           "font":"AvenirNext-Heavy",
                           "textSize":43,
-                          "textHeight": 75,
+                          "textHeight": 59,
                           "textColor":"#8C511B",
                           "alpha":1.0
                       },
@@ -497,7 +497,7 @@ export const WidgetDefaultConfig = {
                       "date":{
                           "font":"PingFangSC-Semibold",
                           "textSize":11,
-                          "textHeight":14,
+                          "textHeight":15,
                           "textColor":"#8C511B",
                           "alpha":1.0
                       }
@@ -514,14 +514,14 @@ export const WidgetDefaultConfig = {
                           "textAlignment":3,
                           "font":"AvenirNext-HeavyItalic",
                           "textSize":53,
-                          "textHeight":85,
+                          "textHeight":72,
                           "textColor":"#8C511B",
                           "alpha":1.0
                       },
                       "day" :{
                           "font":"PingFangSC-Semibold",
                           "textSize":20,
-                          "textHeight":24,
+                          "textHeight":28,
                           "textColor":"#8C511B",
                           "alpha":1.0,
                           "topSpacing":0,
@@ -530,7 +530,7 @@ export const WidgetDefaultConfig = {
                       "date":{
                           "font":"PingFangSC-Semibold",
                           "textSize":13,
-                          "textHeight":15,
+                          "textHeight":18,
                           "textColor":"#8C511B",
                           "alpha":1.0
                       }
@@ -547,14 +547,14 @@ export const WidgetDefaultConfig = {
                           "textAlignment":3,
                           "font":"AvenirNext-HeavyItalic",
                           "textSize":110,
-                          "textHeight": 160,
+                          "textHeight": 150,
                           "textColor":"#8C511B",
                           "alpha":1.0
                       },
                       "day" :{
                           "font":"PingFangSC-Semibold",
                           "textSize":33,
-                          "textHeight":41,
+                          "textHeight":46,
                           "textColor":"#8C511B",
                           "alpha":1.0,
                            "topSpacing":18,
@@ -563,7 +563,7 @@ export const WidgetDefaultConfig = {
                       "date":{
                           "font":"PingFangSC-Semibold",
                           "textSize":22,
-                          "textHeight":25,
+                          "textHeight":31,
                           "textColor":"#8C511B",
                           "alpha":1.0
                       }
@@ -594,7 +594,7 @@ export const WidgetDefaultConfig = {
                     "time":{
                         "font":"AvenirNext-Heavy",
                         "textSize":43,
-                        "textHeight":75,
+                        "textHeight":59,
                         "textColor":"#8C511B",
                         "alpha":1.0
                     },
@@ -610,7 +610,7 @@ export const WidgetDefaultConfig = {
                     "date":{
                         "font":"PingFangSC-Semibold",
                         "textSize":11,
-                        "textHeight":14,
+                        "textHeight":15,
                         "textColor":"#8C511B",
                         "alpha":1.0
                     }
@@ -630,14 +630,14 @@ export const WidgetDefaultConfig = {
                     "time":{
                         "font":"AvenirNext-HeavyItalic",
                         "textSize":53,
-                        "textHeight": 85,
+                        "textHeight": 72,
                         "textColor":"#8C511B",
                         "alpha":1.0
                     },
                     "day" :{
                         "font":"PingFangSC-Semibold",
                         "textSize":20,
-                        "textHeight":24,
+                        "textHeight":28,
                         "textColor":"#8C511B",
                         "alpha":1.0,
                         "topSpacing":0,
@@ -646,7 +646,7 @@ export const WidgetDefaultConfig = {
                     "date":{
                         "font":"PingFangSC-Semibold",
                         "textSize":13,
-                        "textHeight":15,
+                        "textHeight":18,
                         "textColor":"#8C511B",
                         "alpha":1.0
                     }
@@ -666,14 +666,14 @@ export const WidgetDefaultConfig = {
                     "time":{
                         "font":"AvenirNext-HeavyItalic",
                         "textSize":110,
-                        "textHeight": 160,
+                        "textHeight": 150,
                         "textColor":"#8C511B",
                         "alpha":1.0
                     },
                     "day" :{
                         "font":"PingFangSC-Semibold",
                         "textSize":33,
-                        "textHeight":41,
+                        "textHeight":46,
                         "textColor":"#8C511B",
                         "alpha":1.0,
                          "topSpacing":18,
@@ -682,7 +682,7 @@ export const WidgetDefaultConfig = {
                     "date":{
                         "font":"PingFangSC-Semibold",
                         "textSize":22,
-                        "textHeight":25,
+                        "textHeight":31,
                         "textColor":"#8C511B",
                         "alpha":1.0
                     }
@@ -711,7 +711,7 @@ export const WidgetDefaultConfig = {
                       "time":{
                           "font":"AvenirNext-Heavy",
                           "textSize":43,
-                          "textHeight": 75,
+                          "textHeight": 59,
                           "textColor":"#8C511B",
                           "alpha":1.0
                       },
@@ -727,7 +727,7 @@ export const WidgetDefaultConfig = {
                       "date":{
                           "font":"PingFangSC-Semibold",
                           "textSize":11,
-                          "textHeight":14,
+                          "textHeight":15,
                           "textColor":"#8C511B",
                           "alpha":1.0
                       }
@@ -747,14 +747,14 @@ export const WidgetDefaultConfig = {
                       "time":{
                           "font":"AvenirNext-HeavyItalic",
                           "textSize":53,
-                          "textHeight":85,
+                          "textHeight":72,
                           "textColor":"#8C511B",
                           "alpha":1.0
                       },
                       "day" :{
                           "font":"PingFangSC-Semibold",
                           "textSize":20,
-                          "textHeight":24,
+                          "textHeight":28,
                           "textColor":"#8C511B",
                           "alpha":1.0,
                           "topSpacing":0,
@@ -763,7 +763,7 @@ export const WidgetDefaultConfig = {
                       "date":{
                           "font":"PingFangSC-Semibold",
                           "textSize":13,
-                          "textHeight":15,
+                          "textHeight":18,
                           "textColor":"#8C511B",
                           "alpha":1.0
                       }
@@ -783,14 +783,14 @@ export const WidgetDefaultConfig = {
                       "time":{
                           "font":"AvenirNext-HeavyItalic",
                           "textSize":110,
-                          "textHeight": 160,
+                          "textHeight": 150,
                           "textColor":"#8C511B",
                           "alpha":1.0
                       },
                       "day" :{
                           "font":"PingFangSC-Semibold",
                           "textSize":33,
-                          "textHeight":41,
+                          "textHeight":46,
                           "textColor":"#8C511B",
                           "alpha":1.0,
                            "topSpacing":18,
@@ -799,7 +799,7 @@ export const WidgetDefaultConfig = {
                       "date":{
                           "font":"PingFangSC-Semibold",
                           "textSize":22,
-                          "textHeight":25,
+                          "textHeight":31,
                           "textColor":"#8C511B",
                           "alpha":1.0
                       }
@@ -826,7 +826,7 @@ export const WidgetDefaultConfig = {
                     "time":{
                         "font":"AvenirNext-HeavyItalic",
                         "textSize":28,
-                        "textHeight":24,
+                        "textHeight":38,
                         "textColor":"#000000",
                         "alpha":1.0,
                         "backgroundColor": "#FFFFFF"
@@ -860,7 +860,7 @@ export const WidgetDefaultConfig = {
                     "time":{
                         "font":"AvenirNext-HeavyItalic",
                         "textSize":80,
-                        "textHeight":183,
+                        "textHeight":109,
                         "textColor":"#000000",
                         "alpha": 1,
                         "backgroundColor": "#FFFFFF"
@@ -886,7 +886,7 @@ export const WidgetDefaultConfig = {
                     "time":{
                         "font":"AvenirNext-HeavyItalic",
                         "textSize":28,
-                        "textHeight":24,
+                        "textHeight":38,
                         "textColor":"#000000",
                         "alpha":1.0,
                         "backgroundColor": "#FFFFFF"
@@ -920,7 +920,7 @@ export const WidgetDefaultConfig = {
                     "time":{
                         "font":"AvenirNext-HeavyItalic",
                         "textSize": 80,
-                        "textHeight": 183,
+                        "textHeight": 109,
                         "textColor":"#000000",
                         "alpha":1.0,
                         "backgroundColor": "#FFFFFF"
@@ -1132,7 +1132,7 @@ export const WidgetDefaultConfig = {
                  "time":{
                        "font": "AvenirNext-BoldItalic",
                        "textSize":11,
-                       "textHeight":29,
+                       "textHeight":15,
                        "textColor":"#000000",
                        "alpha":1.0,
                  },
@@ -1303,7 +1303,7 @@ export const WidgetDefaultConfig = {
                  "time":{
                        "font": "AvenirNext-BoldItalic",
                        "textSize":11,
-                       "textHeight":29,
+                       "textHeight":15,
                        "textColor":"#000000",
                        "alpha":1.0,
                  },
@@ -2539,7 +2539,7 @@ export const WidgetDefaultConfig = {
                     "textSize":20,
                     "textColor":"#000000",
                     "alpha":1.0,
-                    "textHeight": 26,
+                    "textHeight": 24,
                     "padding": 0,
                     "intCommonField": 0,
                  },
@@ -2576,7 +2576,7 @@ export const WidgetDefaultConfig = {
                     "textSize":40,
                     "textColor":"#000000",
                     "alpha":1.0,
-                    "textHeight": 26,
+                    "textHeight": 48,
                     "padding": 0,
                     "intCommonField": 0,
                 },
@@ -2613,7 +2613,7 @@ export const WidgetDefaultConfig = {
                     "textSize":20,
                     "textColor":"#000000",
                     "alpha":1.0,
-                    "textHeight": 26,
+                    "textHeight": 24,
                     "padding": 0,
                     "intCommonField": 0,
                 },
@@ -2658,7 +2658,7 @@ export const WidgetDefaultConfig = {
                     "textSize":20,
                     "textColor":"#000000",
                     "alpha":1.0,
-                    "textHeight": 26,
+                    "textHeight": 24,
                     "padding": 0,
                     "intCommonField": 0,
                 },
@@ -2695,7 +2695,7 @@ export const WidgetDefaultConfig = {
                     "textSize":40,
                     "textColor":"#000000",
                     "alpha":1.0,
-                    "textHeight": 26,
+                    "textHeight": 48,
                     "padding": 0,
                     "intCommonField": 0,
                 },
@@ -2732,7 +2732,7 @@ export const WidgetDefaultConfig = {
                     "textSize":20,
                     "textColor":"#000000",
                     "alpha":1.0,
-                    "textHeight": 26,
+                    "textHeight": 24,
                     "padding": 0,
                     "intCommonField": 0,
                 },
@@ -2781,7 +2781,7 @@ export const WidgetDefaultConfig = {
                     "textSize":20,
                     "textColor":"#000000",
                     "alpha":1.0,
-                    "textHeight": 26
+                    "textHeight": 24
                  },
                },
                {
@@ -2797,7 +2797,7 @@ export const WidgetDefaultConfig = {
                     "textSize":40,
                     "textColor":"#000000",
                     "alpha":1.0,
-                    "textHeight": 26
+                    "textHeight": 48
                 },
                },
                {
@@ -2813,7 +2813,7 @@ export const WidgetDefaultConfig = {
                     "textSize":20,
                     "textColor":"#000000",
                     "alpha":1.0,
-                    "textHeight": 26
+                    "textHeight": 24
                 },
                }
             ]
@@ -2837,7 +2837,7 @@ export const WidgetDefaultConfig = {
                     "textSize":20,
                     "textColor":"#000000",
                     "alpha":1.0,
-                    "textHeight": 26
+                    "textHeight": 24
                 },
                },
                {
@@ -2853,7 +2853,7 @@ export const WidgetDefaultConfig = {
                     "textSize":40,
                     "textColor":"#000000",
                     "alpha":1.0,
-                    "textHeight": 26
+                    "textHeight": 48
                 },
                },
                {
@@ -2869,7 +2869,7 @@ export const WidgetDefaultConfig = {
                     "textSize":20,
                     "textColor":"#000000",
                     "alpha":1.0,
-                    "textHeight": 26
+                    "textHeight": 24
                 },
                }
             ]
@@ -3196,7 +3196,7 @@ export const WidgetDefaultConfig = {
                  "remainDays": {
                      "font":"HelveticaNeue-Bold",
                      "textSize":66,
-                     "textHeight":78,
+                     "textHeight":81,
                      "textColor": "#BD1E2C"
                  },
                  "days": {
@@ -3209,7 +3209,7 @@ export const WidgetDefaultConfig = {
                      "content":"Halloween",
                      "font":"HelveticaNeue-Bold",
                      "textSize":16,
-                     "textHeight":19,
+                     "textHeight":20,
                      "textColor": "#BD1E2C"
                  }
               },
@@ -3224,7 +3224,7 @@ export const WidgetDefaultConfig = {
                  "remainDays": {
                      "font":"HelveticaNeue-Bold",
                      "textSize":46,
-                     "textHeight":55,
+                     "textHeight":56,
                      "textColor": "#BD1E2C"
                  },
                  "days": {
@@ -3237,7 +3237,7 @@ export const WidgetDefaultConfig = {
                      "content":"Halloween",
                      "font":"HelveticaNeue-Bold",
                      "textSize":24,
-                     "textHeight":28,
+                     "textHeight":29,
                      "textColor": "#BD1E2C"
                  }
               },
@@ -3252,7 +3252,7 @@ export const WidgetDefaultConfig = {
                 "remainDays": {
                      "font":"HelveticaNeue-Bold",
                      "textSize":55,
-                     "textHeight":66,
+                     "textHeight":67,
                      "textColor": "#BD1E2C"
                  },
                  "days": {
@@ -3265,7 +3265,7 @@ export const WidgetDefaultConfig = {
                      "content":"Halloween",
                      "font":"HelveticaNeue-Bold",
                      "textSize":34,
-                     "textHeight":40,
+                     "textHeight":42,
                      "textColor": "#BD1E2C"
                  }
               }
@@ -3288,7 +3288,7 @@ export const WidgetDefaultConfig = {
                  "remainDays": {
                      "font":"HelveticaNeue-Bold",
                      "textSize":66,
-                     "textHeight":78,
+                     "textHeight":81,
                      "textColor": "#BD1E2C"
                  },
                  "days": {
@@ -3301,7 +3301,7 @@ export const WidgetDefaultConfig = {
                      "content":"Halloween",
                      "font":"HelveticaNeue-Bold",
                      "textSize":16,
-                     "textHeight":19,
+                     "textHeight":20,
                      "textColor": "#BD1E2C"
                  }
               },
@@ -3316,7 +3316,7 @@ export const WidgetDefaultConfig = {
                  "remainDays": {
                      "font":"HelveticaNeue-Bold",
                      "textSize":46,
-                     "textHeight":55,
+                     "textHeight":56,
                      "textColor": "#BD1E2C"
                  },
                  "days": {
@@ -3329,7 +3329,7 @@ export const WidgetDefaultConfig = {
                      "content":"Halloween",
                      "font":"HelveticaNeue-Bold",
                      "textSize":24,
-                     "textHeight":28,
+                     "textHeight":29,
                      "textColor": "#BD1E2C"
                  }
               },
@@ -3344,7 +3344,7 @@ export const WidgetDefaultConfig = {
                 "remainDays": {
                      "font":"HelveticaNeue-Bold",
                      "textSize":55,
-                     "textHeight":66,
+                     "textHeight":67,
                      "textColor": "#BD1E2C"
                  },
                  "days": {
@@ -3357,7 +3357,7 @@ export const WidgetDefaultConfig = {
                      "content":"Halloween",
                      "font":"HelveticaNeue-Bold",
                      "textSize":34,
-                     "textHeight":40,
+                     "textHeight":42,
                      "textColor": "#BD1E2C"
                  }
               }
@@ -4950,7 +4950,7 @@ export const WidgetDefaultConfig = {
                 "time": {
                   "font": "AvenirNext-Heavy",
                   "textSize": 60,
-                  "textHeight": 85,
+                  "textHeight": 82,
                   "textColor": "#000000",
                   "alpha": 0.5,
                   "topTextAlignment": 3,
@@ -4972,7 +4972,7 @@ export const WidgetDefaultConfig = {
                 "time": {
                   "font": "AvenirNext-Heavy",
                   "textSize": 90,
-                  "textHeight": 127,
+                  "textHeight": 123,
                   "textColor": "#000000",
                   "alpha": 0.5,
                   "topTextAlignment": 3,
@@ -4994,7 +4994,7 @@ export const WidgetDefaultConfig = {
                 "time": {
                   "font": "AvenirNext-Heavy",
                   "textSize": 150,
-                  "textHeight": 211,
+                  "textHeight": 205,
                   "textColor": "000000",
                   "alpha": 0.5,
                   "topTextAlignment": 3,
@@ -5024,7 +5024,7 @@ export const WidgetDefaultConfig = {
                 "time": {
                   "font": "AvenirNext-Heavy",
                   "textSize": 60,
-                  "textHeight": 85,
+                  "textHeight": 82,
                   "textColor": "#000000",
                   "alpha": 0.5,
                   "topTextAlignment": 3,
@@ -5046,7 +5046,7 @@ export const WidgetDefaultConfig = {
                 "time": {
                   "font": "AvenirNext-Heavy",
                   "textSize": 90,
-                  "textHeight": 127,
+                  "textHeight": 123,
                   "textColor": "#000000",
                   "alpha": 0.5,
                   "topTextAlignment": 3,
@@ -5068,7 +5068,7 @@ export const WidgetDefaultConfig = {
                 "time": {
                   "font": "AvenirNext-Heavy",
                   "textSize": 150,
-                  "textHeight": 211,
+                  "textHeight": 205,
                   "textColor": "000000",
                   "alpha": 0.5,
                   "topTextAlignment": 3,
@@ -5101,7 +5101,7 @@ export const WidgetDefaultConfig = {
                 "time": {
                   "font": "AvenirNext-Heavy",
                   "textSize": 55,
-                  "textHeight": 68,
+                  "textHeight": 75,
                   "textColor": "#FFF1D3",
                   "alpha": 0.8
                 },
@@ -5117,7 +5117,7 @@ export const WidgetDefaultConfig = {
                 "date": {
                   "font": "Helvetica",
                   "textSize": 14,
-                  "textHeight": 17,
+                  "textHeight": 14,
                   "textColor": "#FFF1D3",
                   "alpha": 1.0
                 }
@@ -5137,7 +5137,7 @@ export const WidgetDefaultConfig = {
                 "time": {
                   "font": "HelveticaNeue-Bold",
                   "textSize": 38,
-                  "textHeight": 52,
+                  "textHeight": 46,
                   "textColor": "#FFF1D3",
                   "alpha": 1.0
                 },
@@ -5189,7 +5189,7 @@ export const WidgetDefaultConfig = {
                 "date": {
                   "font": "Helvetica",
                   "textSize": 25,
-                  "textHeight": 30,
+                  "textHeight": 25,
                   "textColor": "#FFF1D3",
                   "alpha": 1.0
                 }
@@ -5218,7 +5218,7 @@ export const WidgetDefaultConfig = {
                 "time": {
                   "font": "AvenirNext-Heavy",
                   "textSize": 55,
-                  "textHeight": 68,
+                  "textHeight": 75,
                   "textColor": "#FFF1D3",
                   "alpha": 0.8
                 },
@@ -5234,7 +5234,7 @@ export const WidgetDefaultConfig = {
                 "date": {
                   "font": "Helvetica",
                   "textSize": 14,
-                  "textHeight": 17,
+                  "textHeight": 14,
                   "textColor": "#FFF1D3",
                   "alpha": 1.0
                 }
@@ -5254,7 +5254,7 @@ export const WidgetDefaultConfig = {
                 "time": {
                   "font": "HelveticaNeue-Bold",
                   "textSize": 38,
-                  "textHeight": 52,
+                  "textHeight": 46,
                   "textColor": "#FFF1D3",
                   "alpha": 1.0
                 },
@@ -5306,7 +5306,7 @@ export const WidgetDefaultConfig = {
                 "date": {
                   "font": "Helvetica",
                   "textSize": 25,
-                  "textHeight": 30,
+                  "textHeight": 25,
                   "textColor": "#FFF1D3",
                   "alpha": 1.0
                 }
@@ -5707,22 +5707,22 @@ export const LockWidgetDefaultConfig: Record<string, any> = {
                 "title": {
                     "font": "HFMonkey-Regular",
                     "textSize": 10,
-                    "textHeight": 8
+                    "textHeight": 12
                 },
                 "percent": {
                     "font": "HFConfeito",
                     "textSize": 16,
-                    "textHeight": 13
+                    "textHeight": 19
                 },
                 "isCharging": {
                     "font": "HFMonkey-Regular",
                     "textSize": 8,
-                    "textHeight": 7
+                    "textHeight": 10
                 },
                 "mode": {
                     "font": "HFMonkey-Regular",
                     "textSize": 8,
-                    "textHeight": 7
+                    "textHeight": 10
                 }
             }
         ]
@@ -5743,22 +5743,22 @@ export const LockWidgetDefaultConfig: Record<string, any> = {
             "title": {
               "font": "HFBonBon",
               "textSize": 10,
-              "textHeight": 9
+              "textHeight": 12
             },
             "date": {
               "font": "HFBonBon",
               "textSize": 19,
-              "textHeight": 17
+              "textHeight": 23
             },
             "weekday": {
               "font": "HFBonBon",
               "textSize": 10,
-              "textHeight": 9
+              "textHeight": 12
             },
             "calendar": {
               "font": "HFBonBon",
               "textSize": 16,
-              "textHeight": 15,
+              "textHeight": 19,
               "textAlignment": 2
             }
           }
@@ -5796,13 +5796,13 @@ export const LockWidgetDefaultConfig: Record<string, any> = {
             "topInfo": {
               "font": "HFTroy-Medium",
               "textSize": 12,
-              "textHeight": 11
+              "textHeight": 14
             },
             "bottomInfo": {
               "font": "HFTroy-Medium",
               "font_heavy": "HFTroy-Medium",
               "textSize": 10,
-              "textHeight": 10
+              "textHeight": 12
             }
           }
         ]
@@ -5839,12 +5839,12 @@ export const LockWidgetDefaultConfig: Record<string, any> = {
             "topInfo": {
               "font": "HFAppleTree",
               "textSize": 12,
-              "textHeight": 12
+              "textHeight": 14
             },
             "bottomInfo": {
               "font": "HFAppleTree",
               "textSize": 8,
-              "textHeight": 8
+              "textHeight": 10
             }
           }
         ]
@@ -5881,12 +5881,12 @@ export const LockWidgetDefaultConfig: Record<string, any> = {
             "topInfo": {
               "font": "PingFangSC-Regular",
               "textSize": 13,
-              "textHeight": 12
+              "textHeight": 18
             },
             "bottomInfo": {
               "font": "PingFangSC-Regular",
               "textSize": 9,
-              "textHeight": 8
+              "textHeight": 13
             }
           }
         ]
@@ -5923,12 +5923,12 @@ export const LockWidgetDefaultConfig: Record<string, any> = {
             "topInfo": {
               "font": "AvenirNext-Medium",
               "textSize": 13,
-              "textHeight": 12
+              "textHeight": 18
             },
             "bottomInfo": {
               "font": "AvenirNext-Medium",
               "textSize": 10,
-              "textHeight": 8
+              "textHeight": 14
             }
           }
         ]
@@ -5948,12 +5948,12 @@ export const LockWidgetDefaultConfig: Record<string, any> = {
             "topInfo": {
               "font": "HFTroy-Medium",
               "textSize": 18,
-              "textHeight": 25
+              "textHeight": 22
             },
             "bottomInfo": {
               "font": "HFTroy-Medium",
               "textSize": 12,
-              "textHeight": 17
+              "textHeight": 14
             }
           }
         ]
@@ -5973,12 +5973,12 @@ export const LockWidgetDefaultConfig: Record<string, any> = {
             "topInfo": {
               "font": "HFTroy-Medium",
               "textSize": 18,
-              "textHeight": 25
+              "textHeight": 22
             },
             "bottomInfo": {
               "font": "HFTroy-Medium",
               "textSize": 12,
-              "textHeight": 17
+              "textHeight": 14
             }
           }
         ]
@@ -6018,7 +6018,7 @@ export const LockWidgetDefaultConfig: Record<string, any> = {
             "bottomInfo": {
               "font": "HFTroy-Medium",
               "textSize": 14,
-              "textHeight": 14
+              "textHeight": 17
             }
           }
         ]
@@ -6177,7 +6177,7 @@ export const LockWidgetDefaultConfig: Record<string, any> = {
             "content": "When fortune favors, all under heaven join forces",
             "font": "HFElasticity",
             "textSize": 21,
-            "textHeight": 21
+            "textHeight": 35
           }
         }
       ]
@@ -6219,17 +6219,17 @@ export const LockWidgetDefaultConfig: Record<string, any> = {
               "content": "Flag Day",
               "font": "HFAppleTree-Regular",
               "textSize": 15,
-              "textHeight": 15
+              "textHeight": 13
             },
             "days": {
               "font": "HFAppleTree-Regular",
               "textSize": 15,
-              "textHeight": 15
+              "textHeight": 13
             },
             "remainDays": {
               "font": "HFAppleTree-Regular",
               "textSize": 26,
-              "textHeight": 26
+              "textHeight": 22
             }
           }
         ]
@@ -6253,12 +6253,12 @@ export const LockWidgetDefaultConfig: Record<string, any> = {
             "content": "MomsBirthday Partyis",
             "font": "HFAppleTree-Regular",
             "textSize": 15,
-            "textHeight": 15
+            "textHeight": 13
           },
           "remainDays": {
             "font": "HFAppleTree-Regular",
             "textSize": 26,
-            "textHeight": 26
+            "textHeight": 22
           }
         }
       ]
@@ -6282,12 +6282,12 @@ export const LockWidgetDefaultConfig: Record<string, any> = {
               "content": "Go home time",
               "font": "HFAppleTree-Regular",
               "textSize": 15,
-              "textHeight": 15
+              "textHeight": 13
             },
             "remainDays": {
               "font": "HFAppleTree-Regular",
               "textSize": 26,
-              "textHeight": 26
+              "textHeight": 22
             }
           }
         ]

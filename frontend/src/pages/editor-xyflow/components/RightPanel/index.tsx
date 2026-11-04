@@ -15,6 +15,7 @@ import {
 import { deleteProjectImage, uploadProjectImage } from '../../service';
 import { useEnterAnimation } from '../../hooks/useEnterAnimation';
 import { CanvasSettingsForm, SelectedNodePropForm } from './PropForm';
+import { calcTextHeight } from '../fontLineHeight';
 const MIXED_VALUE = '__MIXED__';
 
 const useStyles = createStyles(({ token, css }) => ({
@@ -252,6 +253,12 @@ const RightPanel: React.FC = () => {
     }
 
     const selectedNodeIds = new Set(selectedBranchNodes.map((node) => node.id));
+    // 改字号或字体时，按每个节点自己的 font / textSize 重算同层 textHeight
+    const syncTextHeight = (target: Record<string, any>) => {
+      if ((key !== 'textSize' && key !== 'font') || !Object.hasOwn(target, 'textHeight')) return;
+      const textHeight = calcTextHeight(target.font, target.textSize);
+      if (textHeight !== undefined) target.textHeight = textHeight;
+    };
     const mergeChanges = (targetData: Record<string, any>) => {
       const nextData: Record<string, any> = { ...targetData };
       Object.keys(changesNode).forEach((changeKey) => {
@@ -271,11 +278,13 @@ const RightPanel: React.FC = () => {
               nextNested[nestedKey] = changeValue[nestedKey];
             }
           });
+          syncTextHeight(nextNested);
           nextData[changeKey] = nextNested;
           return;
         }
         if (!Object.hasOwn(nextData, changeKey)) return;
         nextData[changeKey] = changeValue;
+        syncTextHeight(nextData);
       });
       return nextData;
     };
