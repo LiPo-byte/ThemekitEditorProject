@@ -358,7 +358,7 @@ export default function TimeLayout_5(props: any) {
                           cx="50%"
                           cy="50%"
                           r="50%"
-                          fill={data.time.textColor}
+                          fill={data?.calendar?.textColor}
                           mask={`url(#${maskId})`}
                         />
                       </svg>
@@ -516,7 +516,7 @@ export default function TimeLayout_5(props: any) {
                           cx="50%"
                           cy="50%"
                           r="50%"
-                          fill={data.time.textColor}
+                          fill={data?.calendar?.textColor}
                           mask={`url(#${maskId})`}
                         />
                       </svg>

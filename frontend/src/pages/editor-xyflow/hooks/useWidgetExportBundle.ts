@@ -91,6 +91,7 @@ const sanitizeWidgetsSpec = (value: unknown): unknown => {
     'show',
     'charge_source',
     'batteryPlayOrder',
+    'themekitType',
   ];
   const showKey = ['weekday']
   if (Array.isArray(value)) {

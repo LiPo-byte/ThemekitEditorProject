@@ -1513,6 +1513,24 @@ export const BaseSelectedNodePropForm: React.FC<{
           />
         </>
       )}
+      {hasKey('tintColor') && (
+        <>
+          <FontColorInput
+            title="TintColor"
+            value={editProps.tintColor}
+            onChange={(nextValue) => onChange?.('tintColor', nextValue)}
+          />
+        </>
+      )}
+      {hasKey('dialColor') && (
+        <>
+          <FontColorInput
+            title="DialColor"
+            value={editProps.dialColor}
+            onChange={(nextValue) => onChange?.('dialColor', nextValue)}
+          />
+        </>
+      )}
       {hasKey('animationCategory') && (
         <>
           <AnimationCategory

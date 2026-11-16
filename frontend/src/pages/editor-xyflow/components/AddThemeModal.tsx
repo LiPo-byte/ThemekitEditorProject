@@ -1,20 +1,29 @@
-import React from 'react';
-import { Button, Divider, Flex, Tag, Typography, message } from 'antd';
+import { Button, Divider, Flex, message, Tag, Typography } from 'antd';
 import { createStyles } from 'antd-style';
-import { useEditorGetElementsConfigMap, useEditorNodes, useEditorAddTheme } from '../context';
+import React from 'react';
+import { DEFAULT_THEME_CONFIG } from '@/editor-core/defaultConfig';
+import { useEditorAddTheme, useEditorGetElementsConfigMap, useEditorNodes, useEditorProjectId } from '../context';
+import AppIcon from '../icon';
 import { CONFIG_SIZE_MAP, TYPE_WIDGET_MAP, TYPE_WIDGET_NAME_MAP } from '../widget/base-config';
 import { xyFlowTypeNodeType } from '../xyFlowTypeNodeType';
-import { DEFAULT_THEME_CONFIG } from '@/editor-core/defaultConfig';
-import AppIcon from '../icon';
+import AddThemeUploadModal, {
+  EMPTY_THEME_UPLOAD,
+  type ThemeSurfaceKey,
+  type ThemeUploadValue,
+  uploadThemeSurfaceFiles,
+  validateThemeUpload,
+  validateThemeUploadSizes,
+} from './AddMoreElementmodal/AddThemeUploadModal';
 
 const tagsData = [
   { label: 'Widget', value: 'widget' },
   { label: 'Icon', value: 'icon' },
   { label: 'Wallpaper', value: 'wallpaper' },
+  { label: 'Theme', value: 'theme' },
 ] as const;
 
 type ThemeCategory = (typeof tagsData)[number]['value'];
-type ElementCategory = 'widget' | 'iconpack' | 'wallpaper';
+type ElementCategory = 'widget' | 'iconpack' | 'wallpaper' | 'theme';
 
 type ElementItem = {
   elementKey: string;
@@ -49,12 +58,14 @@ const CATEGORY_MAP: Record<ThemeCategory, ElementCategory> = {
   widget: 'widget',
   icon: 'iconpack',
   wallpaper: 'wallpaper',
+  theme: 'theme',
 };
 
 const ELEMENT_TO_THEME_CATEGORY: Record<ElementCategory, ThemeCategory> = {
   widget: 'widget',
   iconpack: 'icon',
   wallpaper: 'wallpaper',
+  theme: 'theme',
 };
 
 const EMPTY_SELECTED_KEYS: SelectedKeysByCategory = {
@@ -265,8 +276,11 @@ const AddThemeModal: React.FC<Props> = ({ open, onClose }) => {
   const [singleSelected, setSingleSelected] = React.useState<ThemeCategory | null>('widget');
   const [selectedKeys, setSelectedKeys] =
     React.useState<SelectedKeysByCategory>(EMPTY_SELECTED_KEYS);
+  const [themeUpload, setThemeUpload] = React.useState<ThemeUploadValue>(EMPTY_THEME_UPLOAD);
+  const [uploading, setUploading] = React.useState(false);
 
   const addTheme = useEditorAddTheme();
+  const projectId = useEditorProjectId();
   const filteredElements = React.useMemo(() => {
     if (!singleSelected) return [];
     const targetCategory = CATEGORY_MAP[singleSelected];
@@ -329,6 +343,10 @@ const AddThemeModal: React.FC<Props> = ({ open, onClose }) => {
           ...prev,
           icon: prev.icon === element.elementKey ? null : element.elementKey,
         };
+      }
+      // Theme 栏目内容待定，暂不支持选择
+      if (themeCategory === 'theme') {
+        return prev;
       }
       const list = prev[themeCategory];
       const exists = list.includes(element.elementKey);
@@ -419,7 +437,37 @@ const AddThemeModal: React.FC<Props> = ({ open, onClose }) => {
       </div>
     );
   };
-  const onConfirm = () => {
+
+  const renderEmpty = () => <div className={styles.empty}>暂无该分类组件</div>;
+
+  const renderBody = () => {
+    if (singleSelected === 'theme') {
+      return <AddThemeUploadModal value={themeUpload} onChange={setThemeUpload} />;
+    }
+    if (singleSelected === 'widget') {
+      if (!widgetPreviewItems.length) return renderEmpty();
+      return (
+        <div className={styles.groups}>
+          {widgetGroups.map((group) => (
+            <div key={group.type} className={styles.group}>
+              <div className={styles.groupTitle}>{group.label}</div>
+              <div className={styles.list}>
+                {group.items.map((item) => renderSelectableWidgetItem(item))}
+              </div>
+            </div>
+          ))}
+        </div>
+      );
+    }
+    if (!filteredElements.length) return renderEmpty();
+    return (
+      <div className={styles.list}>
+        {filteredElements.map((element) => renderSelectableItem(element))}
+      </div>
+    );
+  };
+
+  const onConfirm = async () => {
     if (!selectedKeys.widget.length) {
       message.error('请至少选择一个 Widget');
       return;
@@ -430,6 +478,17 @@ const AddThemeModal: React.FC<Props> = ({ open, onClose }) => {
     }
     if (!selectedKeys.wallpaper.length) {
       message.error('请至少选择一个 Wallpaper');
+      return;
+    }
+
+    const themeUploadError = validateThemeUpload(themeUpload);
+    if (themeUploadError) {
+      message.error(themeUploadError);
+      return;
+    }
+    const themeSizeError = await validateThemeUploadSizes(themeUpload);
+    if (themeSizeError) {
+      message.error(themeSizeError);
       return;
     }
 
@@ -474,28 +533,54 @@ const AddThemeModal: React.FC<Props> = ({ open, onClose }) => {
       });
     }
 
-    const withShowElements = (surface: Record<string, any>) => ({
+    let surfaceSources: Partial<Record<ThemeSurfaceKey, string>> = {};
+    let surfaceIsGif: Partial<Record<ThemeSurfaceKey, boolean>> = {};
+    if (themeUpload.images.length) {
+      if (!projectId) {
+        message.error('项目未初始化，无法上传资源');
+        return;
+      }
+      setUploading(true);
+      try {
+        const uploaded = await uploadThemeSurfaceFiles(projectId, themeUpload);
+        surfaceSources = uploaded.sources;
+        surfaceIsGif = uploaded.isGifMap;
+      } catch {
+        message.error('Theme 预览图上传失败');
+        return;
+      } finally {
+        setUploading(false);
+      }
+    }
+
+    const withShowElements = (surfaceKey: ThemeSurfaceKey, surface: Record<string, any>) => ({
       ...surface,
       showElements: [...showElements],
+      source: surfaceSources[surfaceKey] ?? surface.source ?? '',
+      ...(surfaceKey in surfaceIsGif ? { isGif: surfaceIsGif[surfaceKey] } : {}),
     });
 
     addTheme({
       ...DEFAULT_THEME_CONFIG,
-      preview_long: withShowElements({
+      preview_long: withShowElements('preview_long', {
         ...DEFAULT_THEME_CONFIG.preview_long,
         width: 887,
         height: 1920,
       }),
-      preview_short: withShowElements(DEFAULT_THEME_CONFIG.preview_short),
-      list_view: withShowElements(DEFAULT_THEME_CONFIG.list_view),
-      preview_long_ipad: withShowElements(DEFAULT_THEME_CONFIG.preview_long_ipad),
-      list_view_ipad: withShowElements(DEFAULT_THEME_CONFIG.list_view_ipad),
+      preview_short: withShowElements('preview_short', DEFAULT_THEME_CONFIG.preview_short),
+      list_view: withShowElements('list_view', DEFAULT_THEME_CONFIG.list_view),
+      preview_long_ipad: withShowElements(
+        'preview_long_ipad',
+        DEFAULT_THEME_CONFIG.preview_long_ipad,
+      ),
+      list_view_ipad: withShowElements('list_view_ipad', DEFAULT_THEME_CONFIG.list_view_ipad),
       selectElements: {
         apps: [iconKey],
         widgets: [...selectedKeys.widget],
         wallpaper: [...selectedKeys.wallpaper],
       },
     });
+    setThemeUpload(EMPTY_THEME_UPLOAD);
     onClose();
   };
 
@@ -516,34 +601,13 @@ const AddThemeModal: React.FC<Props> = ({ open, onClose }) => {
       </div>
       <Divider className={styles.divider} size="small" />
       <div className={styles.body}>
-        {singleSelected === 'widget' ? (
-          widgetPreviewItems.length === 0 ? (
-            <div className={styles.empty}>暂无该分类组件</div>
-          ) : (
-            <div className={styles.groups}>
-              {widgetGroups.map((group) => (
-                <div key={group.type} className={styles.group}>
-                  <div className={styles.groupTitle}>{group.label}</div>
-                  <div className={styles.list}>
-                    {group.items.map((item) => renderSelectableWidgetItem(item))}
-                  </div>
-                </div>
-              ))}
-            </div>
-          )
-        ) : filteredElements.length === 0 ? (
-          <div className={styles.empty}>暂无该分类组件</div>
-        ) : (
-          <div className={styles.list}>
-            {filteredElements.map((element) => renderSelectableItem(element))}
-          </div>
-        )}
+        {renderBody()}
       </div>
       <Divider className={styles.divider} size="small" />
       <div className={styles.footer}>
         <Flex gap={8} justify="flex-end">
-          <Button onClick={onClose}>cancel</Button>
-          <Button type="primary" onClick={onConfirm}>confirm</Button>
+          <Button onClick={onClose} disabled={uploading}>cancel</Button>
+          <Button type="primary" onClick={onConfirm} loading={uploading}>confirm</Button>
         </Flex>
       </div>
     </div>
