@@ -47,6 +47,8 @@ export default function LauncherXL(props: any) {
         return (
           <div
             key={frame}
+            // 导出 preview 时按这个标记隐藏空槽位的占位
+            data-xl-placeholder={appsource?.source ? undefined : ''}
             style={{
               position: 'absolute',
               zIndex: 2,

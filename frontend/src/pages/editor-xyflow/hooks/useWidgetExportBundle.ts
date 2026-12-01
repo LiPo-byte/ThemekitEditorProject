@@ -21,6 +21,11 @@ import {
   type WidgetPlatform,
   type WidgetSizeLabel,
 } from '../widget/base-config';
+import {
+  EXTRA_LARGE_WIDGET_EXPORT_SIZE,
+  getExtraLargeWidgetFrames,
+  parseExtraLargeWidgetFrame,
+} from '../widget/extra-large-config';
 
 import type {
   ExportBundleOptions,
@@ -288,14 +293,152 @@ const resolveWidgetChildContext = (nodes: FlowNode[], nodeId?: string) => {
   return { childNodes, elementById };
 };
 
+const EXTRA_LARGE_WIDGET_DIR = 'extra_large_widget';
+
+/**
+ * 导出 platform_group 下的 XL 节点，文件写进 extra_large_widget/ 子目录，结构对照标准包：
+ * extra_large_widget_spec.json、elw_extra_bg_icon.{jpg|gif}、exl_linklarge_{i}.png、preview.{jpg|gif}。
+ */
+const collectExtraLargeWidgetFiles = async (
+  nodes: FlowNode[],
+  platformGroupId: string,
+  widgetType: number,
+  pushFile: (filename: string, blob: Blob) => void,
+  pushLine: (level: ExportProgressLevel, text: string) => void,
+) => {
+  const xlNode = nodes.find(
+    (node) =>
+      node.parentId === platformGroupId &&
+      Boolean((node.data as Record<string, any> | undefined)?.isExtraLarge),
+  );
+  if (!xlNode) return;
+  const selector = getNodeSelectorById(String(xlNode.id));
+  const targetElement = selector
+    ? (document.querySelector(selector) as HTMLElement | null)
+    : null;
+  if (!targetElement) {
+    pushLine('warning', `跳过 ${EXTRA_LARGE_WIDGET_DIR}（画布上未找到 XL 节点）`);
+    return;
+  }
+
+  pushLine('info', `开始处理 ${EXTRA_LARGE_WIDGET_DIR}...`);
+  const data = (xlNode.data ?? {}) as Record<string, any>;
+  const frames = getExtraLargeWidgetFrames(widgetType, Number(data.layoutType ?? 0));
+  const bgSource = typeof data.elwExtraBgIcon?.source === 'string' ? data.elwExtraBgIcon.source : '';
+  const isDynamic = isGifSource(bgSource);
+  const outputSize = isDynamic
+    ? EXTRA_LARGE_WIDGET_EXPORT_SIZE.dynamic
+    : EXTRA_LARGE_WIDGET_EXPORT_SIZE.static;
+  if (bgSource && Boolean(data.isGif) !== isDynamic) {
+    pushLine('warning', `${EXTRA_LARGE_WIDGET_DIR} 的 isGif 与背景图格式不一致，按背景图${isDynamic ? '（gif）' : '（静态）'}导出`);
+  }
+
+  const spec = {
+    version: data.version ?? 0,
+    type: data.type,
+    layoutType: data.layoutType ?? 0,
+    isGif: Boolean(data.isGif),
+    supportsTransparency: Boolean(data.supportsTransparency),
+    frames,
+    // 标准包里未设置的槽位是 -1
+    appLinks: (Array.isArray(data.appLinks) ? data.appLinks : []).map((link: unknown) =>
+      link === '' || link === null || link === undefined ? -1 : link,
+    ),
+  };
+  pushFile(
+    `${EXTRA_LARGE_WIDGET_DIR}/extra_large_widget_spec.json`,
+    new Blob([JSON.stringify(spec, null, 2)], { type: 'application/json' }),
+  );
+
+  const bgFilename = `${EXTRA_LARGE_WIDGET_DIR}/elw_extra_bg_icon.${isDynamic ? 'gif' : 'jpg'}`;
+  if (bgSource) {
+    const { jpegBlob, gifBlob } = await cropMediaByUrl(bgSource, {
+      transform: normalizeCropProps(data.crop_props ?? {}),
+      targetElement,
+      gifOutputWidth: outputSize.width,
+      gifOutputHeight: outputSize.height,
+      jpegOutputWidth: outputSize.width,
+      jpegOutputHeight: outputSize.height,
+      jpegQuality: EXPORT_JPEG_QUALITY,
+      outputScale: 1,
+      renderScale: 2,
+      resizeMode: 'stretch',
+      skipJpeg: isDynamic,
+    });
+    const bgBlob = isDynamic ? gifBlob : jpegBlob;
+    if (bgBlob) {
+      pushFile(bgFilename, bgBlob);
+      pushLine('info', `${bgFilename} ${formatSizeText(outputSize.width, outputSize.height)}`);
+    } else {
+      pushLine('warning', `跳过 ${bgFilename}（生成失败）`);
+    }
+  } else {
+    pushLine('warning', `跳过 ${bgFilename}（未上传背景图）`);
+  }
+
+  const appLinksSource = Array.isArray(data.appLinksSource) ? data.appLinksSource : [];
+  for (let index = 0; index < frames.length; index += 1) {
+    const filename = `${EXTRA_LARGE_WIDGET_DIR}/exl_linklarge_${index + 1}.png`;
+    const linkSource = appLinksSource[index]?.source;
+    if (!linkSource || typeof linkSource !== 'string') {
+      pushLine('warning', `跳过 ${filename}（未找到 appLinksSource）`);
+      continue;
+    }
+    const frame = parseExtraLargeWidgetFrame(frames[index]);
+    const width = Math.round((frame.width / 100) * EXTRA_LARGE_WIDGET_EXPORT_SIZE.static.width);
+    const height = Math.round((frame.height / 100) * EXTRA_LARGE_WIDGET_EXPORT_SIZE.static.height);
+    try {
+      pushFile(filename, await toPngBlobFromUrl(linkSource, { width, height }));
+    } catch {
+      pushLine('warning', `跳过 ${filename}（资源下载失败）`);
+    }
+  }
+
+  if (!bgSource) {
+    pushLine('warning', `跳过 ${EXTRA_LARGE_WIDGET_DIR}/preview（未上传背景图）`);
+    return;
+  }
+  const placeholders = Array.from(
+    targetElement.querySelectorAll<HTMLElement>('[data-xl-placeholder]'),
+  );
+  placeholders.forEach((element) => {
+    element.style.visibility = 'hidden';
+  });
+  let previewBlob: Blob | null = null;
+  try {
+    previewBlob = await generateElementPreview(targetElement, {
+      isGif: isDynamic,
+      sourceUrl: bgSource,
+      scale: EXPORT_PREVIEW_SCALE,
+      jpegQuality: EXPORT_JPEG_QUALITY,
+      gifQuality: EXPORT_GIF_QUALITY,
+      outputWidth: outputSize.width,
+      outputHeight: outputSize.height,
+      alignSourceGifTiming: true,
+      gifExactCaptureScale: true,
+    });
+  } finally {
+    placeholders.forEach((element) => {
+      element.style.visibility = '';
+    });
+  }
+  if (previewBlob) {
+    const previewName = `${EXTRA_LARGE_WIDGET_DIR}/preview.${isDynamic ? 'gif' : 'jpg'}`;
+    pushFile(previewName, previewBlob);
+    pushLine('info', `${previewName} ${formatSizeText(outputSize.width, outputSize.height)}`);
+  }
+};
+
 /**
  * 收集 Widget 可导出资源（不打包、不下载）。
  * nodeId 应为 platform_group（与单品导出一致）。
+ * includeExtraLarge：是否带上 extra_large_widget/；主题导出的多组件命名规则未定，暂不带。
  */
 export const collectWidgetExportFiles = async (
   nodes: FlowNode[],
   nodeId?: string,
   options?: ExportBundleOptions,
+  extra?: { includeExtraLarge?: boolean },
 ): Promise<WidgetExportFile[] | null> => {
   const pushLine = (level: ExportProgressLevel, text: string) => {
     options?.onProgressLine?.({ level, text });
@@ -672,6 +815,16 @@ export const collectWidgetExportFiles = async (
     }
   }
 
+  if (extra?.includeExtraLarge && nodeId) {
+    await collectExtraLargeWidgetFiles(
+      nodes,
+      String(nodeId),
+      Number(selectedNodeData?.type ?? 0),
+      pushFile,
+      pushLine,
+    );
+  }
+
   if (!files.length || (files.length === 1 && files[0].filename === 'widgets_spec.json')) {
     pushLine('warning', '没有可导出的文件');
     options?.onWarning?.('没有可导出的文件');
@@ -701,7 +854,9 @@ export const useWidgetExportBundle = (nodeId?: string) => {
 
     setExporting(true);
     try {
-      const files = await collectWidgetExportFiles(nodes, nodeId, options);
+      const files = await collectWidgetExportFiles(nodes, nodeId, options, {
+        includeExtraLarge: true,
+      });
       if (!files?.length) return;
 
       pushLine('info', '正在打包 zip...');

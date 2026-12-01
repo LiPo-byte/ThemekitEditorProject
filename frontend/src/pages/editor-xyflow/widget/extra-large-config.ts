@@ -11,6 +11,16 @@ export const EXTRA_LARGE_WIDGET_SIZE = {
 };
 
 /**
+ * 导出尺寸（对照标准包 extra_large_widget/）：
+ * 静态包 elw_extra_bg_icon.jpg / preview.jpg 为 652×1050，gif 包两者都是 326×525；
+ * exl_linklarge_{i}.png 不分静态/gif，按 frame 百分比 × static 尺寸。
+ */
+export const EXTRA_LARGE_WIDGET_EXPORT_SIZE = {
+  static: { width: 652, height: 1050 },
+  dynamic: { width: 326, height: 525 },
+};
+
+/**
  * 固定模板，key 是外层组件 type（不是 extra_large_widget_spec.json 里的 type）→ layoutType。
  * 格式：w{中心x%},h{中心y%},w{宽%},h{高%}，百分比相对整个 XL 画面。
  */
