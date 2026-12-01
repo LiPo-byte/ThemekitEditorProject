@@ -3407,8 +3407,22 @@ export const WidgetDefaultConfig = {
                   "appLinks":["","","","","","","","","","","","","","","","","","",""],
                   "appLinksSource": Array.from({ length: 19 }, () => ({ source: '', "crop_props": DEFAULT_CROP_PROPS, }))
                }
-            ]
-        }
+            ],
+            "extraLargeWidget": {
+              "version": 0,
+              "type": 1,
+              "layoutType": 0,
+              radius: 28,
+              "crop_props": defaultCropProps,
+              "isGif": false,
+              "supportsTransparency": true,
+              "elwExtraBgIcon": {
+                source: '',
+              },
+              "appLinks": Array.from({ length: 13 }, () => ''),
+              "appLinksSource": Array.from({ length: 13 }, () => ({ source: '', "crop_props": DEFAULT_CROP_PROPS, }))
+            }
+        },
     },
     Launcher_LayoutType_1: {
         common: {
@@ -3453,7 +3467,21 @@ export const WidgetDefaultConfig = {
                   "appLinks":["","","","","","","","",""],
                   "appLinksSource": Array.from({ length: 9 }, () => ({ source: '', "crop_props": DEFAULT_CROP_PROPS, }))
                }
-            ]
+            ],
+            "extraLargeWidget": {
+              "version": 0,
+              "type": 1,
+              "layoutType": 1,
+              "isGif": false,
+              "supportsTransparency": true,
+              "elwExtraBgIcon": {
+                source: '',
+              },
+              radius: 28,
+              "crop_props": defaultCropProps,
+              "appLinks": Array.from({ length: 12 }, () => ''),
+              "appLinksSource": Array.from({ length: 12 }, () => ({ source: '', "crop_props": DEFAULT_CROP_PROPS, }))
+            }
         }
     },
     Launcher_LayoutType_5: {
@@ -3498,7 +3526,21 @@ export const WidgetDefaultConfig = {
                   "appLinks":["","",""],
                 //   "appLinksSource": Array.from({ length: 3 }, () => ({ source: '', "crop_props": DEFAULT_CROP_PROPS, }))
                }
-            ]
+            ],
+            "extraLargeWidget": {
+              "version": 0,
+              "type": 1,
+              "layoutType": 5,
+              "isGif": false,
+              "supportsTransparency": true,
+              "elwExtraBgIcon": {
+                source: '',
+              },
+              radius: 28,
+              "crop_props": defaultCropProps,
+              "appLinks": Array.from({ length: 8 }, () => ''),
+              "appLinksSource": Array.from({ length: 8 }, () => ({ source: '', "crop_props": DEFAULT_CROP_PROPS, }))
+            }
         }
     },
     Launcher_LayoutType_6: {
@@ -3535,7 +3577,21 @@ export const WidgetDefaultConfig = {
                   "crop_props": defaultCropProps,
                   "appLinks":["","","","",""],
                }
-            ]
+            ],
+            "extraLargeWidget": {
+              "version": 0,
+              "type": 1,
+              "layoutType": 6,
+              "isGif": false,
+              "supportsTransparency": true,
+              "elwExtraBgIcon": {
+                source: '',
+              },
+              radius: 28,
+              "crop_props": defaultCropProps,
+              "appLinks": Array.from({ length: 7 }, () => ''),
+              "appLinksSource": Array.from({ length: 7 }, () => ({ source: '', "crop_props": DEFAULT_CROP_PROPS, }))
+            }
         }
     },
     Launcher_LayoutType_7: {
@@ -3572,7 +3628,21 @@ export const WidgetDefaultConfig = {
                   "crop_props": defaultCropProps,
                   "appLinks":["","","",""],
                }
-            ]
+            ],
+            "extraLargeWidget": {
+              "version": 0,
+              "type": 1,
+              "layoutType": 7,
+              "isGif": false,
+              "supportsTransparency": true,
+              "elwExtraBgIcon": {
+                source: '',
+              },
+              radius: 28,
+              "crop_props": defaultCropProps,
+              "appLinks": Array.from({ length: 7 }, () => ''),
+              "appLinksSource": Array.from({ length: 7 }, () => ({ source: '', "crop_props": DEFAULT_CROP_PROPS, }))
+            }
         }
     },
     Launcher_LayoutType_8: {
@@ -3609,7 +3679,21 @@ export const WidgetDefaultConfig = {
                   "crop_props": defaultCropProps,
                   "appLinks":["","","","","",""],
                }
-            ]
+            ],
+            "extraLargeWidget": {
+              "version": 0,
+              "type": 1,
+              "layoutType": 8,
+              "isGif": false,
+              "supportsTransparency": true,
+              "elwExtraBgIcon": {
+                source: '',
+              },
+              radius: 28,
+              "crop_props": defaultCropProps,
+              "appLinks": Array.from({ length: 8 }, () => ''),
+              "appLinksSource": Array.from({ length: 8 }, () => ({ source: '', "crop_props": DEFAULT_CROP_PROPS, }))
+            }
         }
     },
     Launcher_LayoutType_9: {
@@ -3646,7 +3730,21 @@ export const WidgetDefaultConfig = {
                   "crop_props": defaultCropProps,
                   "appLinks":["","","","","","","","","",""],
                }
-            ]
+            ],
+            "extraLargeWidget": {
+              "version": 0,
+              "type": 1,
+              "layoutType": 9,
+              "isGif": false,
+              "supportsTransparency": true,
+              "elwExtraBgIcon": {
+                source: '',
+              },
+              radius: 28,
+              "crop_props": defaultCropProps,
+              "appLinks": Array.from({ length: 10 }, () => ''),
+              "appLinksSource": Array.from({ length: 10 }, () => ({ source: '', "crop_props": DEFAULT_CROP_PROPS, }))
+            }
         }
     },
     Dynamic_LayoutType_0: {

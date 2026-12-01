@@ -2206,6 +2206,13 @@ export const SelectedNodePropForm: React.FC<{
           }} title="MaskSource"/>
         </>
       )}
+      {hasKey('elwExtraBgIcon') && (
+        <>
+          <BaseSelectedNodePropForm editProps={editProps.elwExtraBgIcon} onChange={(key: string, value: any) => {
+            onChange && onChange(key, value, 'elwExtraBgIcon');
+          }} title="ElwExtraBgIcon"/>
+        </>
+      )}
       {/* 锁屏组件的图片位，清单见 lockwidget/base-config 的 LOCK_IMAGE_FIELD_KEYS */}
       {LOCK_IMAGE_FIELD_KEYS.filter((key) => hasKey(key)).map((imageKey) => (
         <BaseSelectedNodePropForm

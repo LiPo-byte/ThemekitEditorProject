@@ -1,5 +1,6 @@
 import { nanoid } from 'nanoid';
 import { CONFIG_SIZE_MAP, TYPE_WIDGET_MAP } from './base-config';
+import { EXTRA_LARGE_WIDGET_SIZE } from './extra-large-config';
 import {
   PLATFORM_GROUP_STYLE,
   ROOT_GROUP_STYLE,
@@ -95,6 +96,9 @@ export const getWidgetType = (type: number, layoutType?: number) => {
     let lyt = layoutType || 0;
     return wt + '_' + lyt;
 }
+/** XL 节点 type，如 launcher_xl_0；type 取外层组件 type */
+export const getExtraLargeWidgetType = (type: number, layoutType?: number) =>
+    `${TYPE_WIDGET_MAP[type]}_xl_${layoutType || 0}`;
 export const widgetConfig2Nodes: any = (config: any, element_key?: any) => {
   const gap = 50;
   const res:any = [];
@@ -147,13 +151,39 @@ export const widgetConfig2Nodes: any = (config: any, element_key?: any) => {
       groupHeight += height + gap;
     });
 
+    // XL 数据只放在 XL 节点上，分组上不留副本，否则右侧面板会把两份合并成混合值
+    const { extraLargeWidget, ...platformData } = platformConfig;
+    if (extraLargeWidget) {
+      const { width, height } = EXTRA_LARGE_WIDGET_SIZE;
+      // 放在 sizes 那一列右侧、顶部对齐；此时 groupWidth 恰好是该列右边缘 + gap
+      const xlX = groupWidth;
+      groupWidth = xlX + width + gap;
+      groupHeight = Math.max(groupHeight, gap + height + gap);
+      widgetNodes.push({
+        id: nanoid(),
+        type: getExtraLargeWidgetType(platformConfig.type, extraLargeWidget.layoutType),
+        metaable: true,
+        data: { ...extraLargeWidget, isExtraLarge: true },
+        cropable: true,
+        position: { x: xlX, y: gap },
+        parentId: groupId,
+        extent: 'parent',
+        draggable: false,
+        connectable: false,
+        focusable: false,
+        style: {
+          border: '2px solid transparent',
+        },
+      });
+    }
+
     platformNodes.push({
       id: groupId,
       type: 'platform_group',
       className: 'widget-group-node',
       position: { x: groupX, y: gap },
       data: {
-        ...platformConfig,
+        ...platformData,
         label: system,
         themekitType: themekitType,
       },

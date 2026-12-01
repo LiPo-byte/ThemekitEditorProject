@@ -1228,10 +1228,21 @@ export const EditorCoreProvider: React.FC<{ children: ReactNode }> = ({ children
     const buildPlatformConfig = (platformNode: FlowNode | undefined) => {
       if (!platformNode) return null;
       const platformData = ((platformNode.data as Record<string, any>) ?? {}) as Record<string, any>;
-      const sizeNodes = nodes
+      const childDataList = nodes
         .filter((node: any) => node.parentId === platformNode.id && node.metaable)
-        .map((node) => ({ ...((node.data as Record<string, any>) ?? {}) }))
+        .map((node) => ({ ...((node.data as Record<string, any>) ?? {}) }));
+      const sizeNodes = childDataList
+        .filter((data: any) => !data.isExtraLarge)
         .sort((a: any, b: any) => Number(a.size ?? 0) - Number(b.size ?? 0));
+      const extraLargeData = childDataList.find((data: any) => data.isExtraLarge);
+      if (extraLargeData) {
+        const { isExtraLarge, ...extraLargeWidget } = extraLargeData;
+        return {
+          ...platformData,
+          sizes: sizeNodes,
+          extraLargeWidget,
+        };
+      }
       return {
         ...platformData,
         sizes: sizeNodes,

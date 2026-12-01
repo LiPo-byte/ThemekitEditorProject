@@ -92,6 +92,7 @@ const sanitizeWidgetsSpec = (value: unknown): unknown => {
     'charge_source',
     'batteryPlayOrder',
     'themekitType',
+    'extraLargeWidget',
   ];
   const showKey = ['weekday']
   if (Array.isArray(value)) {
@@ -272,7 +273,9 @@ const resolveWidgetChildContext = (nodes: FlowNode[], nodeId?: string) => {
   if (!nodeId) {
     return { childNodes: [] as FlowNode[], elementById: new Map<string, HTMLElement>() };
   }
-  const childNodes = nodes.filter((node) => node.parentId === nodeId);
+  const childNodes = nodes.filter(
+    (node) => node.parentId === nodeId && !(node.data as Record<string, any> | undefined)?.isExtraLarge,
+  );
   const elementById = new Map<string, HTMLElement>();
   if (typeof document !== 'undefined') {
     childNodes.forEach((node) => {
