@@ -128,3 +128,78 @@ export const parseExtraLargeWidgetFrame = (frame: string) => {
     height,
   };
 };
+
+/** XL 目录下按固定文件名查找的单张图，节点里存成 { source } */
+export type ExtraLargeWidgetImageRule = {
+  field: string;
+  /** 不含扩展名，相对 XL 目录 */
+  filename: string;
+  /** 按顺序尝试；isGif 为 true 时优先用 gifExts */
+  exts: string[];
+  gifExts?: string[];
+  /** 画布底图：按图片实际尺寸算 XL 根上 crop_props 的缩放 */
+  isBackground?: boolean;
+  /** 缺图时提示 */
+  required?: boolean;
+};
+
+/** spec 里的槽位数组 + 每个槽位一张图，节点里图片数组与槽位一一对应 */
+export type ExtraLargeWidgetSlotRule = {
+  /** spec / 节点里的槽位字段 */
+  linksField: string;
+  /** 节点里与槽位对应的图片数组字段，每项 { source, crop_props } */
+  sourceField: string;
+  /** index 从 0 开始，返回不含扩展名的文件名 */
+  filename: (index: number) => string;
+  exts: string[];
+};
+
+export type ExtraLargeWidgetRule = {
+  /** 包里的 XL 子目录 */
+  dir: string;
+  specFile: string;
+  canvasSize: { width: number; height: number };
+  images: ExtraLargeWidgetImageRule[];
+  slots: ExtraLargeWidgetSlotRule[];
+  /** spec 缺字段时的兜底，spec 里有值时以 spec 为准 */
+  defaults: Record<string, any>;
+  /** 只在导出时现算、不存进节点数据的 spec 字段 */
+  omitFields?: string[];
+};
+
+/** key 是外层组件 type；没有规则的 type 导入时不解析 XL */
+export const EXTRA_LARGE_WIDGET_RULES: Record<number, ExtraLargeWidgetRule> = {
+  14: {
+    dir: 'extra_large_widget',
+    specFile: 'extra_large_widget_spec.json',
+    canvasSize: EXTRA_LARGE_WIDGET_SIZE,
+    images: [
+      {
+        // 静态包是 jpg（652×1050），gif 包是 gif（326×525）
+        field: 'elwExtraBgIcon',
+        filename: 'elw_extra_bg_icon',
+        exts: ['jpg', 'png', 'gif'],
+        gifExts: ['gif', 'jpg', 'png'],
+        isBackground: true,
+        required: true,
+      },
+    ],
+    slots: [
+      {
+        linksField: 'appLinks',
+        sourceField: 'appLinksSource',
+        filename: (index) => `exl_linklarge_${index + 1}`,
+        exts: ['png', 'jpg', 'jpeg'],
+      },
+    ],
+    defaults: {
+      version: 0,
+      type: 1,
+      supportsTransparency: true,
+    },
+    omitFields: ['frames'],
+  },
+};
+
+export const getExtraLargeWidgetRule = (type: number): ExtraLargeWidgetRule | undefined =>
+  EXTRA_LARGE_WIDGET_RULES[type];

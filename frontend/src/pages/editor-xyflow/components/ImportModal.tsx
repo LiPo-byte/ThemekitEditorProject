@@ -16,6 +16,7 @@ import {
 } from '../context';
 import { getLockDefaultSizeData, getLockWidgetType } from '../lockwidget/util';
 import { getWidgetType } from '../widget/util';
+import { getExtraLargeWidgetFrames, getExtraLargeWidgetRule } from '../widget/extra-large-config';
 import { xyFlowTypeNodeType } from '../xyFlowTypeNodeType';
 import {
   getLockExportRule,
@@ -497,6 +498,110 @@ const ImportModal: React.FC<Props> = ({ open, onClose }) => {
     return { url };
   };
 
+  /**
+   * 按 EXTRA_LARGE_WIDGET_RULES 解析 zip 里的 XL 子目录，返回挂到平台配置 extraLargeWidget 上的数据；
+   * 该 type 没有 XL 规则、包里没有 XL 或 spec 不合法时返回 null。
+   * XL 不参与多组件的序号后缀；zip 外层多包一层文件夹时靠 uploadMediaFromZip 的正则兜底。
+   */
+  const importExtraLargeWidgetFromZip = async (
+    zip: JSZip,
+    options: {
+      widgetType: number;
+      fallbackLayoutType?: number;
+      silent?: boolean;
+    },
+  ): Promise<Record<string, any> | null> => {
+    const { widgetType, fallbackLayoutType = 0 } = options;
+    const rule = getExtraLargeWidgetRule(widgetType);
+    if (!rule) return null;
+    const silent = Boolean(options.silent);
+
+    const specPath = `${rule.dir}/${rule.specFile}`;
+    const specFile =
+      zip.file(specPath) ??
+      zip.file(new RegExp(`(^|\\/)${escapeRegExp(specPath)}$`, 'i'))?.[0];
+    if (!specFile) return null;
+
+    let xlSpec: Record<string, any> | null = null;
+    try {
+      xlSpec = JSON.parse(await specFile.async('string'));
+    } catch (error) {
+      console.warn(`[ImportModal] ${rule.specFile} 解析失败:`, error);
+      if (!silent) message.warning(`${rule.specFile} 不是合法的 JSON，已跳过 XL`);
+      return null;
+    }
+    if (!xlSpec || typeof xlSpec !== 'object') return null;
+
+    const omitFields = new Set(rule.omitFields ?? []);
+    const xlData = Object.fromEntries(
+      Object.entries(xlSpec).filter(([key]) => !omitFields.has(key)),
+    );
+    const layoutType = Number(xlData.layoutType ?? fallbackLayoutType);
+    const isGif = Boolean(xlData.isGif);
+
+    const uploadFirstFound = async (filename: string, exts: string[]) => {
+      for (const ext of exts) {
+        const upload = await uploadMediaFromZip(`${rule.dir}/${filename}.${ext}`, zip);
+        if (upload) return upload;
+      }
+      return null;
+    };
+
+    const result: Record<string, any> = {
+      ...rule.defaults,
+      ...xlData,
+      layoutType,
+      isGif,
+      radius: typeof xlData.radius === 'number' ? xlData.radius : DEFAULT_RADIUS,
+      crop_props: { ...DEFAULT_CROP_PROPS },
+    };
+
+    for (const image of rule.images) {
+      const exts = isGif && image.gifExts ? image.gifExts : image.exts;
+      const upload = await uploadFirstFound(image.filename, exts);
+      result[image.field] = { source: upload ? upload.url : '' };
+      if (!upload) {
+        if (image.required && !silent) {
+          message.warning(`压缩包缺少 ${rule.dir}/${image.filename}.${exts[0]}`);
+        }
+        continue;
+      }
+      if (image.isBackground) {
+        const mediaSize = await getBlobImageSize(upload.mediaBlob);
+        result.crop_props = {
+          ...DEFAULT_CROP_PROPS,
+          scaleX: mediaSize.width ? rule.canvasSize.width / mediaSize.width : 1,
+          scaleY: mediaSize.height ? rule.canvasSize.height / mediaSize.height : 1,
+        };
+      }
+    }
+
+    for (const slot of rule.slots) {
+      const links = Array.isArray(xlData[slot.linksField])
+        ? xlData[slot.linksField]
+        : Array.from(
+            { length: getExtraLargeWidgetFrames(widgetType, layoutType).length },
+            () => '',
+          );
+      result[slot.linksField] = links;
+      result[slot.sourceField] = await Promise.all(
+        links.map(async (_link: any, index: number) => {
+          const filename = slot.filename(index);
+          const upload = await uploadFirstFound(filename, slot.exts);
+          if (!upload && !silent) {
+            message.warning(`压缩包缺少 ${rule.dir}/${filename}.${slot.exts[0]}`);
+          }
+          return {
+            source: upload ? upload.url : '',
+            crop_props: { ...DEFAULT_CROP_PROPS },
+          };
+        }),
+      );
+    }
+
+    return result;
+  };
+
   /** 从已加载 zip 解析一套 widget；成功返回节点 id + config */
   const importWidgetFromZip = async (
     zip: JSZip,
@@ -689,6 +794,12 @@ const ImportModal: React.FC<Props> = ({ open, onClose }) => {
         };
       }
     }
+
+    const extraLargeWidget = await importExtraLargeWidgetFromZip(zip, {
+            widgetType: Number(type),
+            fallbackLayoutType: Number(sizes?.[0]?.layoutType ?? 0),
+            silent,
+          })
 
     for (let i = 0; i < sizes.length; i += 1) {
       const item = sizes[i] as Record<string, any>;
@@ -904,6 +1015,9 @@ const ImportModal: React.FC<Props> = ({ open, onClose }) => {
           }),
         );
       }
+    }
+    if (extraLargeWidget) {
+      spec.extraLargeWidget = extraLargeWidget;
     }
 
     const importConfig: Record<string, any> = {};
