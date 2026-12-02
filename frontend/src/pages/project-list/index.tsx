@@ -26,6 +26,7 @@ import { createStyles } from 'antd-style';
 import { InitialAvatar } from '@/components';
 const { Meta } = Card;
 import dayjs from 'dayjs';
+import './style.less';
 
 /** 轻量占位图，避免大 base64 打进包体积 */
 const PLACEHOLDER_IMAGE =
@@ -440,15 +441,18 @@ const ProjectList: React.FC = () => {
 
     if (!data.length) {
       return (
-        <Empty style={{ padding: '96px 0' }} description="还没有项目">
-          <Button
-            type="primary"
-            onClick={() => {
-              history.push('/editor-xyflow');
-            }}
-          >
-            + Design
-          </Button>
+        <Empty style={{ padding: '96px 0', textAlign: 'center' }} description="还没有项目">
+          <button type="button" onClick={() => {
+            history.push('/editor-xyflow');
+          }} className="cssbuttons-io-button" style={{ margin: '0 auto' }}>
+            Design Now
+            <div className="icon">
+              <svg aria-hidden="true" height={24} width={24} viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                <path d="M0 0h24v24H0z" fill="none" />
+                <path d="M16.172 11l-5.364-5.364 1.414-1.414L20 12l-7.778 7.778-1.414-1.414L16.172 13H4v-2z" fill="currentColor" />
+              </svg>
+            </div>
+          </button>
         </Empty>
       );
     }
