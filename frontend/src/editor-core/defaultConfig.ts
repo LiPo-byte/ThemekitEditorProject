@@ -3538,8 +3538,8 @@ export const WidgetDefaultConfig = {
               },
               radius: 28,
               "crop_props": defaultCropProps,
-              "appLinks": Array.from({ length: 8 }, () => ''),
-              "appLinksSource": Array.from({ length: 8 }, () => ({ source: '', "crop_props": DEFAULT_CROP_PROPS, }))
+              "appLinks": Array.from({ length: 10 }, () => ''),
+              "appLinksSource": Array.from({ length: 10 }, () => ({ source: '', "crop_props": DEFAULT_CROP_PROPS, }))
             }
         }
     },
@@ -3640,8 +3640,8 @@ export const WidgetDefaultConfig = {
               },
               radius: 28,
               "crop_props": defaultCropProps,
-              "appLinks": Array.from({ length: 7 }, () => ''),
-              "appLinksSource": Array.from({ length: 7 }, () => ({ source: '', "crop_props": DEFAULT_CROP_PROPS, }))
+              "appLinks": Array.from({ length: 8 }, () => ''),
+              "appLinksSource": Array.from({ length: 8 }, () => ({ source: '', "crop_props": DEFAULT_CROP_PROPS, }))
             }
         }
     },
@@ -3742,8 +3742,8 @@ export const WidgetDefaultConfig = {
               },
               radius: 28,
               "crop_props": defaultCropProps,
-              "appLinks": Array.from({ length: 10 }, () => ''),
-              "appLinksSource": Array.from({ length: 10 }, () => ({ source: '', "crop_props": DEFAULT_CROP_PROPS, }))
+              "appLinks": Array.from({ length: 7 }, () => ''),
+              "appLinksSource": Array.from({ length: 7 }, () => ({ source: '', "crop_props": DEFAULT_CROP_PROPS, }))
             }
         }
     },
