@@ -1,0 +1,108 @@
+/* From Uiverse.io by vinodjangid07 */ 
+.action-btn {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    width: 35px;
+    height: 35px;
+    border: none;
+    border-radius: 50%;
+    cursor: pointer;
+    position: relative;
+    overflow: hidden;
+    transition-duration: .3s;
+    box-shadow: 2px 2px 10px rgba(0, 0, 0, 0.199);
+    background-color: rgb(163, 142, 255);
+  }
+  .packable-action-btn {
+    box-shadow: 2px 2px 10px rgba(0, 0, 0, 0.199);
+    background-color: rgb(163, 142, 255);
+  }
+  .deleteable-action-btn {
+    box-shadow: 2px 2px 10px rgba(0, 0, 0, 0.199);
+    background-color: rgb(255, 65, 65);
+  }
+  .cropable-action-btn {
+    background-color: #282936;
+  }
+  /* plus sign */
+  .action-btn .sign {
+    width: 100%;
+    transition-duration: .3s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .action-btn .sign svg {
+    width: 17px;
+    height: 17px;
+  }
+  .action-btn .packable-sign svg {
+    transform: rotate(-45deg);
+  }
+  .action-btn .sign svg path {
+    fill: white;
+  }
+  /* text */
+  .action-btn .text {
+    position: absolute;
+    right: 0%;
+    width: 0%;
+    opacity: 0;
+    color: white;
+    font-size: 1.2em;
+    font-weight: 600;
+    transition-duration: .3s;
+  }
+  /* hover effect on button width */
+  .action-btn:hover,
+  .action-btn:focus-visible {
+    width: 90px;
+    border-radius: 40px;
+    transition-duration: .3s;
+  }
+
+  .action-btn:hover .sign,
+  .action-btn:focus-visible .sign {
+    width: 30%;
+    transition-duration: .3s;
+    padding-left: 10px;
+  }
+  /* hover effect button's text */
+  .action-btn:hover .text,
+  .action-btn:focus-visible .text {
+    opacity: 1;
+    width: 70%;
+    transition-duration: .3s;
+    padding-right: 5px;
+  }
+  /* button click effect*/
+  .action-btn:active {
+    transform: translate(2px ,2px);
+  }
+  /* 键盘聚焦，与 antd 主色的 focus ring 保持一致 */
+  .action-btn:focus-visible {
+    outline: 2px solid #1677ff;
+    outline-offset: 2px;
+  }
+  /* 禁用：保持收起状态，不响应 hover / 点击位移 */
+  .action-btn:disabled,
+  .action-btn:disabled:hover {
+    width: 35px;
+    border-radius: 50%;
+    cursor: not-allowed;
+    opacity: 0.45;
+    box-shadow: none;
+    transform: none;
+  }
+  .action-btn:disabled .sign,
+  .action-btn:disabled:hover .sign {
+    width: 100%;
+    padding-left: 0;
+  }
+  .action-btn:disabled .text,
+  .action-btn:disabled:hover .text {
+    opacity: 0;
+    width: 0;
+    padding-right: 0;
+  }
