@@ -55,6 +55,11 @@ export default function LauncherLayout_1(props: any) {
       </div>
     )
   }
+  const paddingSizeMap: any = {
+    1: '0px',
+    2: '9px 13px',
+    3: '20px 13px',
+  }
   return (
     <div
       className={`size_${data?.size}`}
@@ -67,7 +72,7 @@ export default function LauncherLayout_1(props: any) {
         overflow: isCropEditingNode ? 'visible' : 'hidden',
         display: 'flex',
         position: 'relative',
-        padding: '10px',
+        padding: paddingSizeMap[size],
       }}
     >
       <CropEditableImage
@@ -79,7 +84,7 @@ export default function LauncherLayout_1(props: any) {
 
       {size === 3 ? (
         <>
-          <GridSpanLayout style={{ position: 'relative', zIndex: 2 }} rows={4} cols={4} gap={8}>
+          <GridSpanLayout style={{ position: 'relative', zIndex: 2 }} rows={4} cols={4} gap={16}>
             <GridSpanLayout.Item colSpan={2} rowSpan={1}>
               {box(1)}
             </GridSpanLayout.Item>
@@ -113,7 +118,7 @@ export default function LauncherLayout_1(props: any) {
 
       {size === 2 ? (
         <>
-          <GridSpanLayout style={{ position: 'relative', zIndex: 2 }} rows={2} cols={4} gap={8}>
+          <GridSpanLayout style={{ position: 'relative', zIndex: 2 }} rows={2} cols={4} gap={16}>
             <GridSpanLayout.Item colSpan={2} rowSpan={1}>
               {box(1)}
             </GridSpanLayout.Item>

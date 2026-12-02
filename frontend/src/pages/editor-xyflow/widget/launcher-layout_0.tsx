@@ -40,7 +40,7 @@ const circleStyle = (
   alignItems: 'center',
   justifyContent: 'center',
   zIndex: 2,
-  boxShadow: '0 2px 4px rgba(187, 187, 187, 0.5)',
+  boxShadow: '0 0 4px 2px rgba(187, 187, 187, 0.5)',
   ...extra,
 });
 
