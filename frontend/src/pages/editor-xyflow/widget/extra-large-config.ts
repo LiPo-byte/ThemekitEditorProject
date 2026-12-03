@@ -165,6 +165,10 @@ export type ExtraLargeWidgetRule = {
   defaults: Record<string, any>;
   /** 只在导出时现算、不存进节点数据的 spec 字段 */
   omitFields?: string[];
+  /** 按 layoutType 追加的单张图，与 images 合并 */
+  layoutImages?: Record<number, ExtraLargeWidgetImageRule[]>;
+  /** 按 layoutType 追加的兜底，覆盖 defaults，spec 里有值时仍以 spec 为准 */
+  layoutDefaults?: Record<number, Record<string, any>>;
 };
 
 /** key 是外层组件 type；没有规则的 type 导入时不解析 XL */
@@ -198,6 +202,46 @@ export const EXTRA_LARGE_WIDGET_RULES: Record<number, ExtraLargeWidgetRule> = {
       supportsTransparency: true,
     },
     omitFields: ['frames'],
+  },
+  5: {
+    dir: 'extra_large_widget',
+    specFile: 'extra_large_widget_spec.json',
+    canvasSize: EXTRA_LARGE_WIDGET_SIZE,
+    images: [],
+    layoutImages: {
+      0: [
+        ...[20, 40, 60, 80, 100].map((percent) => ({
+          field: `elw_extra_bg_battery_${percent}`,
+          filename: `elw_extra_bg_battery_${percent}`,
+          exts: ['jpg', 'png'],
+          required: true,
+        })),
+        ...['bg', 'hour_clock', 'minute_clock', 'dot_clock'].map((name) => ({
+          field: `elw_battery_clock_${name}`,
+          filename: `elw_battery_clock_${name}`,
+          exts: ['png', 'jpg'],
+          required: true,
+        })),
+      ],
+      1: [
+        {
+          field: 'elwExtraBgIcon',
+          filename: 'elw_extra_bg_icon',
+          exts: ['jpg', 'png', 'gif'],
+          gifExts: ['gif', 'jpg', 'png'],
+          isBackground: true,
+          required: true,
+        },
+      ],
+    },
+    slots: [],
+    defaults: {
+      version: 0,
+      type: 2,
+    },
+    layoutDefaults: {
+      0: { batteryPlayOrder: 'asc' },
+    },
   },
 };
 

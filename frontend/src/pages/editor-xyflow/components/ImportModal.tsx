@@ -549,6 +549,7 @@ const ImportModal: React.FC<Props> = ({ open, onClose }) => {
 
     const result: Record<string, any> = {
       ...rule.defaults,
+      ...(rule.layoutDefaults?.[layoutType] ?? {}),
       ...xlData,
       layoutType,
       isGif,
@@ -556,7 +557,8 @@ const ImportModal: React.FC<Props> = ({ open, onClose }) => {
       crop_props: { ...DEFAULT_CROP_PROPS },
     };
 
-    for (const image of rule.images) {
+    const images = [...rule.images, ...(rule.layoutImages?.[layoutType] ?? [])];
+    for (const image of images) {
       const exts = isGif && image.gifExts ? image.gifExts : image.exts;
       const upload = await uploadFirstFound(image.filename, exts);
       result[image.field] = { source: upload ? upload.url : '' };
