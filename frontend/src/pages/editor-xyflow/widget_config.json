@@ -95,12 +95,12 @@
     "children": [
       {
         "key": "Battery_LayoutType_0",
-        "label": "Layout 0",
+        "label": "Layout 0 (incl. XL)",
         "title": "Not customizable"
       },
       {
         "key": "Battery_LayoutType_1",
-        "label": "Layout 1",
+        "label": "Layout 1 (incl. XL)",
         "title": "Not customizable"
       },
       {

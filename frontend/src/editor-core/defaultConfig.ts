@@ -2638,7 +2638,51 @@ export const WidgetDefaultConfig = {
                    "crop_props": defaultCropProps,
                 }
                }
-            ]
+            ],
+            "extraLargeWidget": {
+              "version": 0,
+              "type": 2,
+              "layoutType": 0,
+              "isGif": false,
+              "radius": 28,
+              "batteryPlayOrder": 'asc',
+              "battery": {
+                "font": "HFBonBon",
+                "textSize": 40,
+                "textColor": "#000000",
+                "alpha": 1.0,
+                "textHeight": 36,
+                "centerX": "w60.12",
+                "centerY": "h88.76"
+              },
+              elw_battery_clock_bg: {
+                "source": "",
+              },
+              elw_battery_clock_dot_clock: {
+                "source": "",
+              },
+              elw_battery_clock_hour_clock: {
+                "source": "",
+              },
+              elw_battery_clock_minute_clock: {
+                "source": "",
+              },
+              elw_extra_bg_battery_20: {
+                "source": "",
+              },
+              elw_extra_bg_battery_40: {
+                "source": "",
+              },
+              elw_extra_bg_battery_60: {
+                "source": "",
+              },
+              elw_extra_bg_battery_80: {
+                "source": "",
+              },
+              elw_extra_bg_battery_100: {
+                "source": "",
+              },
+            }
         },
         android: {
             "version":0,
@@ -2757,7 +2801,51 @@ export const WidgetDefaultConfig = {
                    "crop_props": defaultCropProps,
                 },
                }
-            ]
+            ],
+            "extraLargeWidget": {
+              "version": 0,
+              "type": 2,
+              "layoutType": 0,
+              "isGif": false,
+              "radius": 28,
+              "batteryPlayOrder": 'asc',
+              "battery": {
+                "font": "HFBonBon",
+                "textSize": 40,
+                "textColor": "#000000",
+                "alpha": 1.0,
+                "textHeight": 36,
+                "centerX": "w60.12",
+                "centerY": "h88.76"
+              },
+              elw_battery_clock_bg: {
+                "source": "",
+              },
+              elw_battery_clock_dot_clock: {
+                "source": "",
+              },
+              elw_battery_clock_hour_clock: {
+                "source": "",
+              },
+              elw_battery_clock_minute_clock: {
+                "source": "",
+              },
+              elw_extra_bg_battery_20: {
+                "source": "",
+              },
+              elw_extra_bg_battery_40: {
+                "source": "",
+              },
+              elw_extra_bg_battery_60: {
+                "source": "",
+              },
+              elw_extra_bg_battery_80: {
+                "source": "",
+              },
+              elw_extra_bg_battery_100: {
+                "source": "",
+              },
+            }
         }
     },
     Battery_LayoutType_1: {
@@ -2816,7 +2904,40 @@ export const WidgetDefaultConfig = {
                     "textHeight": 24
                 },
                }
-            ]
+            ],
+            extraLargeWidget: {
+              "version": 0,
+              "type": 2,
+              "layoutType": 1,
+              "isGif": true,
+              "radius": 28,
+              "elwExtraBgIcon": {
+                "source": "",
+              },
+              "date": {
+                "font": "AvenirNext-Bold",
+                "textSize": 10,
+                "textColor": "#FFFFFF",
+                "alpha": 1,
+                "textHeight": 14
+              },
+              "time": {
+                "font": "AvenirNext-Bold",
+                "textSize": 52,
+                "textColor": "#FFFFFF",
+                "alpha": 1,
+                "textHeight": 80
+              },
+              "battery": {
+                "font": "AvenirNext-Bold",
+                "textSize": 48,
+                "textColor": "#000000",
+                "alpha": 1,
+                "textHeight": 66,
+                "centerX": "w31.35",
+                "centerY": "h62.67"
+              }
+            },
         },
         android: {
             "version":0,
@@ -2872,7 +2993,40 @@ export const WidgetDefaultConfig = {
                     "textHeight": 24
                 },
                }
-            ]
+            ],
+            extraLargeWidget: {
+              "version": 0,
+              "type": 2,
+              "layoutType": 1,
+              "isGif": true,
+              "radius": 28,
+              "elwExtraBgIcon": {
+                "source": "",
+              },
+              "date": {
+                "font": "AvenirNext-Bold",
+                "textSize": 10,
+                "textColor": "#FFFFFF",
+                "alpha": 1,
+                "textHeight": 14
+              },
+              "time": {
+                "font": "AvenirNext-Bold",
+                "textSize": 52,
+                "textColor": "#FFFFFF",
+                "alpha": 1,
+                "textHeight": 80
+              },
+              "battery": {
+                "font": "AvenirNext-Bold",
+                "textSize": 48,
+                "textColor": "#000000",
+                "alpha": 1,
+                "textHeight": 66,
+                "centerX": "w31.35",
+                "centerY": "h62.67"
+              }
+            },
         }
     },
     Battery_LayoutType_2: {

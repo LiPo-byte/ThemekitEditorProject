@@ -801,6 +801,66 @@ export const RadiusSlider:React.FC<{
   )
 }
 
+export const CenterXYInput: React.FC<{
+  LabelName: string;
+  value?: any;
+  onChange?: (value: any) => void;
+  beforeKey: string;
+}> = ({ LabelName, value, onChange, beforeKey }) => {
+  const isMixed = value === MIXED_VALUE;
+  const rvalue = parseFloat(String(value ?? '0').replace(beforeKey, ''));
+  const committed = isMixed ? undefined : rvalue;
+  const [draft, setDraft] = useState(committed);
+  const focusedRef = useRef(false);
+
+  useEffect(() => {
+    if (focusedRef.current) return;
+    setDraft(committed);
+  }, [committed]);
+
+  // 输入中只更新本地 draft，失焦/回车才向上提交：commitNodes 每次调用都会全量 clone
+  // nodes 并压入撤销栈，逐字符提交会让一次编辑产生几十条历史。
+  const commitDraft = () => {
+    if (draft !== committed) {
+      onChange?.(`${beforeKey}${draft}`);
+    }
+  };
+
+  const handleFocus = () => {
+    focusedRef.current = true;
+  };
+
+  const handleBlur = () => {
+    focusedRef.current = false;
+    commitDraft();
+  };
+
+  return (
+    <>
+      <Row style={{ marginBottom: '5px' }}>
+        <Col span={24}>
+          <Flex align='center' justify='space-between'>
+            <InputTitle label={LabelName} />
+              <InputNumber
+                size="small"
+                onChange={(value) => setDraft(value ?? 0)}
+                onFocus={handleFocus}
+                onBlur={handleBlur}
+                onPressEnter={commitDraft}
+                value={draft}
+                placeholder={isMixed ? 'Multiple values' : 'Filled'}
+                variant="filled"
+                style={{
+                  width: '50%'
+                }}
+              />
+          </Flex>
+        </Col>
+      </Row>
+    </>
+  )
+}
+
 export const PropInput: React.FC<{
   LabelName: string;
   value?: any;
@@ -1111,6 +1171,26 @@ export const BaseSelectedNodePropForm: React.FC<{
               </Flex>
             </Col>
           </Row>
+        </>
+      )}
+      {hasKey('centerX') && (
+        <>
+          <CenterXYInput
+            LabelName="Center X"
+            value={editProps.centerX}
+            onChange={(nextValue) => onChange?.('centerX', nextValue)}
+            beforeKey="w"
+          />
+        </>
+      )}
+      {hasKey('centerY') && (
+        <>
+          <CenterXYInput
+            LabelName="Center Y"
+            value={editProps.centerY}
+            onChange={(nextValue) => onChange?.('centerY', nextValue)}
+            beforeKey="h"
+          />
         </>
       )}
       {hasKey('textSize') && (
@@ -1961,6 +2041,69 @@ export const SelectedNodePropForm: React.FC<{
           <BaseSelectedNodePropForm editProps={editProps.dialSmallClock} onChange={(key: string, value: any) => {
             onChange && onChange(key, value, 'dialSmallClock');
           }} title="DialSmallClock"/>
+        </>
+      )}
+      {hasKey('elw_battery_clock_bg') && (
+        <>
+          <BaseSelectedNodePropForm editProps={editProps.elw_battery_clock_bg} onChange={(key: string, value: any) => {
+            onChange && onChange(key, value, 'elw_battery_clock_bg');
+          }} title="ElwBatteryClockBg"/>
+        </>
+      )}
+      {hasKey('elw_battery_clock_dot_clock') && (
+        <>
+          <BaseSelectedNodePropForm editProps={editProps.elw_battery_clock_dot_clock} onChange={(key: string, value: any) => {
+            onChange && onChange(key, value, 'elw_battery_clock_dot_clock');
+          }} title="ElwBatteryClockDotClock"/>
+        </>
+      )}
+      {hasKey('elw_battery_clock_hour_clock') && (
+        <>
+          <BaseSelectedNodePropForm editProps={editProps.elw_battery_clock_hour_clock} onChange={(key: string, value: any) => {
+            onChange && onChange(key, value, 'elw_battery_clock_hour_clock');
+          }} title="ElwBatteryClockHourClock"/>
+        </>
+      )}
+      {hasKey('elw_battery_clock_minute_clock') && (
+        <>
+          <BaseSelectedNodePropForm editProps={editProps.elw_battery_clock_minute_clock} onChange={(key: string, value: any) => {
+            onChange && onChange(key, value, 'elw_battery_clock_minute_clock');
+          }} title="ElwBatteryClockMinuteClock"/>
+        </>
+      )}
+      {hasKey('elw_extra_bg_battery_20') && (
+        <>
+          <BaseSelectedNodePropForm editProps={editProps.elw_extra_bg_battery_20} onChange={(key: string, value: any) => {
+            onChange && onChange(key, value, 'elw_extra_bg_battery_20');
+          }} title="ElwExtraBgBattery20"/>
+        </>
+      )}
+      {hasKey('elw_extra_bg_battery_40') && (
+        <>
+          <BaseSelectedNodePropForm editProps={editProps.elw_extra_bg_battery_40} onChange={(key: string, value: any) => {
+            onChange && onChange(key, value, 'elw_extra_bg_battery_40');
+          }} title="ElwExtraBgBattery40"/>
+        </>
+      )}
+      {hasKey('elw_extra_bg_battery_60') && (
+        <>
+          <BaseSelectedNodePropForm editProps={editProps.elw_extra_bg_battery_60} onChange={(key: string, value: any) => {
+            onChange && onChange(key, value, 'elw_extra_bg_battery_60');
+          }} title="ElwExtraBgBattery60"/>
+        </>
+      )}
+      {hasKey('elw_extra_bg_battery_80') && (
+        <>
+          <BaseSelectedNodePropForm editProps={editProps.elw_extra_bg_battery_80} onChange={(key: string, value: any) => {
+            onChange && onChange(key, value, 'elw_extra_bg_battery_80');
+          }} title="ElwExtraBgBattery80"/>
+        </>
+      )}
+      {hasKey('elw_extra_bg_battery_100') && (
+        <>
+          <BaseSelectedNodePropForm editProps={editProps.elw_extra_bg_battery_100} onChange={(key: string, value: any) => {
+            onChange && onChange(key, value, 'elw_extra_bg_battery_100');
+          }} title="ElwExtraBgBattery100"/>
         </>
       )}
       {hasKey('quote') && (
