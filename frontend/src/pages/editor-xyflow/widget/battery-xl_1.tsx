@@ -1,5 +1,5 @@
-// import CropEditableImage from '../components/CropEditableImage';
-// import { useEditorCropEditingNodeId, useEditorCropToolOpen } from '../context';
+import CropEditableImage from '../components/CropEditableImage';
+import { useEditorCropEditingNodeId, useEditorCropToolOpen } from '../context';
 import {
   EXTRA_LARGE_WIDGET_SIZE,
 } from './extra-large-config';
@@ -24,6 +24,7 @@ const getCenteredTextStyle = (
   fallback: { x: number; y: number },
 ) => ({
   position: 'absolute' as const,
+  zIndex: 2,
   left: `${parsePercent(textData?.centerX, fallback.x)}%`,
   top: `${parsePercent(textData?.centerY, fallback.y)}%`,
   transform: 'translate(-50%, -50%)',
@@ -39,7 +40,10 @@ const getCenteredTextStyle = (
 export default function BatteryXL_1(props: any) {
   const data = props.data;
   const scale = props.scale || 1;
+  const cropToolOpen = useEditorCropToolOpen();
+  const cropEditingNodeId = useEditorCropEditingNodeId();
   if (!data) return null;
+  const isCropEditingNode = cropToolOpen && cropEditingNodeId === props.id;
 
   return (
     <div
@@ -52,23 +56,15 @@ export default function BatteryXL_1(props: any) {
         borderRadius: `${data.radius ?? 0}px`,
         boxSizing: 'border-box',
         position: 'relative',
-        overflow: 'hidden',
+        overflow: isCropEditingNode ? 'visible' : 'hidden',
       }}
     >
-      {data.elwExtraBgIcon?.source ? (
-        <img
-          src={data.elwExtraBgIcon.source}
-          alt=""
-          style={{
-            position: 'absolute',
-            inset: 0,
-            width: '100%',
-            height: '100%',
-            objectFit: 'cover',
-            display: 'block',
-          }}
-        />
-      ) : null}
+      <CropEditableImage
+        nodeId={props.id}
+        source={data.elwExtraBgIcon?.source}
+        radius={data.radius}
+        cropProps={data.crop_props}
+      />
       <div
         style={getCenteredTextStyle(
           props.parentId,

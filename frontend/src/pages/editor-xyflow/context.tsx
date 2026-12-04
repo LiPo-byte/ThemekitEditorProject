@@ -947,7 +947,8 @@ export const EditorCoreProvider: React.FC<{ children: ReactNode }> = ({ children
         const { packable, deleteable, cropable, desktopeditable, data } = node;
         packable && action.push('packable');
         deleteable && action.push('deleteable');
-        cropable && data && data.source && action.push('cropable');
+        // XL 节点的背景图存在 elwExtraBgIcon 上，裁剪参数仍是根上的 crop_props
+        cropable && data && (data.source || data.elwExtraBgIcon?.source) && action.push('cropable');
         desktopeditable && action.push('desktopeditable');
         nodeid = id;
       })
