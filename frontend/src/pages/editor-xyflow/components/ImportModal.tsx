@@ -24,7 +24,7 @@ import {
 } from '../lockwidget/export-rules';
 import { Button, message, Segmented, Select, Upload, Typography } from 'antd';
 import { createStyles } from 'antd-style';
-import { CONFIG_SIZE_MAP, DEFAULT_CROP_PROPS, DEFAULT_RADIUS, SIZE_LABEL_MAP, SOURCENAME_TYPE_WIDGET_MAP, TYPE_WIDGET_MAP } from '../widget/base-config';
+import { CONFIG_SIZE_MAP, DEFAULT_CROP_PROPS, DEFAULT_RADIUS, SIZE_LABEL_MAP, SOURCENAME_TYPE_WIDGET_MAP, TYPE_WIDGET_MAP, getAppLinkImageExt } from '../widget/base-config';
 import JSZip from 'jszip';
 import { uploadProjectFile, uploadProjectImage, uploadProjectLottie } from '../service';
 import { packDotLottie } from '../util/lottieBundle';
@@ -924,9 +924,10 @@ const ImportModal: React.FC<Props> = ({ open, onClose }) => {
         const appLinksSource = await Promise.all(
           item.appLinks.map(async (_links: any, index: number) => {
             const filenameBase = `link${sizeLabel}_${index + 1}`;
+            const linkExt = getAppLinkImageExt(type, item.layoutType);
             const candidateFilenames = [
-              `${filenameBase}.png`,
-              `${filenameBase}.jpg`,
+              `${filenameBase}.${linkExt}`,
+              `${filenameBase}.${linkExt === 'jpg' ? 'png' : 'jpg'}`,
               `${filenameBase}.jpeg`,
             ];
             let linkUpload: Awaited<ReturnType<typeof uploadMediaFromZip>> = null;
@@ -937,7 +938,7 @@ const ImportModal: React.FC<Props> = ({ open, onClose }) => {
             if (!linkUpload) {
               if (!silent) {
                 message.warning(
-                  `压缩包缺少 ${applyIndexSuffix(`${filenameBase}.png`, exportIndex)}`,
+                  `压缩包缺少 ${applyIndexSuffix(`${filenameBase}.${linkExt}`, exportIndex)}`,
                 );
               }
               return {

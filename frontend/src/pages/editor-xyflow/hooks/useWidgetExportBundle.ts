@@ -16,6 +16,7 @@ import {
   TYPE_WIDGET_MAP,
   WIDGET_EXPORT_FILE_RULES,
   WIDGET_EXPORT_LAYOUT_FILE_RULES,
+  getAppLinkImageExt,
   shouldSkipWidgetTimeJpg,
   type WidgetExportMode,
   type WidgetPlatform,
@@ -53,6 +54,8 @@ const EXPORT_JPEG_QUALITY = 1;
 /** gif.js 取样步长：越小调色板越准、色差越小，导出越慢；不开 dither，避免逐帧噪点闪烁和体积膨胀 */
 const EXPORT_GIF_QUALITY = 10;
 const EXPORT_PREVIEW_SCALE = 3;
+/** 格子图 link{size}_{i} 导出 jpg 时，透明区域铺白 */
+const LINK_IMAGE_BACKGROUND = '#ffffff';
 
 const SIZE_LABEL_MAP: Record<number, SizeLabel> = {
   1: 'small',
@@ -171,7 +174,14 @@ const loadImageByBlobUrl = (blobUrl: string) =>
 
 const toPngBlobFromUrl = async (
   sourceUrl: string,
-  options?: { width?: number; height?: number; mimeType?: string; quality?: number },
+  options?: {
+    width?: number;
+    height?: number;
+    mimeType?: string;
+    quality?: number;
+    /** 先铺底色再绘制，导出 jpg 时避免透明区域变黑 */
+    background?: string;
+  },
 ) => {
   const response = await fetch(sourceUrl);
   if (!response.ok) {
@@ -191,6 +201,10 @@ const toPngBlobFromUrl = async (
       canvas.height = targetHeight ?? bitmap.height;
       const ctx = canvas.getContext('2d');
       if (!ctx) throw new Error('Cannot create canvas context.');
+      if (options?.background) {
+        ctx.fillStyle = options.background;
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+      }
       ctx.drawImage(bitmap, 0, 0, canvas.width, canvas.height);
       bitmap.close();
       const pngBlob = await new Promise<Blob>((resolve, reject) => {
@@ -218,6 +232,10 @@ const toPngBlobFromUrl = async (
     canvas.height = targetHeight ?? sourceHeight;
     const ctx = canvas.getContext('2d');
     if (!ctx) throw new Error('Cannot create canvas context.');
+    if (options?.background) {
+      ctx.fillStyle = options.background;
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+    }
     ctx.drawImage(image, 0, 0, canvas.width, canvas.height);
     return await new Promise<Blob>((resolve, reject) => {
       canvas.toBlob((nextBlob) => {
@@ -944,13 +962,23 @@ export const collectWidgetExportFiles = async (
         : [];
       for (let appLinkIndex = 0; appLinkIndex < data.appLinks.length; appLinkIndex += 1) {
         const linkSource = appLinksSource[appLinkIndex]?.source;
-        const filename = `link${sizeLabel}_${appLinkIndex + 1}.png`;
+        const linkExt = getAppLinkImageExt(type, data?.layoutType);
+        const filename = `link${sizeLabel}_${appLinkIndex + 1}.${linkExt}`;
         if (!linkSource || typeof linkSource !== 'string') {
           pushLine('warning', `跳过 ${filename}（未找到 appLinksSource）`);
           continue;
         }
         try {
-          const linkBlob = await toPngBlobFromUrl(linkSource);
+          const linkBlob = await toPngBlobFromUrl(
+            linkSource,
+            linkExt === 'jpg'
+              ? {
+                  mimeType: 'image/jpeg',
+                  quality: EXPORT_JPEG_QUALITY,
+                  background: LINK_IMAGE_BACKGROUND,
+                }
+              : undefined,
+          );
           pushFile(filename, linkBlob);
         } catch {
           pushLine('warning', `跳过 ${filename}（资源下载失败）`);
