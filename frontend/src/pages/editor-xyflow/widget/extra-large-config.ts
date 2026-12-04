@@ -141,6 +141,8 @@ export type ExtraLargeWidgetImageRule = {
   isBackground?: boolean;
   /** 缺图时提示 */
   required?: boolean;
+  /** 导出时拉伸到 EXTRA_LARGE_WIDGET_EXPORT_SIZE.static；不配则保持原图像素。背景图不看这个字段 */
+  exportStretch?: boolean;
 };
 
 /** spec 里的槽位数组 + 每个槽位一张图，节点里图片数组与槽位一一对应 */
@@ -169,9 +171,22 @@ export type ExtraLargeWidgetRule = {
   layoutImages?: Record<number, ExtraLargeWidgetImageRule[]>;
   /** 按 layoutType 追加的兜底，覆盖 defaults，spec 里有值时仍以 spec 为准 */
   layoutDefaults?: Record<number, Record<string, any>>;
+  /** 导出时从节点原样写进 spec 的字段，节点上没有则取 defaults / layoutDefaults */
+  specFields?: string[];
+  /** 按 layoutType 追加的 spec 字段，与 specFields 合并 */
+  layoutSpecFields?: Record<number, string[]>;
+  /**
+   * 按 layoutType 配置轮播 preview：列出参与轮播的图片字段，有图的每张截一帧导出 preview.gif；
+   * 帧序由组件按 useWidgetCaptureFrameIndex 决定。不配则按背景图导出 preview。
+   */
+  layoutPreviewFrameFields?: Record<number, string[]>;
 };
 
-/** key 是外层组件 type；没有规则的 type 导入时不解析 XL */
+const BATTERY_XL_BG_FIELDS = [20, 40, 60, 80, 100].map(
+  (percent) => `elw_extra_bg_battery_${percent}`,
+);
+
+/** key 是外层组件 type；没有规则的 type 导入时不解析 XL，也不导出 XL */
 export const EXTRA_LARGE_WIDGET_RULES: Record<number, ExtraLargeWidgetRule> = {
   14: {
     dir: 'extra_large_widget',
@@ -202,6 +217,7 @@ export const EXTRA_LARGE_WIDGET_RULES: Record<number, ExtraLargeWidgetRule> = {
       supportsTransparency: true,
     },
     omitFields: ['frames'],
+    specFields: ['supportsTransparency'],
   },
   5: {
     dir: 'extra_large_widget',
@@ -210,11 +226,12 @@ export const EXTRA_LARGE_WIDGET_RULES: Record<number, ExtraLargeWidgetRule> = {
     images: [],
     layoutImages: {
       0: [
-        ...[20, 40, 60, 80, 100].map((percent) => ({
-          field: `elw_extra_bg_battery_${percent}`,
-          filename: `elw_extra_bg_battery_${percent}`,
+        ...BATTERY_XL_BG_FIELDS.map((field) => ({
+          field,
+          filename: field,
           exts: ['jpg', 'png'],
           required: true,
+          exportStretch: true,
         })),
         ...['bg', 'hour_clock', 'minute_clock', 'dot_clock'].map((name) => ({
           field: `elw_battery_clock_${name}`,
@@ -241,6 +258,13 @@ export const EXTRA_LARGE_WIDGET_RULES: Record<number, ExtraLargeWidgetRule> = {
     },
     layoutDefaults: {
       0: { batteryPlayOrder: 'asc' },
+    },
+    layoutSpecFields: {
+      0: ['batteryPlayOrder', 'battery'],
+      1: ['date', 'time', 'battery'],
+    },
+    layoutPreviewFrameFields: {
+      0: BATTERY_XL_BG_FIELDS,
     },
   },
 };

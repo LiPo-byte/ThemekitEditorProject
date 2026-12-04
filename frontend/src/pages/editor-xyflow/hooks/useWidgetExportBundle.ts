@@ -24,7 +24,10 @@ import {
 import {
   EXTRA_LARGE_WIDGET_EXPORT_SIZE,
   getExtraLargeWidgetFrames,
+  getExtraLargeWidgetRule,
   parseExtraLargeWidgetFrame,
+  type ExtraLargeWidgetImageRule,
+  type ExtraLargeWidgetRule,
 } from '../widget/extra-large-config';
 
 import type {
@@ -293,120 +296,172 @@ const resolveWidgetChildContext = (nodes: FlowNode[], nodeId?: string) => {
   return { childNodes, elementById };
 };
 
-const EXTRA_LARGE_WIDGET_DIR = 'extra_large_widget';
+type ExtraLargeExportContext = {
+  rule: ExtraLargeWidgetRule;
+  data: Record<string, any>;
+  layoutType: number;
+  targetElement: HTMLElement;
+  frames: string[];
+  bgSource: string;
+  isDynamic: boolean;
+  outputSize: { width: number; height: number };
+  pushFile: (filename: string, blob: Blob) => void;
+  pushLine: (level: ExportProgressLevel, text: string) => void;
+};
 
-/**
- * 导出 platform_group 下的 XL 节点，文件写进 extra_large_widget/ 子目录，结构对照标准包：
- * extra_large_widget_spec.json、elw_extra_bg_icon.{jpg|gif}、exl_linklarge_{i}.png、preview.{jpg|gif}。
- */
-const collectExtraLargeWidgetFiles = async (
-  nodes: FlowNode[],
-  platformGroupId: string,
-  widgetType: number,
-  pushFile: (filename: string, blob: Blob) => void,
-  pushLine: (level: ExportProgressLevel, text: string) => void,
-) => {
-  const xlNode = nodes.find(
-    (node) =>
-      node.parentId === platformGroupId &&
-      Boolean((node.data as Record<string, any> | undefined)?.isExtraLarge),
-  );
-  if (!xlNode) return;
-  const selector = getNodeSelectorById(String(xlNode.id));
-  const targetElement = selector
-    ? (document.querySelector(selector) as HTMLElement | null)
-    : null;
-  if (!targetElement) {
-    pushLine('warning', `跳过 ${EXTRA_LARGE_WIDGET_DIR}（画布上未找到 XL 节点）`);
-    return;
-  }
+const EXTRA_LARGE_STILL_MIME: Record<string, string> = {
+  jpg: 'image/jpeg',
+  jpeg: 'image/jpeg',
+  png: 'image/png',
+};
 
-  pushLine('info', `开始处理 ${EXTRA_LARGE_WIDGET_DIR}...`);
-  const data = (xlNode.data ?? {}) as Record<string, any>;
-  const frames = getExtraLargeWidgetFrames(widgetType, Number(data.layoutType ?? 0));
-  const bgSource = typeof data.elwExtraBgIcon?.source === 'string' ? data.elwExtraBgIcon.source : '';
-  const isDynamic = isGifSource(bgSource);
-  const outputSize = isDynamic
-    ? EXTRA_LARGE_WIDGET_EXPORT_SIZE.dynamic
-    : EXTRA_LARGE_WIDGET_EXPORT_SIZE.static;
-  if (bgSource && Boolean(data.isGif) !== isDynamic) {
-    pushLine('warning', `${EXTRA_LARGE_WIDGET_DIR} 的 isGif 与背景图格式不一致，按背景图${isDynamic ? '（gif）' : '（静态）'}导出`);
-  }
+const getXlImageSource = (value: unknown) => {
+  const source = (value as { source?: unknown } | null | undefined)?.source;
+  return typeof source === 'string' ? source : '';
+};
 
-  const spec = {
+const buildExtraLargeSpec = (ctx: ExtraLargeExportContext) => {
+  const { rule, data, layoutType, frames, bgSource, isDynamic } = ctx;
+  const fallback = { ...rule.defaults, ...(rule.layoutDefaults?.[layoutType] ?? {}) };
+  const spec: Record<string, unknown> = {
     version: data.version ?? 0,
     type: data.type,
-    layoutType: data.layoutType ?? 0,
-    isGif: Boolean(data.isGif),
-    supportsTransparency: Boolean(data.supportsTransparency),
-    frames,
-    // 标准包里未设置的槽位是 -1
-    appLinks: (Array.isArray(data.appLinks) ? data.appLinks : []).map((link: unknown) =>
-      link === '' || link === null || link === undefined ? -1 : link,
-    ),
+    layoutType,
+    // 背景图按实际格式出包，isGif 要和包里的文件一致
+    isGif: bgSource ? isDynamic : Boolean(data.isGif),
   };
-  pushFile(
-    `${EXTRA_LARGE_WIDGET_DIR}/extra_large_widget_spec.json`,
-    new Blob([JSON.stringify(spec, null, 2)], { type: 'application/json' }),
-  );
+  [...(rule.specFields ?? []), ...(rule.layoutSpecFields?.[layoutType] ?? [])].forEach((field) => {
+    const value = data[field] ?? fallback[field];
+    if (value !== undefined) spec[field] = value;
+  });
+  if (rule.omitFields?.includes('frames')) spec.frames = frames;
+  rule.slots.forEach((slot) => {
+    const links = Array.isArray(data[slot.linksField]) ? data[slot.linksField] : [];
+    // 标准包里未设置的槽位是 -1
+    spec[slot.linksField] = links.map((link: unknown) =>
+      link === '' || link === null || link === undefined ? -1 : link,
+    );
+  });
+  return spec;
+};
 
-  const bgFilename = `${EXTRA_LARGE_WIDGET_DIR}/elw_extra_bg_icon.${isDynamic ? 'gif' : 'jpg'}`;
-  if (bgSource) {
-    const { jpegBlob, gifBlob } = await cropMediaByUrl(bgSource, {
-      transform: normalizeCropProps(data.crop_props ?? {}),
-      targetElement,
-      gifOutputWidth: outputSize.width,
-      gifOutputHeight: outputSize.height,
-      jpegOutputWidth: outputSize.width,
-      jpegOutputHeight: outputSize.height,
-      jpegQuality: EXPORT_JPEG_QUALITY,
-      outputScale: 1,
-      renderScale: 2,
-      resizeMode: 'stretch',
-      skipJpeg: isDynamic,
-    });
-    const bgBlob = isDynamic ? gifBlob : jpegBlob;
-    if (bgBlob) {
-      pushFile(bgFilename, bgBlob);
-      pushLine('info', `${bgFilename} ${formatSizeText(outputSize.width, outputSize.height)}`);
-    } else {
-      pushLine('warning', `跳过 ${bgFilename}（生成失败）`);
-    }
-  } else {
-    pushLine('warning', `跳过 ${bgFilename}（未上传背景图）`);
-  }
-
-  const appLinksSource = Array.isArray(data.appLinksSource) ? data.appLinksSource : [];
-  for (let index = 0; index < frames.length; index += 1) {
-    const filename = `${EXTRA_LARGE_WIDGET_DIR}/exl_linklarge_${index + 1}.png`;
-    const linkSource = appLinksSource[index]?.source;
-    if (!linkSource || typeof linkSource !== 'string') {
-      pushLine('warning', `跳过 ${filename}（未找到 appLinksSource）`);
-      continue;
-    }
-    const frame = parseExtraLargeWidgetFrame(frames[index]);
-    const width = Math.round((frame.width / 100) * EXTRA_LARGE_WIDGET_EXPORT_SIZE.static.width);
-    const height = Math.round((frame.height / 100) * EXTRA_LARGE_WIDGET_EXPORT_SIZE.static.height);
-    try {
-      pushFile(filename, await toPngBlobFromUrl(linkSource, { width, height }));
-    } catch {
-      pushLine('warning', `跳过 ${filename}（资源下载失败）`);
-    }
-  }
-
+/** 背景图按 crop_props 裁切，静态出 jpg、gif 源出 gif，尺寸随之切换 */
+const exportExtraLargeBackground = async (
+  ctx: ExtraLargeExportContext,
+  image: ExtraLargeWidgetImageRule,
+) => {
+  const { rule, data, targetElement, bgSource, isDynamic, outputSize, pushFile, pushLine } = ctx;
+  const filename = `${rule.dir}/${image.filename}.${isDynamic ? 'gif' : 'jpg'}`;
   if (!bgSource) {
-    pushLine('warning', `跳过 ${EXTRA_LARGE_WIDGET_DIR}/preview（未上传背景图）`);
+    pushLine('warning', `跳过 ${filename}（未上传背景图）`);
     return;
   }
+  const { jpegBlob, gifBlob } = await cropMediaByUrl(bgSource, {
+    transform: normalizeCropProps(data.crop_props ?? {}),
+    targetElement,
+    gifOutputWidth: outputSize.width,
+    gifOutputHeight: outputSize.height,
+    jpegOutputWidth: outputSize.width,
+    jpegOutputHeight: outputSize.height,
+    jpegQuality: EXPORT_JPEG_QUALITY,
+    outputScale: 1,
+    renderScale: 2,
+    resizeMode: 'stretch',
+    skipJpeg: isDynamic,
+  });
+  const blob = isDynamic ? gifBlob : jpegBlob;
+  if (!blob) {
+    pushLine('warning', `跳过 ${filename}（生成失败）`);
+    return;
+  }
+  pushFile(filename, blob);
+  pushLine('info', `${filename} ${formatSizeText(outputSize.width, outputSize.height)}`);
+};
+
+/** 非背景的单张图，按 exts[0] 定格式 */
+const exportExtraLargeImage = async (
+  ctx: ExtraLargeExportContext,
+  image: ExtraLargeWidgetImageRule,
+) => {
+  const { rule, data, pushFile, pushLine } = ctx;
+  const ext = image.exts[0];
+  const filename = `${rule.dir}/${image.filename}.${ext}`;
+  const source = getXlImageSource(data[image.field]);
+  if (!source) {
+    if (image.required) pushLine('warning', `跳过 ${filename}（未上传）`);
+    return;
+  }
+  const size = image.exportStretch ? EXTRA_LARGE_WIDGET_EXPORT_SIZE.static : null;
+  try {
+    const blob = await toPngBlobFromUrl(source, {
+      ...size,
+      mimeType: EXTRA_LARGE_STILL_MIME[ext] ?? 'image/png',
+      quality: EXPORT_JPEG_QUALITY,
+    });
+    pushFile(filename, blob);
+    pushLine('info', size ? `${filename} ${formatSizeText(size.width, size.height)}` : filename);
+  } catch {
+    pushLine('warning', `跳过 ${filename}（资源下载失败）`);
+  }
+};
+
+/** 槽位图按对应 frame 的百分比 × 静态导出尺寸缩放 */
+const exportExtraLargeSlots = async (ctx: ExtraLargeExportContext) => {
+  const { rule, data, frames, pushFile, pushLine } = ctx;
+  const canvas = EXTRA_LARGE_WIDGET_EXPORT_SIZE.static;
+  for (const slot of rule.slots) {
+    const sources = Array.isArray(data[slot.sourceField]) ? data[slot.sourceField] : [];
+    for (let index = 0; index < frames.length; index += 1) {
+      const filename = `${rule.dir}/${slot.filename(index)}.${slot.exts[0]}`;
+      const linkSource = getXlImageSource(sources[index]);
+      if (!linkSource) {
+        pushLine('warning', `跳过 ${filename}（未找到 ${slot.sourceField}）`);
+        continue;
+      }
+      const frame = parseExtraLargeWidgetFrame(frames[index]);
+      const width = Math.round((frame.width / 100) * canvas.width);
+      const height = Math.round((frame.height / 100) * canvas.height);
+      try {
+        pushFile(filename, await toPngBlobFromUrl(linkSource, { width, height }));
+      } catch {
+        pushLine('warning', `跳过 ${filename}（资源下载失败）`);
+      }
+    }
+  }
+};
+
+/** 逐帧指定轮播下标再截图，避免依赖组件定时器导致漏帧、重复帧 */
+const captureExtraLargeCarouselPreview = async (
+  ctx: ExtraLargeExportContext,
+  frameCount: number,
+) => {
+  try {
+    return await generateElementPreview(ctx.targetElement, {
+      isGif: true,
+      fps: 1,
+      durationMs: frameCount * 1000,
+      frameCount,
+      onFrame: (frameIndex) => setWidgetCaptureFrameIndex(frameIndex),
+      scale: EXPORT_PREVIEW_SCALE,
+      gifQuality: EXPORT_GIF_QUALITY,
+      outputWidth: ctx.outputSize.width,
+      outputHeight: ctx.outputSize.height,
+    });
+  } finally {
+    setWidgetCaptureFrameIndex(null);
+  }
+};
+
+const captureExtraLargeBackgroundPreview = async (ctx: ExtraLargeExportContext) => {
+  const { targetElement, bgSource, isDynamic, outputSize } = ctx;
   const placeholders = Array.from(
     targetElement.querySelectorAll<HTMLElement>('[data-xl-placeholder]'),
   );
   placeholders.forEach((element) => {
     element.style.visibility = 'hidden';
   });
-  let previewBlob: Blob | null = null;
   try {
-    previewBlob = await generateElementPreview(targetElement, {
+    return await generateElementPreview(targetElement, {
       isGif: isDynamic,
       sourceUrl: bgSource,
       scale: EXPORT_PREVIEW_SCALE,
@@ -422,11 +477,100 @@ const collectExtraLargeWidgetFiles = async (
       element.style.visibility = '';
     });
   }
+};
+
+const exportExtraLargePreview = async (ctx: ExtraLargeExportContext) => {
+  const { rule, data, layoutType, bgSource, isDynamic, outputSize, pushFile, pushLine } = ctx;
+  const frameFields = rule.layoutPreviewFrameFields?.[layoutType];
+  const isCarousel = Boolean(frameFields);
+  const previewName = `${rule.dir}/preview.${isCarousel || isDynamic ? 'gif' : 'jpg'}`;
+  let previewBlob: Blob | null = null;
+  if (frameFields) {
+    const frameCount = frameFields.filter((field) => getXlImageSource(data[field])).length;
+    if (!frameCount) {
+      pushLine('warning', `跳过 ${previewName}（未上传轮播图）`);
+      return;
+    }
+    previewBlob = await captureExtraLargeCarouselPreview(ctx, frameCount);
+  } else {
+    if (!bgSource) {
+      pushLine('warning', `跳过 ${rule.dir}/preview（未上传背景图）`);
+      return;
+    }
+    previewBlob = await captureExtraLargeBackgroundPreview(ctx);
+  }
   if (previewBlob) {
-    const previewName = `${EXTRA_LARGE_WIDGET_DIR}/preview.${isDynamic ? 'gif' : 'jpg'}`;
     pushFile(previewName, previewBlob);
     pushLine('info', `${previewName} ${formatSizeText(outputSize.width, outputSize.height)}`);
   }
+};
+
+/**
+ * 导出 platform_group 下的 XL 节点，按 EXTRA_LARGE_WIDGET_RULES 写进规则里的 XL 子目录：
+ * spec、单张图（含背景）、槽位图、preview。新增 XL 类型只需补规则。
+ */
+const collectExtraLargeWidgetFiles = async (
+  nodes: FlowNode[],
+  platformGroupId: string,
+  widgetType: number,
+  pushFile: (filename: string, blob: Blob) => void,
+  pushLine: (level: ExportProgressLevel, text: string) => void,
+) => {
+  const xlNode = nodes.find(
+    (node) =>
+      node.parentId === platformGroupId &&
+      Boolean((node.data as Record<string, any> | undefined)?.isExtraLarge),
+  );
+  if (!xlNode) return;
+  const rule = getExtraLargeWidgetRule(widgetType);
+  if (!rule) {
+    pushLine('warning', `跳过 XL（type=${widgetType} 没有导出规则）`);
+    return;
+  }
+  const selector = getNodeSelectorById(String(xlNode.id));
+  const targetElement = selector
+    ? (document.querySelector(selector) as HTMLElement | null)
+    : null;
+  if (!targetElement) {
+    pushLine('warning', `跳过 ${rule.dir}（画布上未找到 XL 节点）`);
+    return;
+  }
+
+  pushLine('info', `开始处理 ${rule.dir}...`);
+  const data = (xlNode.data ?? {}) as Record<string, any>;
+  const layoutType = Number(data.layoutType ?? 0);
+  const images = [...rule.images, ...(rule.layoutImages?.[layoutType] ?? [])];
+  const background = images.find((image) => image.isBackground);
+  const bgSource = background ? getXlImageSource(data[background.field]) : '';
+  const isDynamic = isGifSource(bgSource);
+  if (bgSource && Boolean(data.isGif) !== isDynamic) {
+    pushLine('warning', `${rule.dir} 的 isGif 与背景图格式不一致，按背景图${isDynamic ? '（gif）' : '（静态）'}导出`);
+  }
+  const ctx: ExtraLargeExportContext = {
+    rule,
+    data,
+    layoutType,
+    targetElement,
+    frames: getExtraLargeWidgetFrames(widgetType, layoutType),
+    bgSource,
+    isDynamic,
+    outputSize: isDynamic
+      ? EXTRA_LARGE_WIDGET_EXPORT_SIZE.dynamic
+      : EXTRA_LARGE_WIDGET_EXPORT_SIZE.static,
+    pushFile,
+    pushLine,
+  };
+
+  pushFile(
+    `${rule.dir}/${rule.specFile}`,
+    new Blob([JSON.stringify(buildExtraLargeSpec(ctx), null, 2)], { type: 'application/json' }),
+  );
+  for (const image of images) {
+    if (image.isBackground) await exportExtraLargeBackground(ctx, image);
+    else await exportExtraLargeImage(ctx, image);
+  }
+  await exportExtraLargeSlots(ctx);
+  await exportExtraLargePreview(ctx);
 };
 
 /**
