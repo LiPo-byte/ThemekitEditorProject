@@ -1,5 +1,5 @@
 import CropEditableImage from '../components/CropEditableImage';
-import GridSpanLayout from '@/pages/editor-xyflow/components/GridSpanLayout';
+// import GridSpanLayout from '@/pages/editor-xyflow/components/GridSpanLayout';
 import {
   useEditorCropEditingNodeId,
   useEditorCropToolOpen,
@@ -18,6 +18,32 @@ const getTextStyle = (parentId?: string, textData?: any) => ({
   height: textData?.textHeight ? `${textData.textHeight}px` : 'auto',
   whiteSpace: 'nowrap' as const,
 });
+
+type SlotRect = { left: number; top: number; width: number; height: number };
+
+/** medium / large 每个槽位的绝对位置（px），下标与 appLinksSource 一一对应 */
+const SLOT_RECTS: Record<number, SlotRect[]> = {
+  2: [
+    { left: 13, top: 9, width: 144, height: 64 },
+    { left: 173, top: 9, width: 64, height: 64 },
+    { left: 253, top: 9, width: 64, height: 64 },
+    { left: 13, top: 83, width: 64, height: 64 },
+    { left: 93, top: 83, width: 64, height: 64 },
+    { left: 173, top: 83, width: 144, height: 64 },
+  ],
+  3: [
+    { left: 13, top: 20, width: 144, height: 64 },
+    { left: 173, top: 20, width: 64, height: 64 },
+    { left: 253, top: 20, width: 64, height: 64 },
+    { left: 13, top: 100, width: 64, height: 144 },
+    { left: 93, top: 100, width: 64, height: 144 },
+    { left: 173, top: 100, width: 144, height: 144 },
+    { left: 13, top: 260, width: 144, height: 64 },
+    { left: 173, top: 260, width: 64, height: 64 },
+    { left: 253, top: 260, width: 64, height: 64 },
+  ],
+};
+
 export default function LauncherLayout_1(props: any) {
   const data = props.data;
   const scale = props.scale || 1;
@@ -55,11 +81,31 @@ export default function LauncherLayout_1(props: any) {
       </div>
     )
   }
-  const paddingSizeMap: any = {
-    1: '0px',
-    2: '9px 13px',
-    3: '20px 13px',
-  }
+
+  const renderSlot = (rect: SlotRect, index: number) => {
+    const source = appLinksSource[index]?.source;
+    return (
+      <div
+        key={index}
+        style={{
+          position: 'absolute',
+          ...rect,
+          borderRadius: '10px',
+          background: '#f6efe9',
+          overflow: 'hidden',
+          display: 'flex',
+          alignItems: 'center',
+          justifyContent: 'center',
+        }}
+      >
+        {source ? (
+          <img style={{ width: '100%', height: '100%', objectFit: 'cover' }} src={source} alt="" />
+        ) : (
+          index + 1
+        )}
+      </div>
+    );
+  };
   return (
     <div
       className={`size_${data?.size}`}
@@ -72,7 +118,7 @@ export default function LauncherLayout_1(props: any) {
         overflow: isCropEditingNode ? 'visible' : 'hidden',
         display: 'flex',
         position: 'relative',
-        padding: paddingSizeMap[size],
+        padding: 0,
       }}
     >
       <CropEditableImage
@@ -83,62 +129,16 @@ export default function LauncherLayout_1(props: any) {
       />
 
       {size === 3 ? (
-        <>
-          <GridSpanLayout style={{ position: 'relative', zIndex: 2 }} rows={4} cols={4} gap={16}>
-            <GridSpanLayout.Item colSpan={2} rowSpan={1}>
-              {box(1)}
-            </GridSpanLayout.Item>
-            <GridSpanLayout.Item colSpan={1} rowSpan={1}>
-              {box(2)}
-            </GridSpanLayout.Item>
-            <GridSpanLayout.Item colSpan={1} rowSpan={1}>
-              {box(3)}
-            </GridSpanLayout.Item>
-            <GridSpanLayout.Item colSpan={1} rowSpan={2}>
-              {box(4)}
-            </GridSpanLayout.Item>
-            <GridSpanLayout.Item colSpan={1} rowSpan={2}>
-              {box(5)}
-            </GridSpanLayout.Item>
-            <GridSpanLayout.Item colSpan={2} rowSpan={2}>
-              {box(6)}
-            </GridSpanLayout.Item>
-            <GridSpanLayout.Item colSpan={2} rowSpan={1}>
-              {box(7)}
-            </GridSpanLayout.Item>
-            <GridSpanLayout.Item colSpan={1} rowSpan={1}>
-              {box(8)}
-            </GridSpanLayout.Item>
-            <GridSpanLayout.Item colSpan={1} rowSpan={1}>
-              {box(9)}
-            </GridSpanLayout.Item>
-          </GridSpanLayout>
-        </>
+        <div style={{position: 'relative', zIndex: 2}}>
+          {SLOT_RECTS[3].map(renderSlot)}
+        </div>
       ) : null }
 
       {size === 2 ? (
-        <>
-          <GridSpanLayout style={{ position: 'relative', zIndex: 2 }} rows={2} cols={4} gap={16}>
-            <GridSpanLayout.Item colSpan={2} rowSpan={1}>
-              {box(1)}
-            </GridSpanLayout.Item>
-            <GridSpanLayout.Item colSpan={1} rowSpan={1}>
-              {box(2)}
-            </GridSpanLayout.Item>
-            <GridSpanLayout.Item colSpan={1} rowSpan={1}>
-              {box(3)}
-            </GridSpanLayout.Item>
-            <GridSpanLayout.Item colSpan={1} rowSpan={1}>
-              {box(4)}
-            </GridSpanLayout.Item>
-            <GridSpanLayout.Item colSpan={1} rowSpan={1}>
-              {box(5)}
-            </GridSpanLayout.Item>
-            <GridSpanLayout.Item colSpan={2} rowSpan={1}>
-              {box(6)}
-            </GridSpanLayout.Item>
-          </GridSpanLayout>
-        </>
+
+        <div style={{position: 'relative', zIndex: 2}}>
+          {SLOT_RECTS[2].map(renderSlot)}
+        </div>
       ) : null }
       { size === 1 ? (
         <div style={{

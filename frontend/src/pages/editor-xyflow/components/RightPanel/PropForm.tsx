@@ -1078,6 +1078,23 @@ export const BaseSelectedNodePropForm: React.FC<{
           />
         </>
       )}
+      {hasKey('supportsTransparency') && (
+        <>
+          <Row style={{ marginBottom: '5px' }}>
+            <Col span={24}>
+              <Flex align='center' justify='space-between'>
+                  <InputTitle label="SupportsTransparency" />
+                  <Switch
+                      size="small"
+                      checked={editProps.supportsTransparency}
+                      onChange={(nextValue) => onChange?.('supportsTransparency', nextValue)}
+                    />
+              </Flex>
+            </Col>
+          </Row>
+        </>
+      )}
+      
       {hasKey('isLockScreen') && (
         <>
           <Row style={{ marginBottom: '5px' }}>

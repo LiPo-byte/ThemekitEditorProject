@@ -102,6 +102,17 @@ export default function LauncherLayout_0(props: any) {
       {size === 1 && (
         circle(1, 67, 67, '#f6efe9', { position: 'absolute', top: 25, left: 20 })
       )}
+      {title && title.content ? (
+        <div style={{
+          zIndex: 2,
+          ...getTextStyle(props.parentId, data?.title),
+          position: 'absolute',
+          transform: 'translate(-23px, 0%)',
+          left: '40%',
+          bottom: '20px',
+        }} >{title.content}</div>
+      ) : null}
+
       {size === 2 && (
         <>
           {/* 顶部 */}

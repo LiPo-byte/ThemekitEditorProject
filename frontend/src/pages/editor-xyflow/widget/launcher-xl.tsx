@@ -56,7 +56,7 @@ export default function LauncherXL(props: any) {
               top: `${top}%`,
               width: `${width}%`,
               height: `${height}%`,
-              borderRadius: '10px',
+              // borderRadius: '10px',
               // 有的模板第一个槽位铺满整个画面，占位色必须半透明，否则会盖住背景图
               background: appsource?.source
                 ? 'none'
