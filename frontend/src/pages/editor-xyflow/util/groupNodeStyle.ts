@@ -19,7 +19,8 @@ export type GroupNodeCategory =
   | 'lockpack'
   | 'sticker'
   | 'charging_animation'
-  | 'control_center';
+  | 'control_center'
+  | 'status_bar';
 
 type GroupNodeStyle = {
   background: string;
@@ -76,6 +77,12 @@ export const ROOT_GROUP_STYLE: Record<GroupNodeCategory, GroupNodeStyle> = {
   control_center: {
     background: '#f0faf8',
     border: '1px solid #7fd8c7',
+    borderRadius: 16,
+  },
+  /** 色相 38，落在红（12）与橙（65）之间的空档 */
+  status_bar: {
+    background: '#fff5f2',
+    border: '1px solid #f8b19a',
     borderRadius: 16,
   },
 };
@@ -135,5 +142,11 @@ export const PLATFORM_GROUP_STYLE: Record<GroupNodeCategory, GroupNodeStyle> = {
     border: '1px solid #bbe9df',
     borderRadius: 12,
     boxShadow: '0 2px 8px rgba(33, 131, 115, 0.06)',
+  },
+  status_bar: {
+    background: '#ffede8',
+    border: '1px solid #fcd3c6',
+    borderRadius: 12,
+    boxShadow: '0 2px 8px rgba(186, 75, 40, 0.06)',
   },
 };

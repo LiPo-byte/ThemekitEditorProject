@@ -51,6 +51,7 @@ import RefElements from './RefElements';
 import { createStyles } from 'antd-style';
 import React, { useEffect, useRef, useState } from 'react';
 import { CONTROL_CENTER_FILES_PROPFORM, CONTROL_CENTER_SPEC_FIELDS } from '../../control_center/asset-rules';
+import { STATUS_BAR_FILES_PROPFORM } from '../status_bar/util';
 import { LOCK_IMAGE_FIELD_KEYS } from '../../lockwidget/base-config';
 import { APP_LINK_OPTIONS, FESTIVAL_NAME_OPTIONS } from '../../widget/base-config';
 import {
@@ -562,6 +563,7 @@ export const FileUpload: React.FC<{
   const isMp4 = uploadedName.toLowerCase().endsWith('.mp4');
   const isPag = uploadedName.toLowerCase().endsWith('.pag');
   const isMov = uploadedName.toLowerCase().endsWith('.mov');
+  const isTtf = uploadedName.toLowerCase().endsWith('.ttf');
 
   // 多选时各节点的文件不一样，没法合并成一个上传态，直接不展示
   if (value === MIXED_VALUE) return null;
@@ -601,9 +603,11 @@ export const FileUpload: React.FC<{
                 {isMp4 ? <Mp4Svg /> : null}
                 {isMov ? <MovSvg /> : null}
                 {isPag ? <img src="/icons/img_pag.png" style={{height: '80%'}} alt="" /> : null }
+                {isTtf ? <img src="/icons/img_font.png" style={{height: '80%'}} alt="" /> : null }
                 {isMp4 ? 'Mp4' : ''}
                 {isMov ? 'Mov' : ''}
                 {isPag ? 'PAG' : ''}
+                {isTtf ? 'TTF' : ''}
               </Button>
               <Button
                 type="text"
@@ -613,7 +617,7 @@ export const FileUpload: React.FC<{
             </Flex>
           ) : (
             <Upload
-              accept=".mov,.mp4,.mp3,.m4a,.wav,.pag"
+              accept=".mov,.mp4,.mp3,.m4a,.wav,.pag,.ttf"
               maxCount={1}
               fileList={[]}
               beforeUpload={() => false}
@@ -1003,6 +1007,74 @@ export const BaseSelectedNodePropForm: React.FC<{
           />
         </>
       )}
+      {hasKey('height') && (
+        <>
+          <PropInput
+            LabelName="Height"
+            value={editProps.height}
+            onChange={(nextValue) => onChange?.('height', nextValue)}
+            type="number"
+          />
+        </>
+      )}
+      {hasKey('paddingEnd') && (
+        <>
+          <PropInput
+            LabelName="PaddingEnd"
+            value={editProps.paddingEnd}
+            onChange={(nextValue) => onChange?.('paddingEnd', nextValue)}
+            type="number"
+          />
+        </>
+      )}
+      {hasKey('paddingStart') && (
+        <>
+          <PropInput
+            LabelName="PaddingStart"
+            value={editProps.paddingStart}
+            onChange={(nextValue) => onChange?.('paddingStart', nextValue)}
+            type="number"
+          />
+        </>
+      )}
+      {hasKey('batteryTextSize') && (
+        <>
+          <PropInput
+            LabelName="BatteryTextSize"
+            value={editProps.batteryTextSize}
+            onChange={(nextValue) => onChange?.('batteryTextSize', nextValue)}
+            type="number"
+          />
+        </>
+      )}
+      {hasKey('timeTextSize') && (
+        <>
+          <PropInput
+            LabelName="TimeTextSize"
+            value={editProps.timeTextSize}
+            onChange={(nextValue) => onChange?.('timeTextSize', nextValue)}
+            type="number"
+          />
+        </>
+      )}
+      {hasKey('batteryTextColor') && (
+        <>
+          <FontColorInput
+            title="BatteryTextColor"
+            value={editProps.batteryTextColor}
+            onChange={(nextValue) => onChange?.('batteryTextColor', nextValue)}
+          />
+        </>
+      )}
+      {hasKey('timeTextColor') && (
+        <>
+          <FontColorInput
+            title="TimeTextColor"
+            value={editProps.timeTextColor}
+            onChange={(nextValue) => onChange?.('timeTextColor', nextValue)}
+          />
+        </>
+      )}
       {hasKey('show') && (
         <>
           <Row>
@@ -1230,7 +1302,8 @@ export const BaseSelectedNodePropForm: React.FC<{
           />
         </>
       )}
-      {hasKey('font') && (
+      {/* status_bar 的 font 是 { ext, fontsource } 素材对象，走 STATUS_BAR_FILES_PROPFORM，不是字体名 */}
+      {hasKey('font') && typeof editProps.font !== 'object' && (
         <>
           <FontFamilyInput
             value={editProps.font}
@@ -1776,6 +1849,15 @@ export const BaseSelectedNodePropForm: React.FC<{
             value={editProps.pagsource}
             onChange={(nextValue) => onChange?.('pagsource', nextValue)}
             title="PagSource"
+          />
+        </>
+      )}
+      {hasKey('fontsource') && (
+        <>
+          <FileUpload
+            value={editProps.fontsource}
+            onChange={(nextValue) => onChange?.('fontsource', nextValue)}
+            title="FontSource"
           />
         </>
       )}
@@ -2394,6 +2476,25 @@ export const SelectedNodePropForm: React.FC<{
           title={formatImageFieldTitle(imageKey)}
         />
       ))}
+      {hasKey('font') && (typeof editProps.font === 'object') && (
+        <>
+          <BaseSelectedNodePropForm editProps={editProps.font} onChange={(key: string, value: any) => {
+            onChange && onChange(key, value, 'font');
+          }} title="Font"/>
+        </>
+      )}
+      {STATUS_BAR_FILES_PROPFORM.filter((key) => hasKey(key)).map((imageKey) => {
+        return (
+          <BaseSelectedNodePropForm
+            key={imageKey}
+            editProps={editProps[imageKey]}
+            onChange={(key: string, value: any) => {
+              onChange && onChange(key, value, imageKey);
+            }}
+            title={formatImageFieldTitle(imageKey)}
+          />
+        );
+      })}
     </>
   );
 };

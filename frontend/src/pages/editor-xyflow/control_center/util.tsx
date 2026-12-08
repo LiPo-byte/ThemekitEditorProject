@@ -309,13 +309,13 @@ export const controlCenterConfig2Nodes: any = (
       const files = Object.fromEntries(
         cell.items.map((item) => {
           // 字段跟 defaultConfig 走：图只有 source，pag 只有 pagsource，不要交叉抄成 undefined
-          const file: ConfigAsset = { ext: item.asset.ext };
+          const file: ConfigAsset & { sourceWidth?: number; sourceHeight?: number } = { ext: item.asset.ext };
           if (item.asset.ext === 'pag') {
             file.pagsource = item.asset.pagsource ?? '';
           } else {
             file.source = item.asset.source ?? '';
-            file.width = item.asset.width;
-            file.height = item.asset.height;
+            file.sourceWidth = item.asset.width;
+            file.sourceHeight = item.asset.height;
           }
           return [item.key, file];
         }),

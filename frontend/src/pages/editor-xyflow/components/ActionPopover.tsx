@@ -81,6 +81,10 @@ const ActionPopover: React.FC = (props: any) => {
         isVisible={isVisible}
         position={Position.Top}
         align="end"
+        style={{
+          display: 'flex',
+          gap: 5,
+        }}
       >
         {/* 只读预览保留导出（导出只读不写），裁剪/删除/桌面编辑都是改内容的操作 */}
         {/* {canEdit && actionList.includes('cropable') && (

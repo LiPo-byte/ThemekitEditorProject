@@ -57,6 +57,7 @@ export default function WacthFacePortraits(props: any) {
           fontSize: 30,
           lineHeight: 1,
           zIndex: 2,
+          fontFamily: data.font,
         }}>
           {hasDate ? (<div>
             FRI 23

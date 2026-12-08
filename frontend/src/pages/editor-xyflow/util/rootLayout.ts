@@ -29,6 +29,7 @@ export const CATEGORY_COLUMN_ORDER = [
   'sticker',
   'charging_animation',
   'control_center',
+  'status_bar',
   'theme',
   'lockpack',
 ] as const;

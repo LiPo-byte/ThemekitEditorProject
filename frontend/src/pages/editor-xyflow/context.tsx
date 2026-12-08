@@ -33,6 +33,10 @@ import {
   controlCenterConfig2Nodes,
   buildControlCenterConfigJson,
 } from './control_center/util';
+import {
+  statusBarConfig2Nodes,
+  buildStatusBarConfigJson,
+} from './components/status_bar/util';
 
 import { buildIconPackConfigJson } from './icon/buildIconPackConfig';
 import { relayoutRootNodes, resolveNextRootPosition } from './util/rootLayout';
@@ -150,6 +154,7 @@ type EditorCoreCtxValue = {
   addSticker: (config: any) => string | undefined;
   addChargingAnimation: (config: any) => string | undefined;
   addControlCenter: (config: any) => string | undefined;
+  addStatusBar: (config: any) => string | undefined;
   /** 全览：把画布缩放平移到刚好容纳所有根元素 */
   fitView: (options?: ViewFitOptions) => void;
   /** 聚焦：把视角移到指定根元素；元素尚未落到 nodes 时会等它出现后再执行 */
@@ -243,6 +248,7 @@ const EditorCoreCtx = createContext<EditorCoreCtxValue>({
   addSticker: noopAddNodeGroup,
   addChargingAnimation: noopAddNodeGroup,
   addControlCenter: noopAddNodeGroup,
+  addStatusBar: noopAddNodeGroup,
   fitView: (_options?: ViewFitOptions) => {},
   focusElement: (_rootId: string, _options?: ViewFitOptions) => {},
   arrangeElements: () => {},
@@ -392,6 +398,8 @@ const ELEMENT_LOADERS: Record<
     chargingAnimationConfig2Nodes(configJson, element_key),
   control_center: (configJson, element_key) =>
     controlCenterConfig2Nodes(configJson, element_key),
+  status_bar: (configJson, element_key) =>
+    statusBarConfig2Nodes(configJson, element_key),
 };
 
 const mapProjectElementsToNodes = (elements: any[]): FlowNode[] => {
@@ -893,6 +901,13 @@ export const EditorCoreProvider: React.FC<{ children: ReactNode }> = ({ children
     return String(rootNode.id);
   };
 
+  const addStatusBar = (config: any) => {
+    const { nodes: newNodes, rootNode } = statusBarConfig2Nodes(config);
+    if (!rootNode) return undefined;
+    appendNodesBySlot(newNodes, rootNode);
+    return String(rootNode.id);
+  };
+
   const selectedBranchNodes = useMemo(
     () => {
       if (!selectedNodesMap.size) return [];
@@ -1384,6 +1399,18 @@ export const EditorCoreProvider: React.FC<{ children: ReactNode }> = ({ children
     config_json: buildControlCenterConfigJson(rootNode, nodes),
   });
 
+  const buildStatusBarElementPayload = (rootNode: FlowNode) => ({
+    element_key: rootNode.id,
+    category: 'status_bar',
+    subtype: 'status_bar',
+    x: rootNode.position?.x ?? 0,
+    y: rootNode.position?.y ?? 0,
+    visible: true,
+    locked: false,
+    schema_version: 1,
+    config_json: buildStatusBarConfigJson(rootNode, nodes),
+  });
+
   const buildThemeElementPayload = (rootNode: FlowNode) => {
     const sourceConfigMap: Record<string, any> = {};
     nodes
@@ -1466,6 +1493,7 @@ export const EditorCoreProvider: React.FC<{ children: ReactNode }> = ({ children
     sticker: buildStickerElementPayload,
     charging_animation: buildChargingAnimationElementPayload,
     control_center: buildControlCenterElementPayload,
+    status_bar: buildStatusBarElementPayload,
     watchface: buildWatchFacewElementPayload,
   };
 
@@ -1701,6 +1729,7 @@ export const EditorCoreProvider: React.FC<{ children: ReactNode }> = ({ children
       addSticker,
       addChargingAnimation,
       addControlCenter,
+      addStatusBar,
       fitView,
       focusElement,
       arrangeElements,
@@ -1832,6 +1861,7 @@ export const useEditorAddChargingAnimation = () =>
   useContext(EditorCoreCtx).addChargingAnimation;
 export const useEditorAddControlCenter = () =>
   useContext(EditorCoreCtx).addControlCenter;
+export const useEditorAddStatusBar = () => useContext(EditorCoreCtx).addStatusBar;
 export const useEditorFitView = () => useContext(EditorCoreCtx).fitView;
 export const useEditorFocusElement = () => useContext(EditorCoreCtx).focusElement;
 export const useEditorArrangeElements = () => useContext(EditorCoreCtx).arrangeElements;

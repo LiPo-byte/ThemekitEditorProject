@@ -5,6 +5,7 @@ import {
   useEditorAddChargingAnimation,
   useEditorAddControlCenter,
   useEditorAddIconPack,
+  useEditorAddStatusBar,
   useEditorAddSticker,
   useEditorAddWallpaper,
   useEditorProjectId,
@@ -33,6 +34,14 @@ import AddIconPackModal, {
   uploadIconPackFiles,
   validateIconPackValue,
 } from './AddIconPackModal';
+import AddStatusBarModal, {
+  buildEmptyStatusBarConfig,
+  EMPTY_STATUS_BAR_VALUE,
+  type StatusBarFormValue,
+  uploadStatusBarFiles,
+  buildStatusBarConfig,
+  validateStatusBarValue,
+} from './AddStatusBarModal';
 import AddStickerModal, {
   buildStickerConfig,
   EMPTY_STICKER_VALUE,
@@ -162,6 +171,7 @@ const tagsData = [
   { label: 'Charging Animation', value: 'charging_animation' },
   { label: 'Icon Pack', value: 'icon_pack' },
   { label: 'Control Center', value: 'control_center' },
+  { label: 'Status Bar', value: 'status_bar' },
   { label: 'Wallpaper', value: 'wallpaper', subTags: subWallpaperTags },
 ] as const satisfies readonly MoreTagItem[];
 type MoreCategory = (typeof tagsData)[number]['value'];
@@ -200,6 +210,7 @@ const AddMoreElementModal: React.FC<Props> = ({ open, onClose }) => {
   const addIconPack = useEditorAddIconPack();
   const addWallpaper = useEditorAddWallpaper();
   const addControlCenter = useEditorAddControlCenter();
+  const addStatusBar = useEditorAddStatusBar();
   const [singleSelected, setSingleSelected] = useState<MoreCategory>('sticker');
   /** 二级选中按一级标签分别记住，来回切一级时保留各自上次的选择 */
   const [subSelectedMap, setSubSelectedMap] =
@@ -239,6 +250,9 @@ const AddMoreElementModal: React.FC<Props> = ({ open, onClose }) => {
     useState<ControlCenterFormValue>(EMPTY_CONTROL_CENTER_VALUE);
   const [wallpaperValue, setWallpaperValue] = useState<WallpaperFormValue>(
     EMPTY_WALLPAPER_VALUE,
+  );
+  const [statusBarValue, setStatusBarValue] = useState<StatusBarFormValue>(
+    EMPTY_STATUS_BAR_VALUE,
   );
   const [submitting, setSubmitting] = useState(false);
   /** 只有 Control Center 会一次传几十个文件，需要让用户看到进度 */
@@ -373,6 +387,47 @@ const AddMoreElementModal: React.FC<Props> = ({ open, onClose }) => {
     }
   };
 
+  const onAddStatusBar = async () => {
+    const invalidText = validateStatusBarValue(statusBarValue);
+    if (invalidText) {
+      message.error(invalidText);
+      return;
+    }
+    // 不传素材也能先加个空壳到画布上，素材后面再补
+    if (!statusBarValue.files.length) {
+      addStatusBar(buildEmptyStatusBarConfig());
+      message.success('Status Bar 已添加');
+      onClose();
+      return;
+    }
+    if (!projectId) {
+      message.error('项目未初始化，无法上传');
+      return;
+    }
+    setSubmitting(true);
+    try {
+      const result = await uploadStatusBarFiles(projectId, statusBarValue);
+      addStatusBar(buildStatusBarConfig(result));
+      if (result.failed.length) {
+        // 失败的没落进 config，画布上对应格子是空的，重新传那几个覆盖即可
+        message.warning(
+          `Status Bar 已添加，${result.failed.length} 个文件上传失败：${result.failed.join('、')}`,
+        );
+      } else {
+        message.success(
+          `Status Bar 已添加（上传 ${result.uploadedCount} 个）`,
+        );
+      }
+      setStatusBarValue(EMPTY_STATUS_BAR_VALUE);
+      onClose();
+    } catch {
+      message.error('上传失败，请重试');
+    } finally {
+      setSubmitting(false);
+      setUploadProgress(null);
+    }
+  };
+
   const onAddWallpaper = async () => {
     const wallpaperType = subSelected || '';
     const invalidText = validateWallpaperValue(wallpaperValue, wallpaperType);
@@ -466,6 +521,15 @@ const AddMoreElementModal: React.FC<Props> = ({ open, onClose }) => {
       ),
       onAdd: onAddWallpaper,
     },
+    status_bar: {
+      render: () => (
+        <AddStatusBarModal
+          value={statusBarValue}
+          onChange={setStatusBarValue}
+        />
+      ),
+      onAdd: onAddStatusBar,
+    },
   };
   const currentHandler = categoryHandlers[singleSelected];
 
@@ -474,7 +538,6 @@ const AddMoreElementModal: React.FC<Props> = ({ open, onClose }) => {
       void currentHandler.onAdd();
       return;
     }
-    // 还没接 add 的分类，先留日志
     console.log('[AddMoreElement] add', {
       category: singleSelected,
       subCategory: subSelected,

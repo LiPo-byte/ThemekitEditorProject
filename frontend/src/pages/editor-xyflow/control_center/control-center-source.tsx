@@ -9,8 +9,8 @@ type SlotAsset = {
   source?: string;
   pagsource?: string;
   ext?: string;
-  width?: number;
-  height?: number;
+  sourceWidth?: number;
+  sourceHeight?: number;
 };
 
 type SlotFile = {
@@ -45,8 +45,8 @@ export default function ControlCenterSource(props: any) {
     return {
       key,
       asset,
-      width: Number(asset?.width) || mediaWidth,
-      height: Number(asset?.height) || mediaHeight,
+      width: Number(asset?.sourceWidth) || mediaWidth,
+      height: Number(asset?.sourceHeight) || mediaHeight,
     };
   };
 

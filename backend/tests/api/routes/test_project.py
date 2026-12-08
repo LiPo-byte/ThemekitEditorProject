@@ -489,7 +489,7 @@ def test_upload_project_file_rejects_non_media(
     assert upload_response.status_code == 400
     assert (
         upload_response.json()["detail"]
-        == "Only video, audio and .pag files are supported"
+        == "Only video, audio, .pag and .ttf files are supported"
     )
 
 
@@ -512,6 +512,26 @@ def test_upload_project_file_accepts_pag(
     )
     assert upload_response.status_code == 200
     assert upload_response.json()["path"].endswith(".pag")
+
+
+def test_upload_project_file_accepts_ttf(
+    client: TestClient, normal_user_token_headers: dict[str, str]
+) -> None:
+    create_response = client.post(
+        f"{settings.API_V1_STR}/project/",
+        headers=normal_user_token_headers,
+        json={"name": "Upload Ttf Project"},
+    )
+    assert create_response.status_code == 200
+    project_id = create_response.json()["project_id"]
+
+    upload_response = client.post(
+        f"{settings.API_V1_STR}/project/{project_id}/upload-file",
+        headers=normal_user_token_headers,
+        files={"file": ("font.ttf", b"\x00\x01\x00\x00fake_ttf", "font/ttf")},
+    )
+    assert upload_response.status_code == 200
+    assert upload_response.json()["path"].endswith(".ttf")
 
 
 def test_get_project_assets(

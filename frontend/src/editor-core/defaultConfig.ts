@@ -6962,6 +6962,50 @@ export const ControlCenterDefaultConfig = {
     },
 }
 
+/**
+ * Status Bar 整包配置。
+ *
+ * assets 的 key 是不带后缀的素材名，导出时用 `${key}.${ext}` 还原成包内文件名。
+ * 图片用 source、pag 用 pagsource、字体用 fontsource。
+ * width / height 是成品包里的实测尺寸；pag 和 ttf 没有尺寸。
+ * status_bar_spec.json 对应下面的 spec，数值和颜色都取自这份成品包。
+ */
+export const StatusBarDefaultConfig = {
+    name: 'Status_Bar',
+    assets: {
+        // 预览与壁纸
+        'status_bar_preview': { source: '', ext: 'png', width: 614, height: 76 },
+        'preview': { source: '', ext: 'jpg', width: 614, height: 1329 },
+        'wallpaper': { source: '', ext: 'jpg', width: 614, height: 1329 },
+
+        // 状态栏背景、动画、字体
+        'background': { source: '', ext: 'png', width: 1080, height: 132 },
+        'animation': { pagsource: '', ext: 'pag' },
+        'font': { fontsource: '', ext: 'ttf' },
+
+        // 状态图标
+        'airplane': { source: '', ext: 'png', width: 72, height: 72 },
+        'cellular': { source: '', ext: 'png', width: 72, height: 72 },
+        'wifi': { source: '', ext: 'png', width: 84, height: 84 },
+        'mobile_data': { source: '', ext: 'png', width: 72, height: 72 },
+        'hotspot': { source: '', ext: 'png', width: 72, height: 72 },
+        'silent': { source: '', ext: 'png', width: 72, height: 72 },
+        'vibrate': { source: '', ext: 'png', width: 72, height: 72 },
+        'battery': { source: '', ext: 'png', width: 96, height: 60 },
+        'charging': { source: '', ext: 'png', width: 36, height: 72 },
+        'emoji': { source: '', ext: 'png', width: 78, height: 78 },
+        'battery_emoji': { source: '', ext: 'png', width: 120, height: 120 },
+    },
+    spec: {
+        height: 44,
+        paddingStart: 20,
+        paddingEnd: 20,
+        batteryTextSize: 12,
+        timeTextSize: 12,
+        batteryTextColor: '#C1475C',
+        timeTextColor: '#C1475C',
+    },
+}
 
 const withPhotoShufflesHandler = (n: number) => {
     const obj:any = {};

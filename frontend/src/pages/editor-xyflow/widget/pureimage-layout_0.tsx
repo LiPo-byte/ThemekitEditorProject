@@ -12,7 +12,6 @@ export default function PureimageLayout_0(props: any) {
   const isCropEditingNode = cropToolOpen && cropEditingNodeId === props.id;
   const data = props.data;
   const scale = props.scale || 1;
-  console.log()
 
   if (!data) return null;
 
