@@ -1,6 +1,6 @@
 import JSZip from 'jszip';
 
-const MIME_BY_EXT = new Map<string, string>([
+export const MIME_BY_EXT = new Map<string, string>([
     ['png', 'image/png'],
     ['jpg', 'image/jpeg'],
     ['jpeg', 'image/jpeg'],

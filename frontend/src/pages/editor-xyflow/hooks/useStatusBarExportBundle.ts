@@ -15,7 +15,7 @@ import {
 import { summarize } from './useControlCenterExportBundle';
 import { decodeImageBlob } from './useLockpackExportBundle';
 
-const STATUS_BAR_SPEC_FILE = 'status_bar_spec.json';
+export const STATUS_BAR_SPEC_FILE = 'status_bar_spec.json';
 const EXPORT_JPEG_QUALITY = 1;
 /** jpg 没有透明通道，png 转 jpg 时透明处填白，否则会变黑 */
 const JPEG_BACKGROUND = '#ffffff';

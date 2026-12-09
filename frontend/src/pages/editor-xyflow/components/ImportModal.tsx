@@ -6,6 +6,7 @@ import {
   useEditorAddLockWidget,
   useEditorAddChargingAnimation,
   useEditorAddControlCenter,
+  useEditorAddStatusBar,
   useEditorAddSticker,
   useEditorAddTheme,
   useEditorAddWatchFace,
@@ -33,6 +34,7 @@ import {
   DEFAULT_THEME_CONFIG,
   IconPackDefaultConfig,
   ChargingAnimationDefaultConfig,
+  StatusBarDefaultConfig,
   StickerDefaultConfig,
   WallpaperDefaultConfig,
   WatchFaceDefaultConfig,
@@ -47,6 +49,9 @@ import {
   CONTROL_CENTER_SPEC_FILE,
 } from '../control_center/asset-rules';
 import { uploadControlCenterFiles } from './AddMoreElementmodal/AddControlCenterModal';
+import { uploadStatusBarFiles } from './AddMoreElementmodal/AddStatusBarModal';
+import { MIME_BY_EXT } from './AddMoreElementmodal/util';
+import { STATUS_BAR_SPEC_FILE } from '../hooks/useStatusBarExportBundle';
 
 const useStyles = createStyles(({ token, css }) => ({
   panel: css`
@@ -118,7 +123,8 @@ type ImportKind =
  | 'sticker'
  | 'charging_animation'
  | 'control_center'
- | 'watchface';
+ | 'watchface'
+ | 'status_bar';
 /** null = 无后缀（单套）；number = 导出时的 _1/_2 … */
 type ExportIndex = number | null;
 
@@ -421,6 +427,7 @@ const ImportModal: React.FC<Props> = ({ open, onClose }) => {
   const addSticker = useEditorAddSticker();
   const addChargingAnimation = useEditorAddChargingAnimation();
   const addControlCenter = useEditorAddControlCenter();
+  const addStatusBar = useEditorAddStatusBar();
   const addWatchFace = useEditorAddWatchFace();
   const addTheme = useEditorAddTheme();
   const addLockpack = useEditorAddLockpack();
@@ -1725,6 +1732,84 @@ const ImportModal: React.FC<Props> = ({ open, onClose }) => {
   };
 
   /**
+   * Status Bar：包内文件名是 `${key}.${ext}`，key 和 ext 都来自 StatusBarDefaultConfig.assets，
+   * 按名字精确命中，缺的素材留空让用户后补。上传和回填 config 复用 AddStatusBarModal 那套。
+   */
+  const importStatusBarFromZip = async (
+    zip: JSZip,
+    options?: { silent?: boolean },
+  ): Promise<{
+    rootId: string;
+    config: Record<string, any>;
+    uploadedCount: number;
+    failed: string[];
+  } | null> => {
+    const silent = Boolean(options?.silent);
+    if (!projectId) {
+      throw new Error('项目未初始化，无法上传资源');
+    }
+
+    // 先解析 spec，json 坏了就别白传素材
+    const specEntry = findZipEntry(zip, STATUS_BAR_SPEC_FILE);
+    let spec: Record<string, any> | null = null;
+    if (specEntry) {
+      try {
+        const parsed = JSON.parse(await specEntry.async('string'));
+        if (parsed && typeof parsed === 'object' && !Array.isArray(parsed)) {
+          spec = parsed;
+        }
+      } catch (error) {
+        console.warn(`[ImportModal] ${STATUS_BAR_SPEC_FILE} 解析失败:`, error);
+        if (!silent) {
+          message.error(`${STATUS_BAR_SPEC_FILE} 不是合法的 JSON`);
+        }
+        return null;
+      }
+    } else if (!silent) {
+      message.warning(`压缩包内缺少 ${STATUS_BAR_SPEC_FILE}，样式用默认值`);
+    }
+
+    // zip 解出来的 blob 不带 MIME，upload-image 要求 image/ 开头，按后缀补上
+    const files: File[] = [];
+    const targets: Record<string, string> = {};
+    for (const [key, asset] of Object.entries(StatusBarDefaultConfig.assets)) {
+      const filename = `${key}.${asset.ext}`;
+      const entry = findZipEntry(zip, filename);
+      if (!entry) continue;
+      files.push(
+        new File([await entry.async('blob')], filename, {
+          type: MIME_BY_EXT.get(asset.ext) ?? '',
+        }),
+      );
+      targets[filename] = filename;
+    }
+    if (!files.length) {
+      if (!silent) message.error('压缩包内没有 Status Bar 素材');
+      return null;
+    }
+
+    const result = await uploadStatusBarFiles(projectId, { files, targets });
+    // 画布只认模板里的 spec 字段，包里多出来的存了也会在保存时丢掉，这里直接只取模板字段
+    if (spec) {
+      const picked = Object.fromEntries(
+        Object.keys(StatusBarDefaultConfig.spec)
+          .filter((key) => spec[key] !== undefined && spec[key] !== null && spec[key] !== '')
+          .map((key) => [key, spec[key]]),
+      );
+      result.config.spec = { ...result.config.spec, ...picked };
+    }
+
+    const rootId = addStatusBar(result.config);
+    if (!rootId) return null;
+    return {
+      rootId,
+      config: result.config,
+      uploadedCount: result.uploadedCount,
+      failed: result.failed,
+    };
+  };
+
+  /**
    * Watch Face：config.json 定 variant，素材按 variant 各传各的。
    * 包里没有 width / height / radius / crop_props（导出时按 EDITOR_ONLY_KEYS 剥掉了），
    * 这些只能落模板默认值，原来的裁剪位置还原不出来。
@@ -2232,6 +2317,42 @@ const ImportModal: React.FC<Props> = ({ open, onClose }) => {
       return false;
     });
   };
+  const readStatusBarFromZip = async (file: File) => {
+    const isZipFile =
+      file.type === 'application/zip' || file.name.toLowerCase().endsWith('.zip');
+    if (!isZipFile) {
+      message.error('仅支持上传 zip 压缩包');
+      return false;
+    }
+    return withImportLoading(async () => {
+      try {
+        if (!projectId) {
+          message.error('项目未初始化，无法上传资源');
+          return false;
+        }
+
+        const zip = await JSZip.loadAsync(file);
+        const result = await importStatusBarFromZip(zip);
+        if (result) {
+          onClose();
+          if (result.failed.length) {
+            // 失败的没落进 config，画布上对应格子是空的，重新传那几个覆盖即可
+            message.warning(
+              `Status Bar 导入完成，${result.failed.length} 个文件上传失败：${result.failed.join('、')}`,
+            );
+          } else {
+            message.success(
+              `Status Bar 导入成功（上传 ${result.uploadedCount} 个）`,
+            );
+          }
+        }
+      } catch (error) {
+        console.error('[ImportModal] Status Bar 导入失败:', error);
+        message.error('Status Bar 导入失败');
+      }
+      return false;
+    });
+  };
 
   const readWatchFaceFromZip = async (file: File) => {
     const isZipFile =
@@ -2616,6 +2737,9 @@ const ImportModal: React.FC<Props> = ({ open, onClose }) => {
     if (importKind === 'watchface') {
       return readWatchFaceFromZip(file);
     }
+    if (importKind === 'status_bar') {
+      return readStatusBarFromZip(file);
+    }
     return readWidgetsSpecFromZip(file);
   };
 
@@ -2684,6 +2808,7 @@ const ImportModal: React.FC<Props> = ({ open, onClose }) => {
             { label: 'Charging Animation', value: 'charging_animation' },
             { label: 'Control Center', value: 'control_center' },
             { label: 'Watch Face', value: 'watchface' },
+            { label: 'Status Bar', value: 'status_bar' },
           ]}
           style={{ width: '100%' }}
         />
