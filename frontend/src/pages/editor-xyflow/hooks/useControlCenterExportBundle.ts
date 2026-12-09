@@ -46,7 +46,7 @@ const downloadBlob = (blob: Blob, filename: string) => {
 };
 
 /** 缺图的包全列出来会刷屏，日志里只点前几个 */
-const summarize = (names: string[], limit = 8) =>
+export const summarize = (names: string[], limit = 8) =>
   names.length > limit
     ? `${names.slice(0, limit).join('、')} 等 ${names.length} 个`
     : names.join('、');

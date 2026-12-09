@@ -16,6 +16,7 @@ import { useStickerExportBundle } from './useStickerExportBundle';
 import { useChargingAnimationExportBundle } from './useChargingAnimationExportBundle';
 import { useWatchFaceExportBundle } from './useWatchFaceExportBundle';
 import { useControlCenterExportBundle } from './useControlCenterExportBundle';
+import { useStatusBarExportBundle } from './useStatusBarExportBundle';
 
 const DEFAULT_EXPORT_CATEGORY = 'widget';
 
@@ -70,6 +71,10 @@ export const useExportBundle = (nodeId?: string): ExportBundleApi & {
     category === 'control_center' ? nodeId : undefined,
   );
 
+  const statusBarExport = useStatusBarExportBundle(
+    category === 'status_bar' ? nodeId : undefined,
+  );
+
   const byCategory: Record<string, ExportBundleApi> = {
     widget: widgetExport,
     lockwidget: lockWidgetExport,
@@ -81,6 +86,7 @@ export const useExportBundle = (nodeId?: string): ExportBundleApi & {
     charging_animation: chargingAnimationExport,
     watchface: watchFaceExport,
     control_center: controlCenterExport,
+    status_bar: statusBarExport,
   };
 
   const active =
@@ -116,4 +122,5 @@ export const listRegisteredExportCategories = () => [
   'charging_animation',
   'watchface',
   'control_center',
+  'status_bar',
 ];

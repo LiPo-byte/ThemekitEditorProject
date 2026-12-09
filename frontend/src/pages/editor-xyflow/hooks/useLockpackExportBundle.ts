@@ -55,7 +55,7 @@ type DecodedImage = {
   release: () => void;
 };
 
-const decodeImageBlob = async (blob: Blob): Promise<DecodedImage | null> => {
+export const decodeImageBlob = async (blob: Blob): Promise<DecodedImage | null> => {
   if (typeof createImageBitmap === 'function') {
     try {
       const bitmap = await createImageBitmap(blob);
