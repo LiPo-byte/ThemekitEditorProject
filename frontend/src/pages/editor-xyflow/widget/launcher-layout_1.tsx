@@ -4,20 +4,9 @@ import {
   useEditorCropEditingNodeId,
   useEditorCropToolOpen,
 } from '../context';
-import { resolveWidgetFontFamily } from './util';
 import './style.css';
 
 
-
-const getTextStyle = (parentId?: string, textData?: any) => ({
-  fontSize: textData?.textSize ?? 14,
-  fontFamily: resolveWidgetFontFamily(parentId, textData?.font),
-  opacity: textData?.alpha ?? 1,
-  color: textData?.textColor ?? '#111827',
-  lineHeight: 1,
-  height: textData?.textHeight ? `${textData.textHeight}px` : 'auto',
-  whiteSpace: 'nowrap' as const,
-});
 
 type SlotRect = { left: number; top: number; width: number; height: number };
 
@@ -53,7 +42,6 @@ export default function LauncherLayout_1(props: any) {
   const cropEditingNodeId = useEditorCropEditingNodeId();
   const isCropEditingNode = cropToolOpen && cropEditingNodeId === props.id;
   // const appLinks = Array.isArray(data.appLinks) ? data.appLinks : [];
-  const title = data.title;
   const appLinksSource = Array.isArray(data.appLinksSource) ? data.appLinksSource : [];
 
 
@@ -152,17 +140,6 @@ export default function LauncherLayout_1(props: any) {
           {box(1)}
         </div>
       ) : null }
-
-      {title && title.content ? (
-        <div style={{
-          zIndex: 2,
-          ...getTextStyle(props.parentId, data?.title),
-          position: 'absolute',
-          transform: 'translate(-23px, 0%)',
-          left: '40%',
-          bottom: '20px',
-        }} >{title.content}</div>
-      ) : null}
     </div>
   );
 }

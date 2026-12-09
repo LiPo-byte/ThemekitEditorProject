@@ -75,9 +75,9 @@ export const SOURCENAME_TYPE_WIDGET_MAP:any = {
     16: 'mix_battery_time_calendar',
     18: 'mix_battery_clock',
 }
-/** 格子图 link{size}_{i} 的格式：Launcher layout 1 是 jpg，其余 png（超大组件的 exl_linklarge 不走这里） */
-export const getAppLinkImageExt = (type: unknown, layoutType: unknown): 'jpg' | 'png' =>
-    Number(type) === 14 && Number(layoutType) === 1 ? 'jpg' : 'png';
+/** 格子图 link{size}_{i} 的格式：Launcher layout 1 size != 1 是 jpg，其余 png（超大组件的 exl_linklarge 不走这里） */
+export const getAppLinkImageExt = (type: unknown, layoutType: unknown, size: number): 'jpg' | 'png' =>
+    (Number(type) === 14 && Number(layoutType) === 1 && size !== 1) ? 'jpg' : 'png';
 export const APP_LINK_OPTIONS = [
     { value: -1, label: 'ThemeKit' },
     { value: 0, label: 'App_Store' },

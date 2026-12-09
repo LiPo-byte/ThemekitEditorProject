@@ -931,7 +931,7 @@ const ImportModal: React.FC<Props> = ({ open, onClose }) => {
         const appLinksSource = await Promise.all(
           item.appLinks.map(async (_links: any, index: number) => {
             const filenameBase = `link${sizeLabel}_${index + 1}`;
-            const linkExt = getAppLinkImageExt(type, item.layoutType);
+            const linkExt = getAppLinkImageExt(type, item.layoutType, sizeNumber);
             const candidateFilenames = [
               `${filenameBase}.${linkExt}`,
               `${filenameBase}.${linkExt === 'jpg' ? 'png' : 'jpg'}`,

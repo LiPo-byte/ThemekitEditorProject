@@ -452,6 +452,7 @@ const exportExtraLargeSlots = async (ctx: ExtraLargeExportContext) => {
 const captureExtraLargeCarouselPreview = async (
   ctx: ExtraLargeExportContext,
   frameCount: number,
+  outputSize: { width: number; height: number },
 ) => {
   try {
     return await generateElementPreview(ctx.targetElement, {
@@ -462,8 +463,8 @@ const captureExtraLargeCarouselPreview = async (
       onFrame: (frameIndex) => setWidgetCaptureFrameIndex(frameIndex),
       scale: EXPORT_PREVIEW_SCALE,
       gifQuality: EXPORT_GIF_QUALITY,
-      outputWidth: ctx.outputSize.width,
-      outputHeight: ctx.outputSize.height,
+      outputWidth: outputSize.width,
+      outputHeight: outputSize.height,
     });
   } finally {
     setWidgetCaptureFrameIndex(null);
@@ -502,6 +503,8 @@ const exportExtraLargePreview = async (ctx: ExtraLargeExportContext) => {
   const frameFields = rule.layoutPreviewFrameFields?.[layoutType];
   const isCarousel = Boolean(frameFields);
   const previewName = `${rule.dir}/preview.${isCarousel || isDynamic ? 'gif' : 'jpg'}`;
+  // 轮播 preview 总是 gif，按 gif 包尺寸导出；outputSize 只看背景图格式，没有背景时会落到静态尺寸
+  const previewSize = isCarousel ? EXTRA_LARGE_WIDGET_EXPORT_SIZE.dynamic : outputSize;
   let previewBlob: Blob | null = null;
   if (frameFields) {
     const frameCount = frameFields.filter((field) => getXlImageSource(data[field])).length;
@@ -509,7 +512,7 @@ const exportExtraLargePreview = async (ctx: ExtraLargeExportContext) => {
       pushLine('warning', `跳过 ${previewName}（未上传轮播图）`);
       return;
     }
-    previewBlob = await captureExtraLargeCarouselPreview(ctx, frameCount);
+    previewBlob = await captureExtraLargeCarouselPreview(ctx, frameCount, previewSize);
   } else {
     if (!bgSource) {
       pushLine('warning', `跳过 ${rule.dir}/preview（未上传背景图）`);
@@ -519,7 +522,7 @@ const exportExtraLargePreview = async (ctx: ExtraLargeExportContext) => {
   }
   if (previewBlob) {
     pushFile(previewName, previewBlob);
-    pushLine('info', `${previewName} ${formatSizeText(outputSize.width, outputSize.height)}`);
+    pushLine('info', `${previewName} ${formatSizeText(previewSize.width, previewSize.height)}`);
   }
 };
 
@@ -749,13 +752,13 @@ export const collectWidgetExportFiles = async (
     const normalizedCropProps = normalizeCropProps(data?.crop_props ?? {});
     pushLine('info', `开始处理 widgets_${sizeLabel}...`);
 
-    // Battery Layout 2 的 gif 主图只输出 gif，不额外产出首帧 jpg
-    const isBatteryLayout2GifSource =
+    // Battery Layout 1 和 Layout 2 的 gif 主图只输出 gif，不额外产出首帧 jpg
+    const isBatteryGifOnlySource =
       type === 5 &&
-      Number(data?.layoutType) === 2 &&
+      (Number(data?.layoutType) === 2 || Number(data?.layoutType) === 1) &&
       isGifSource(String(source ?? ''));
     const skipTimeJpg =
-      shouldSkipWidgetTimeJpg(type) || isBatteryLayout2GifSource;
+      shouldSkipWidgetTimeJpg(type) || isBatteryGifOnlySource;
     const { jpegBlob, gifBlob } = await cropMediaByUrl(source, {
       transform: normalizedCropProps,
       targetElement,
@@ -962,7 +965,7 @@ export const collectWidgetExportFiles = async (
         : [];
       for (let appLinkIndex = 0; appLinkIndex < data.appLinks.length; appLinkIndex += 1) {
         const linkSource = appLinksSource[appLinkIndex]?.source;
-        const linkExt = getAppLinkImageExt(type, data?.layoutType);
+        const linkExt = getAppLinkImageExt(type, data?.layoutType, sizeNumber);
         const filename = `link${sizeLabel}_${appLinkIndex + 1}.${linkExt}`;
         if (!linkSource || typeof linkSource !== 'string') {
           pushLine('warning', `跳过 ${filename}（未找到 appLinksSource）`);

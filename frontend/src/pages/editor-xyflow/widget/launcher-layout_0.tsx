@@ -107,8 +107,7 @@ export default function LauncherLayout_0(props: any) {
           zIndex: 2,
           ...getTextStyle(props.parentId, data?.title),
           position: 'absolute',
-          transform: 'translate(-23px, 0%)',
-          left: '40%',
+          left: '20px',
           bottom: '20px',
         }} >{title.content}</div>
       ) : null}
