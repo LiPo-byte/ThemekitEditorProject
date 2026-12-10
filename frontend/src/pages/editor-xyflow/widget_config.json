@@ -177,5 +177,18 @@
     "key": "ClockMixBattery_LayoutType_0",
     "label": "Clock Mix Battery",
     "title": "All layouts customizable"
+  },
+  {
+    "key": "Figure_Shelf",
+    "label": "Figure Shelf",
+    "title": "Figure Shelf",
+    "children": [
+      { "key": "Figure_Shelf_LayoutType_0", "label": "LayoutType 0" },
+      { "key": "Figure_Shelf_LayoutType_1", "label": "LayoutType 1" },
+      { "key": "Figure_Shelf_LayoutType_2", "label": "LayoutType 2" },
+      { "key": "Figure_Shelf_LayoutType_3", "label": "LayoutType 3" },
+      { "key": "Figure_Shelf_LayoutType_4", "label": "LayoutType 4" },
+      { "key": "Figure_Shelf_LayoutType_5", "label": "LayoutType 5" }
+    ]
   }
 ]

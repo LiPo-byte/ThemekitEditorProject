@@ -22,6 +22,7 @@ import launcherLayout_9 from './widget/launcher-layout_9';
 import launcherXL from './widget/launcher-xl';
 import batteryXL_0 from './widget/battery-xl_0';
 import batteryXL_1 from './widget/battery-xl_1';
+import figureShelfXL from './widget/figure-shelf-xl';
 import dynamicLayout_0 from './widget/dynamic-layout_0';
 import batteryLayout_0 from './widget/battery-layout_0';
 import batteryLayout_1 from './widget/battery-layout_1';
@@ -120,6 +121,12 @@ const rawXyFlowTypeNodeType: Record<string, ComponentType<any>> = {
   launcher_xl_7: launcherXL,
   launcher_xl_8: launcherXL,
   launcher_xl_9: launcherXL,
+  figure_shelf_xl_0: figureShelfXL,
+  figure_shelf_xl_1: figureShelfXL,
+  figure_shelf_xl_2: figureShelfXL,
+  figure_shelf_xl_3: figureShelfXL,
+  figure_shelf_xl_4: figureShelfXL,
+  figure_shelf_xl_5: figureShelfXL,
   battery_xl_0: batteryXL_0,
   battery_xl_1: batteryXL_1,
   dynamic_0: dynamicLayout_0,

@@ -47,6 +47,13 @@ export const TYPE_WIDGET_MAP:any = {
     16: 'timemixcalendarmixbattery',
     17: 'music',
     18: 'clockmixbattery',
+    19: 'figureshelf',
+}
+
+export const TYPE_EXTRA_LARGE_WIDGET_TYPE_MAP:any = {
+    0: 'figure_shelf',
+    1: 'launcher',
+    2: 'battery',
 }
 
 /** 与 TYPE_WIDGET_MAP 对应的展示名（大驼峰单词，空格分隔） */

@@ -5932,7 +5932,127 @@ export const WidgetDefaultConfig = {
               }
             ]
          } 
-    }
+    },
+    Figure_Shelf_LayoutType_0: {
+        common:{
+          extraLargeWidget: {
+              "version": 0,
+              "type": 0,
+              "layoutType": 0,
+              "angles": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+              "elwFigureIconSource": Array.from({ length: 12 }, () => ({ source: '' })),
+              "elw_figure_shelf_mask": {
+                "source": '',
+              },
+              "elw_extra_bg_icon": {
+                "source": '',
+              },
+              "elw_figure_shelf_icon": {
+                "source": '',
+              },
+          }
+        },
+    },
+    Figure_Shelf_LayoutType_1: {
+        common:{
+          extraLargeWidget: {
+            "version": 0,
+            "type": 0,
+            "layoutType": 1,
+            "angles": [0, 0, 0, 0, 0, 0],
+            "elwFigureIconSource": Array.from({ length: 6 }, () => ({ source: '' })),
+            "elw_figure_shelf_mask": {
+              "source": '',
+            },
+            "elw_extra_bg_icon": {
+              "source": '',
+            },
+            "elw_figure_shelf_icon": {
+              "source": '',
+            },
+          }
+        },
+    },
+    Figure_Shelf_LayoutType_2: {
+        common:{
+          extraLargeWidget: {
+            "version": 0,
+            "type": 0,
+            "layoutType": 2,
+            "angles": [0, 0, 0, 0, 0, 0],
+            "elwFigureIconSource": Array.from({ length: 6 }, () => ({ source: '' })),
+            "elw_figure_shelf_mask": {
+              "source": '',
+            },
+            "elw_extra_bg_icon": {
+              "source": '',
+            },
+            "elw_figure_shelf_icon": {
+              "source": '',
+            },
+          }
+        },
+    },
+    Figure_Shelf_LayoutType_3: {
+        common:{
+          extraLargeWidget: {
+            "version": 0,
+            "type": 0,
+            "layoutType": 3,
+            "angles": [0, 0, 0, 0, 0, 0],
+            "elwFigureIconSource": Array.from({ length: 6 }, () => ({ source: '' })),
+            "elw_figure_shelf_mask": {
+              "source": '',
+            },
+            "elw_extra_bg_icon": {
+              "source": '',
+            },
+            "elw_figure_shelf_icon": {
+              "source": '',
+            },
+          }
+        },
+    },
+    Figure_Shelf_LayoutType_4: {
+        common:{
+          extraLargeWidget: {
+            "version": 0,
+            "type": 0,
+            "layoutType": 4,
+            "angles": [0, 0, 0, 0, 0, 0, 0, 0, 0],
+            "elwFigureIconSource": Array.from({ length: 9 }, () => ({ source: '' })),
+            "elw_figure_shelf_mask": {
+              "source": '',
+            },
+            "elw_extra_bg_icon": {
+              "source": '',
+            },
+            "elw_figure_shelf_icon": {
+              "source": '',
+            },
+          }
+        },
+    },
+    Figure_Shelf_LayoutType_5: {
+        common:{
+          extraLargeWidget: {
+            "version": 0,
+            "type": 0,
+            "layoutType": 5,
+            "angles": [0, 0, 0, 0, 0],
+            "elwFigureIconSource": Array.from({ length: 5 }, () => ({ source: '' })),
+            "elw_figure_shelf_mask": {
+              "source": '',
+            },
+            "elw_extra_bg_icon": {
+              "source": '',
+            },
+            "elw_figure_shelf_icon": {
+              "source": '',
+            },
+          }
+        },
+    },
 }
 
 // key 需与 editor-xyflow/lock_widget_config.json 的叶子节点 key 保持一致，未登记的 key 点击后不会添加组件

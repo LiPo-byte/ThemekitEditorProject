@@ -1268,10 +1268,13 @@ export const EditorCoreProvider: React.FC<{ children: ReactNode }> = ({ children
     const iosConfig = buildPlatformConfig(pickPlatformNode('ios'));
     const androidConfig = buildPlatformConfig(pickPlatformNode('android'));
     const commonConfig = buildPlatformConfig(pickPlatformNode('common'));
+    // 只有 XL、没有 sizes 的组件（如 figure_shelf）也要保留平台配置
+    const hasWidgetContent = (config: ReturnType<typeof buildPlatformConfig>) =>
+      Boolean(config && (config.sizes.length || 'extraLargeWidget' in config));
     const config_json = {
-      ios: iosConfig?.sizes.length ? iosConfig : undefined,
-      android: androidConfig?.sizes.length ? androidConfig : undefined,
-      common: commonConfig?.sizes.length ? commonConfig : undefined,
+      ios: hasWidgetContent(iosConfig) ? iosConfig : undefined,
+      android: hasWidgetContent(androidConfig) ? androidConfig : undefined,
+      common: hasWidgetContent(commonConfig) ? commonConfig : undefined,
     };
 
     return {

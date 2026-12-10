@@ -42,8 +42,9 @@ import {
   // Space,
   Typography,
   Slider,
-  Space
+  Space,
 } from 'antd';
+
 import SelectElements from './SelectElements';
 import RefElements from './RefElements';
 // import type { ColorPickerProps } from 'antd';
@@ -1441,6 +1442,72 @@ export const BaseSelectedNodePropForm: React.FC<{
           />
         </>
       )}
+      {hasKey('elwFigureIconSource') && (
+        <>
+          {editProps.elwFigureIconSource === '__MIXED__' ? null : (
+            <>
+              <Col>
+                  <InputTitle label="ElwFigureIcons" />
+              </Col>
+              {editProps.elwFigureIconSource?.map((item: any, index: number) => {
+                const elwFigureIconAngle = Array.isArray(editProps.angles)
+                ? editProps.angles[index]
+                : undefined;
+                return (
+                  <Col key={index} span={24}>
+                      <Flex align='center'>
+                        <InputNumber
+                            value={elwFigureIconAngle}
+                            onChange={(nextValue) => {
+                              const temp = Array.isArray(editProps.angles) ? [...editProps.angles] : [];
+                              temp[index] = nextValue || 0;
+                              onChange?.('angles', temp);
+                            }}
+                            prefix="∠°"
+                            style={{ width: 80, marginRight: 5, marginBottom: 5 }}
+                            min={-180}
+                            max={180}
+                            styles={{
+                              prefix: {
+                                opacity: 0.4
+                              }
+                            }}
+                        />
+                        <ImageUpload
+                          value={[
+                            {
+                              value: item.source ?? '',
+                              name: '序列-' + (index + 1),
+                              id: index,
+                            }
+                          ]}
+                          title={null}
+                          key={index}
+                          width={50}
+                          onChange={(payload: any) => {
+                            const { value } = payload;
+                            const sourceList = Array.isArray(editProps.elwFigureIconSource)
+                              ? editProps.elwFigureIconSource
+                              : [];
+                            const temp = [...sourceList.map((ele: any) => ({ ...ele }))];
+                            if (!temp[index] || typeof temp[index] !== 'object') {
+                              temp[index] = {};
+                            }
+                            temp[index] = {
+                              ...temp[index],
+                              source: value,
+                            };
+                            onChange?.('elwFigureIconSource', temp);
+                          }}
+                        />
+                      </Flex>
+                  </Col>
+                )
+              })}
+            </>
+          )}
+        </>
+      )}
       {hasKey('appLinks') && (
         <>
           { editProps.appLinks === '__MIXED__' ? null : (
@@ -2495,6 +2562,27 @@ export const SelectedNodePropForm: React.FC<{
           />
         );
       })}
+      {hasKey('elw_figure_shelf_mask') && (
+        <>
+          <BaseSelectedNodePropForm editProps={editProps.elw_figure_shelf_mask} onChange={(key: string, value: any) => {
+            onChange && onChange(key, value, 'elw_figure_shelf_mask');
+          }} title="ElwFigureShelfMask"/>
+        </>
+      )}
+      {hasKey('elw_extra_bg_icon') && (
+        <>
+          <BaseSelectedNodePropForm editProps={editProps.elw_extra_bg_icon} onChange={(key: string, value: any) => {
+            onChange && onChange(key, value, 'elw_extra_bg_icon');
+          }} title="ElwExtraBgIcon"/>
+        </>
+      )}
+      {hasKey('elw_figure_shelf_icon') && (
+        <>
+          <BaseSelectedNodePropForm editProps={editProps.elw_figure_shelf_icon} onChange={(key: string, value: any) => {
+            onChange && onChange(key, value, 'elw_figure_shelf_icon');
+          }} title="ElwFigureShelfIcon"/>
+        </>
+      )}
     </>
   );
 };

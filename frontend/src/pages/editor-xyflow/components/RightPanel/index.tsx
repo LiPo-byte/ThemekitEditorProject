@@ -230,7 +230,7 @@ const RightPanel: React.FC = () => {
       return;
     }
     // appLinksSource 需要单独处理
-    if (key === "appLinksSource" && Array.isArray(val)) {
+    if ((key === "appLinksSource" || key === "elwFigureIconSource") && Array.isArray(val)) {
       for (let index = 0; index < v.length; index++) {
         const linkSource = v[index];
         if (!linkSource || typeof linkSource !== 'object') {
