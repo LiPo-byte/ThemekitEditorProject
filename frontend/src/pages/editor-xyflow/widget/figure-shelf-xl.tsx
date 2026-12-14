@@ -30,7 +30,7 @@ export default function FigureShelfXL(props: any) {
         height: canvasSize.height,
         transform: `scale(${scale}, ${scale})`,
         transformOrigin: '0 0',
-        backgroundColor: '#ffffff',
+        backgroundColor: data.elw_extra_bg_icon?.source ? 'none' : '#ffffff',
         borderRadius: `${data.radius ?? 0}px`,
         boxSizing: 'border-box',
         position: 'relative',
@@ -72,13 +72,13 @@ export default function FigureShelfXL(props: any) {
               height: `${height}%`,
               // borderRadius: '10px',
               // 有的模板第一个槽位铺满整个画面，占位色必须半透明，否则会盖住背景图
-              // background: elwFigureIconSource?.source
-              //   ? 'none'
-              //   : 'rgba(139, 139, 139, 0.18)',
+              background: elwFigureIconSource?.source
+                ? 'none'
+                : 'rgba(139, 139, 139, 0.18)',
               display: 'flex',
               alignItems: 'center',
               justifyContent: 'center',
-              // overflow: 'hidden',
+              overflow: 'hidden',
             }}
           >
             {elwFigureIconSource?.source ? (

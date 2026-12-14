@@ -29,6 +29,7 @@ import {
   parseExtraLargeWidgetFrame,
   type ExtraLargeWidgetImageRule,
   type ExtraLargeWidgetRule,
+  FIGURE_SHELF_XL_RULES,
 } from '../widget/extra-large-config';
 
 import type {
@@ -543,20 +544,97 @@ const collectExtraLargeWidgetFiles = async (
       Boolean((node.data as Record<string, any> | undefined)?.isExtraLarge),
   );
   if (!xlNode) return;
-  const rule = getExtraLargeWidgetRule(widgetType);
-  if (!rule) {
-    pushLine('warning', `跳过 XL（type=${widgetType} 没有导出规则）`);
-    return;
-  }
   const selector = getNodeSelectorById(String(xlNode.id));
   const targetElement = selector
     ? (document.querySelector(selector) as HTMLElement | null)
     : null;
   if (!targetElement) {
-    pushLine('warning', `跳过 ${rule.dir}（画布上未找到 XL 节点）`);
+    pushLine('warning', `跳过 XL（画布上未找到 XL 节点）`);
     return;
   }
-
+  /** 手办架整图没有导出规则，单独处理 */
+  if (widgetType === 0) {
+    const data = (xlNode.data ?? {}) as Record<string, any>;
+    const layoutType = Number(data.layoutType ?? 0);
+    const rule = FIGURE_SHELF_XL_RULES;
+    pushFile(`extra_large_widget_spec.json`, new Blob([JSON.stringify({
+      version: 0,
+      type: 0,
+      layoutType,
+      frames: getExtraLargeWidgetFrames(19, layoutType),
+      angles: data.angles,
+    }, null, 2)], { type: 'application/json' }));
+    const slots = rule.slots[layoutType];
+    if (!slots) {
+      pushLine('warning', `跳过 ${rule.dir}（未找到 slots）`);
+      return;
+    }
+    const icons = Array.isArray(data.elwFigureIconSource) ? data.elwFigureIconSource : [];
+    for (let index = 0; index < icons.length; index += 1) {
+      const filename = `elw_figure_icon_${index + 1}.png`;
+      const source = getXlImageSource(icons[index]);
+      if (!source) {
+        pushLine('warning', `跳过 ${filename}（未找到 elwFigureIconSource）`);
+        continue;
+      }
+      try {
+        const blob = await toPngBlobFromUrl(source, {
+          ...slots?.[index],
+          mimeType: 'image/png',
+          quality: EXPORT_JPEG_QUALITY,
+        });
+        pushFile(filename, blob);
+      } catch {
+        pushLine('warning', `跳过 ${filename}（资源下载失败）`);
+      }
+    }
+    if (!rule.images) {
+      pushLine('warning', `跳过 ${rule.dir}（未找到 images）`);
+      return;
+    }
+    for (const image of rule.images) {
+      const filename = `${image.filename}.png`;
+      const source = getXlImageSource(data[image.field]);
+      if (!source) {
+        if (image.required) pushLine('warning', `跳过 ${filename}（未上传）`);
+        continue;
+      }
+      try {
+        const blob = await toPngBlobFromUrl(source, {
+          ...image.size?.[layoutType],
+          mimeType: 'image/png',
+          quality: EXPORT_JPEG_QUALITY,
+        });
+        pushFile(filename, blob);
+      } catch {
+        pushLine('warning', `跳过 ${filename}（资源下载失败）`);
+      }
+    }
+    const preview = rule.preview[layoutType];
+    if (!preview) {
+      pushLine('warning', `跳过 ${rule.dir}（未找到 preview）`);
+      return;
+    }
+    const previewBlob = await generateElementPreview(targetElement, {
+      isGif: false,
+      imageFormat: 'png',
+      scale: EXPORT_PREVIEW_SCALE,
+      jpegQuality: EXPORT_JPEG_QUALITY,
+      gifQuality: EXPORT_GIF_QUALITY,
+      outputWidth: preview.width,
+      outputHeight: preview.height,
+      alignSourceGifTiming: true,
+      gifExactCaptureScale: true,
+    });
+    pushFile(`preview.png`, previewBlob);
+    return;
+  }
+  // 其他 XL 类型
+  const rule = getExtraLargeWidgetRule(widgetType);
+  if (!rule) {
+    pushLine('warning', `跳过 XL（type=${widgetType} 没有导出规则）`);
+    return;
+  }
   pushLine('info', `开始处理 ${rule.dir}...`);
   const data = (xlNode.data ?? {}) as Record<string, any>;
   const layoutType = Number(data.layoutType ?? 0);
@@ -610,7 +688,18 @@ export const collectWidgetExportFiles = async (
   };
 
   const { childNodes, elementById } = resolveWidgetChildContext(nodes, nodeId);
-  if (!childNodes.length || !elementById.size) {
+  // 手办架只有 XL。这里的 childNodes 不含 XL，子节点为空是正常的，仅这种单组件导出放行。
+  const hasExtraLargeOnly = Boolean(
+    extra?.includeExtraLarge &&
+    nodeId &&
+    !childNodes.length &&
+    nodes.some(
+      (node) =>
+        node.parentId === nodeId &&
+        Boolean((node.data as Record<string, any> | undefined)?.isExtraLarge),
+    ),
+  );
+  if ((!childNodes.length || !elementById.size) && !hasExtraLargeOnly) {
     pushLine('warning', '未获取到可导出的子节点');
     options?.onWarning?.('未获取到可导出的子节点');
     return null;
@@ -641,12 +730,14 @@ export const collectWidgetExportFiles = async (
     }),
   );
   const type: any = selectedNodeData ? selectedNodeData.type : 1;
-  pushFile(
-    'widgets_spec.json',
-    new Blob([JSON.stringify(widgetsSpec, null, 2)], {
-      type: 'application/json',
-    }),
-  );
+  if (childNodes.length > 0) {
+    pushFile(
+      'widgets_spec.json',
+      new Blob([JSON.stringify(widgetsSpec, null, 2)], {
+        type: 'application/json',
+      }),
+    );
+  }
 
   const weatherImageEntries = [
     { key: 'cloud', source: (selectedNodeData as any)?.imageCloud?.source },

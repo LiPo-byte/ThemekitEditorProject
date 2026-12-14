@@ -346,3 +346,90 @@ export const EXTRA_LARGE_WIDGET_RULES: Record<number, ExtraLargeWidgetRule> = {
 
 export const getExtraLargeWidgetRule = (type: number): ExtraLargeWidgetRule | undefined =>
   EXTRA_LARGE_WIDGET_RULES[type];
+
+
+
+export const FIGURE_SHELF_XL_RULES: Record<string, any> = {
+    specFile: 'extra_large_widget_spec.json',
+    images: [{
+      field: 'elw_extra_bg_icon',
+      filename: 'elw_extra_bg_icon',
+      ext: 'png',
+      isBackground: true,
+      required: true,
+      size: {
+        0: {width: 978, height: 1575},
+        1: {width: 978, height: 1575},
+        2: {width: 978, height: 1575},
+        3: {width: 978, height: 1575},
+        4: {width: 978, height: 1575},
+        5: {width: 978, height: 1575},
+      }
+    }, {
+      field: 'elw_figure_shelf_icon',
+      filename: 'elw_figure_shelf_icon',
+      ext: 'png',
+      required: true,
+      size: {
+        0: {width: 978, height: 1575},
+        1: {width: 978, height: 1577},
+        2: {width: 978, height: 1575},
+        3: {width: 978, height: 1575},
+        4: {width: 978, height: 1575},
+        5: {width: 978, height: 1575},
+      }
+    }, {
+      field: 'elw_figure_shelf_mask',
+      filename: 'elw_figure_shelf_mask',
+      ext: 'png',
+      required: true,
+      size: {
+        0: {width: 978, height: 1575},
+        1: {width: 978, height: 1575},
+        2: {width: 978, height: 1575},
+        3: {width: 978, height: 1575},
+        4: {width: 978, height: 1575},
+        5: {width: 978, height: 1575},
+      }
+    }],
+    slots: {
+      0: Array.from({ length: 12 }, (_, index) => ({width: 309, height: 309})),
+      1: [...Array.from({ length: 5 }, (_, index) => ({width: 258, height: 256})), {width: 546, height: 550}],
+      2: [
+        {width: 225, height: 309},
+        {width: 178, height: 241},
+        {width: 212, height: 290},
+        {width: 238, height: 300},
+        {width: 238, height: 300},
+        {width: 300, height: 300},
+      ],
+      3: [
+        {width: 172, height: 172},
+        {width: 170, height: 170},
+        {width: 170, height: 170},
+        {width: 158, height: 158},
+        {width: 158, height: 158},
+        {width: 158, height: 158},
+      ],
+      4: Array.from({ length: 9 }, (_, index) => ({width: 230, height: 230})),
+      5: [
+        {width: 210, height: 311},
+        {width: 210, height: 311},
+        {width: 158, height: 158},
+        {width: 247, height: 381},
+        {width: 158, height: 173},
+      ],
+    },
+    preview: {
+      0: { width: 516, height: 831 },
+      1: { width: 500, height: 805 },
+      2: { width: 516, height: 831 },
+      3: { width: 516, height: 831 },
+      4: { width: 516, height: 831 },
+      5: { width: 516, height: 831 },
+    },
+    defaults: {
+      version: 0,
+      type: 0,
+    },
+};
