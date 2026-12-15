@@ -17,7 +17,7 @@ import {
 } from '../context';
 import { getLockDefaultSizeData, getLockWidgetType } from '../lockwidget/util';
 import { getWidgetType } from '../widget/util';
-import { getExtraLargeWidgetFrames, getExtraLargeWidgetRule } from '../widget/extra-large-config';
+import { FIGURE_SHELF_XL_RULES, getExtraLargeWidgetFrames, getExtraLargeWidgetRule } from '../widget/extra-large-config';
 import { xyFlowTypeNodeType } from '../xyFlowTypeNodeType';
 import {
   getLockExportRule,
@@ -108,6 +108,7 @@ type Props = {
 type ImportSystem = 'ios' | 'android' | 'common';
 type ImportKind =
  | 'widget'
+ | 'widget_figure_shelf'
  | 'iconPack'
  | 'wallpaper'
  | 'photo_shuffles'
@@ -611,6 +612,59 @@ const ImportModal: React.FC<Props> = ({ open, onClose }) => {
     return result;
   };
 
+  const importWidgetFigureShelfFromZip = async (zip: JSZip): Promise<any | null> => {
+    const specFilename = 'extra_large_widget_spec.json';
+    const specFile =
+      zip.file(specFilename) ??
+      zip.file(new RegExp(`(^|\\/)${escapeRegExp(specFilename)}$`, 'i'))?.[0];
+    if (!specFile) {
+      message.error(`压缩包内未找到 ${specFilename}`);
+      return null;
+    }
+    const specText = await specFile.async('string');
+    const spec = JSON.parse(specText);
+    if (!spec || typeof spec !== 'object') return null;
+    const layoutType = Number(spec.layoutType ?? 0);
+    const slots = FIGURE_SHELF_XL_RULES.slots?.[layoutType];
+    if (!Number.isFinite(layoutType) || !Array.isArray(slots)) {
+      message.error(`不支持的手办架 layoutType=${spec.layoutType}`);
+      return null;
+    }
+
+    // 文件名从 1 开始，和槽位下标对齐；缺的槽留空，面板上仍能再传
+    const elwFigureIconSource = await Promise.all(
+      slots.map(async (_slot: { width: number; height: number }, index: number) => {
+        const filename = `elw_figure_icon_${index + 1}.png`;
+        const upload = await uploadMediaFromZip(filename, zip);
+        if (!upload) message.warning(`压缩包缺少 ${filename}`);
+        return { source: upload ? upload.url : '' };
+      }),
+    );
+    const angles = Array.from({ length: slots.length }, (_, index) => {
+      const value = Number(Array.isArray(spec.angles) ? spec.angles[index] : 0);
+      return Number.isFinite(value) ? value : 0;
+    });
+    const extraLargeWidget: Record<string, any> = {
+      version: spec.version ?? FIGURE_SHELF_XL_RULES.defaults?.version ?? 0,
+      type: spec.type ?? FIGURE_SHELF_XL_RULES.defaults?.type ?? 0,
+      layoutType,
+      angles,
+      elwFigureIconSource,
+    };
+    for (const image of FIGURE_SHELF_XL_RULES.images ?? []) {
+      const filename = `${image.filename}.${image.ext || 'png'}`;
+      const upload = await uploadMediaFromZip(filename, zip);
+      extraLargeWidget[image.field] = { source: upload ? upload.url : '' };
+      if (!upload && image.required) message.warning(`压缩包缺少 ${filename}`);
+    }
+
+    const importConfig: Record<string, any> = {};
+    importConfig[importSystem] = { extraLargeWidget };
+    const rootId = addWidget(importConfig);
+    if (!rootId) return null;
+    return { rootId, config: importConfig, system: importSystem };
+  };
+
   /** 从已加载 zip 解析一套 widget；成功返回节点 id + config */
   const importWidgetFromZip = async (
     zip: JSZip,
@@ -1037,6 +1091,33 @@ const ImportModal: React.FC<Props> = ({ open, onClose }) => {
     return { rootId, config: importConfig, system };
   };
 
+  const readWidgetFigureShelfFromZip = async (file: File) => {
+    const isZipFile =
+      file.type === 'application/zip' || file.name.toLowerCase().endsWith('.zip');
+    if (!isZipFile) {
+      message.error('仅支持上传 zip 压缩包');
+      return false;
+    }
+
+    return withImportLoading(async () => {
+      try {
+        if (!projectId) {
+          message.error('项目未初始化，无法上传资源');
+          return false;
+        }
+        const zip = await JSZip.loadAsync(file);
+        const result = await importWidgetFigureShelfFromZip(zip);
+        if (result) {
+          onClose();
+          message.success('导入成功');
+        }
+      } catch (error) {
+        console.error('[ImportModal] 读取 extra_large_widget_spec.json 失败:', error);
+        message.error('读取 extra_large_widget_spec.json 失败');
+      }
+      return false;
+    });
+  };
   const readWidgetsSpecFromZip = async (file: File) => {
     const isZipFile =
       file.type === 'application/zip' || file.name.toLowerCase().endsWith('.zip');
@@ -2740,6 +2821,9 @@ const ImportModal: React.FC<Props> = ({ open, onClose }) => {
     if (importKind === 'status_bar') {
       return readStatusBarFromZip(file);
     }
+    if (importKind === 'widget_figure_shelf') {
+      return readWidgetFigureShelfFromZip(file);
+    }
     return readWidgetsSpecFromZip(file);
   };
 
@@ -2763,6 +2847,7 @@ const ImportModal: React.FC<Props> = ({ open, onClose }) => {
           onChange={handleImportKindChange}
           options={[
             { label: 'Widget', value: 'widget' },
+            { label: 'Widget Figure Shelf', value: 'widget_figure_shelf' },
             { label: 'LockWidget', value: 'lockWidget' },
             { label: 'IconPack', value: 'iconPack' },
             {
