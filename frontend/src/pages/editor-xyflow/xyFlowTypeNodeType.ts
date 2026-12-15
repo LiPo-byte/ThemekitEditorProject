@@ -127,6 +127,7 @@ const rawXyFlowTypeNodeType: Record<string, ComponentType<any>> = {
   figure_shelf_xl_3: figureShelfXL,
   figure_shelf_xl_4: figureShelfXL,
   figure_shelf_xl_5: figureShelfXL,
+  figure_shelf_xl_6: figureShelfXL,
   battery_xl_0: batteryXL_0,
   battery_xl_1: batteryXL_1,
   dynamic_0: dynamicLayout_0,

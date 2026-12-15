@@ -6053,6 +6053,26 @@ export const WidgetDefaultConfig = {
           }
         },
     },
+    Figure_Shelf_LayoutType_6: {
+        common:{
+          extraLargeWidget: {
+            "version": 0,
+            "type": 0,
+            "layoutType": 6,
+            "angles": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0 ],
+            "elwFigureIconSource": Array.from({ length: 32 }, () => ({ source: '' })),
+            "elw_figure_shelf_mask": {
+              "source": '',
+            },
+            "elw_extra_bg_icon": {
+              "source": '',
+            },
+            "elw_figure_shelf_icon": {
+              "source": '',
+            },
+          }
+        },
+    },
 }
 
 // key 需与 editor-xyflow/lock_widget_config.json 的叶子节点 key 保持一致，未登记的 key 点击后不会添加组件

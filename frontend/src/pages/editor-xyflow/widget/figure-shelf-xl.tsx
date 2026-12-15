@@ -8,7 +8,7 @@ import {
 
 const FIGURE_SHELF_TYPE = 19;
 /** frame 高度百分比相对画布高度的 layoutType；其余 layout 的高度相对画布宽度（格子是正方形） */
-const HEIGHT_BY_HEIGHT_LAYOUTS = [1];
+const HEIGHT_BY_HEIGHT_LAYOUTS = [1, 6];
 
 export default function FigureShelfXL(props: any) {
   const data = props.data;

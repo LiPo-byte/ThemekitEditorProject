@@ -188,7 +188,8 @@
       { "key": "Figure_Shelf_LayoutType_2", "label": "LayoutType 2" },
       { "key": "Figure_Shelf_LayoutType_3", "label": "LayoutType 3" },
       { "key": "Figure_Shelf_LayoutType_4", "label": "LayoutType 4" },
-      { "key": "Figure_Shelf_LayoutType_5", "label": "LayoutType 5" }
+      { "key": "Figure_Shelf_LayoutType_5", "label": "LayoutType 5" },
+      { "key": "Figure_Shelf_LayoutType_6", "label": "LayoutType 6" }
     ]
   }
 ]

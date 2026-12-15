@@ -17,11 +17,12 @@ export const EXTRA_LARGE_WIDGET_SIZE = {
 export const EXTRA_LARGE_WIDGET_SIZE_MAP: Record<string, { width: number; height: number }> = {
   // figure_shelf：layout 1 素材 500×805，其余 516×831
   "0_0": { width: 516, height: 831 },
-  "0_1": { width: 500, height: 805 },
+  "0_1": { width: 516, height: 831 },
   "0_2": { width: 516, height: 831 },
   "0_3": { width: 516, height: 831 },
   "0_4": { width: 516, height: 831 },
   "0_5": { width: 516, height: 831 },
+  "0_6": { width: 516, height: 831 },
 };
 
 export const getExtraLargeWidgetSize = (xlType: number, layoutType?: number) =>
@@ -182,6 +183,40 @@ export const EXTRA_LARGE_WIDGET_FRAMES: Record<
       "w28.12,h64.38,w16.15,h16.15",
       "w48.92,h70.19,w25.25,h38.96",
       "w69.63,h68.35,w16.15,h17.69"
+    ],
+    6: [
+      "w50,h15.4,w10.33,h7.81",
+      "w15.49,h25.84,w9.3,h7.1",
+      "w29.19,h25.84,w9.3,h7.1",
+      "w43,h25.84,w9.3,h7.1",
+      "w56.9,h25.84,w9.3,h7.1",
+      "w70.71,h25.84,w9.3,h7.1",
+      "w84.51,h25.84,w9.3,h7.1",
+      "w15.49,h35.17,w9.3,h7.1",
+      "w84.51,h35.17,w9.3,h7.1",
+      "w15.49,h44.51,w9.3,h7.1",
+      "w84.51,h44.51,w9.3,h7.1",
+      "w15.49,h54.1,w9.3,h7.1",
+      "w84.51,h54.1,w9.3,h7.1",
+      "w15.49,h63.37,w9.3,h7.1",
+      "w29.19,h63.37,w9.3,h7.1",
+      "w43,h63.37,w9.3,h7.1",
+      "w56.9,h63.37,w9.3,h7.1",
+      "w70.71,h63.37,w9.3,h7.1",
+      "w84.51,h63.37,w9.3,h7.1",
+      "w15.49,h72.57,w9.3,h7.1",
+      "w29.19,h72.57,w9.3,h7.1",
+      "w43,h72.57,w9.3,h7.1",
+      "w56.9,h72.57,w9.3,h7.1",
+      "w70.71,h72.57,w9.3,h7.1",
+      "w84.51,h72.57,w9.3,h7.1",
+      "w33.9,h83.43,w9.3,h7.1",
+      "w66.31,h83.43,w9.3,h7.1",
+      "w15.49,h92.57,w9.3,h7.1",
+      "w29.19,h92.57,w9.3,h7.1",
+      "w70.71,h92.57,w9.3,h7.1",
+      "w84.51,h92.57,w9.3,h7.1",
+      "w50,h45.14,w37.12,h22.1"
     ],
   },
 };
@@ -364,6 +399,7 @@ export const FIGURE_SHELF_XL_RULES: Record<string, any> = {
         3: {width: 978, height: 1575},
         4: {width: 978, height: 1575},
         5: {width: 978, height: 1575},
+        6: {width: 978, height: 1575},
       }
     }, {
       field: 'elw_figure_shelf_icon',
@@ -377,6 +413,7 @@ export const FIGURE_SHELF_XL_RULES: Record<string, any> = {
         3: {width: 978, height: 1575},
         4: {width: 978, height: 1575},
         5: {width: 978, height: 1575},
+        6: {width: 978, height: 1575},
       }
     }, {
       field: 'elw_figure_shelf_mask',
@@ -390,6 +427,7 @@ export const FIGURE_SHELF_XL_RULES: Record<string, any> = {
         3: {width: 978, height: 1575},
         4: {width: 978, height: 1575},
         5: {width: 978, height: 1575},
+        6: {width: 978, height: 1575},
       }
     }],
     slots: {
@@ -419,14 +457,16 @@ export const FIGURE_SHELF_XL_RULES: Record<string, any> = {
         {width: 247, height: 381},
         {width: 158, height: 173},
       ],
+      6: [...Array.from({ length: 31 }, (_, index) => ({width: 91, height: 112})), { width: 363, height: 348 }],
     },
     preview: {
       0: { width: 516, height: 831 },
-      1: { width: 500, height: 805 },
+      1: { width: 516, height: 831 },
       2: { width: 516, height: 831 },
       3: { width: 516, height: 831 },
       4: { width: 516, height: 831 },
       5: { width: 516, height: 831 },
+      6: { width: 516, height: 831 },
     },
     defaults: {
       version: 0,
